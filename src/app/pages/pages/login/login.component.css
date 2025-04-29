@@ -1,0 +1,49 @@
+.input-group-text {
+  background-color: transparent;
+  border: 0;
+  color: #333;
+  font-size: 1.1rem;
+  transition: transform 0.3s ease-in-out;
+
+  &:hover {
+    transform: scale(1.1);
+  }
+}
+
+.form-group input,
+.form-group button {
+  transition: all 0.3s ease-in-out;
+}
+
+.form-control:focus {
+  border-color: #9b57d4;
+  background: linear-gradient(135deg, rgba(255, 191, 246, 0.3), rgba(141, 255, 250, 0.4));
+  box-shadow: 0 0 12px rgba(255, 161, 206, 0.6);
+  transition: all 0.4s ease-in-out;
+}
+
+.btn:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px rgba(106, 137, 255, 0.5), 0 5px 15px rgba(0, 0, 0, 0.3);
+  background: linear-gradient(145deg, #ffbb00, #ff512f);
+  text-shadow: 0 0 10px rgba(255, 214, 0, 1), 0 0 20px rgba(255, 214, 0, 0.6);
+}
+
+.btn:focus,
+.btn:hover {
+  text-shadow: 0 0 15px rgba(255, 214, 0, 1), 0 0 25px rgba(255, 214, 0, 0.8);
+}
+
+.card:hover {
+  box-shadow: 0 10px 10px #ff6fb2, 0 8px 30px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease-in-out;
+}
+
+.hover\:text-primary:hover {
+  color: #9b57d4 !important;
+  text-decoration: underline;
+}
+
+.shadow-3xl {
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
+}
