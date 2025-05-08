@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-import {AuthService} from '../../../core/services/AuthService';
+import {AuthService} from '../../core/services/AuthService';
 
 @Component({
   selector: 'app-register',
