@@ -1,1 +1,67 @@
-<p>intro works!</p>
+<div class="intro-page">
+
+  <!-- Dark Mode Toggle Butonu -->
+  <button class="toggle-dark-mode" (click)="toggleDarkMode()">🌙</button>
+
+  <!-- Particles.js Arka Plan -->
+  <div id="particles-js"></div>
+
+  <header>
+    <h1>Zihniniz İçin Huzur Bulun</h1>
+    <p>Meditasyon ve farkındalıkla yaşamınızı dönüştürün.</p>
+    <a routerLink="/login" class="cta">Hemen Başla</a>
+  </header>
+
+  <section>
+    <h2>Neler Sunuyoruz?</h2>
+    <div class="features">
+      <div class="feature" data-aos="zoom-in">
+        <i class="fa-solid fa-book fa-beat"></i>
+        <h3>Meditasyon Seansları</h3>
+        <p>Günlük meditasyonlar ile zihninizi dinlendirin.</p>
+      </div>
+      <div class="feature" data-aos="zoom-in" data-aos-delay="100">
+        <i class="fa-solid fa-headphones fa-beat"></i>
+        <h3>Rahatlatıcı Sesler</h3>
+        <p>Sakinleştirici sesleri keşfedin ve dinleyin.</p>
+      </div>
+      <div class="feature" data-aos="zoom-in" data-aos-delay="200">
+        <i class="fa-solid fa-wind fa-beat"></i>
+        <h3>Nefes Egzersizleri</h3>
+        <p>Nefes egzersizleri ile stresinizi azaltın.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="testimonials">
+    <h2>Kullanıcılarımız Ne Diyor?</h2>
+    <div class="testimonial" data-aos="fade-up">
+      "Hayatımın kontrolünü tekrar ele aldım. Bu platform sayesinde kendimi çok daha huzurlu hissediyorum."
+      <span>- Ayşe T.</span>
+    </div>
+    <div class="testimonial" data-aos="fade-up" data-aos-delay="100">
+      "Meditasyon seansları harika! Uyku hikayeleri ile rahat bir uyku çekmek mümkün."
+      <span>- Mehmet K.</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>Meditasyon Yolculuğunuza Bugün Başlayın!</h2>
+    <p>Hemen kaydolun ve ücretsiz meditasyon seanslarımıza erişin.</p>
+
+    <div class="gallery">
+      <a routerLink="/nature">
+        <img src="assets/images/doga.jpg" alt="Doğa" loading="lazy" />
+      </a>
+      <a routerLink="/sea">
+        <img src="assets/images/deniz.jpg" alt="Sakin Deniz" loading="lazy" />
+      </a>
+      <img src="assets/images/yoga.jpg" alt="Yoga" loading="lazy" />
+    </div>
+  </section>
+
+  <footer>
+    <p>Rahatlayın!</p>
+  </footer>
+
+</div>

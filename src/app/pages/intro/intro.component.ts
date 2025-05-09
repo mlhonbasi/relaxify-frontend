@@ -1,11 +1,63 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, AfterViewInit } from '@angular/core';
+//import { AOS } from 'aos';
+
+//import 'aos/dist/aos.css';
+
+declare var particlesJS: any;
 
 @Component({
   selector: 'app-intro',
+  standalone: true,
   imports: [],
   templateUrl: './intro.component.html',
-  styleUrl: './intro.component.css'
+  styleUrls: ['./intro.component.css']
 })
-export class IntroComponent {
+export class IntroComponent implements OnInit, AfterViewInit {
 
+  ngOnInit(): void {
+    // AOS Başlatma
+    (window as any).AOS.init({
+      duration: 1200
+    });
+  }
+
+  ngAfterViewInit(): void {
+    // Particles başlatma
+    particlesJS('particles-js', {
+      "particles": {
+        "number": {
+          "value": 50,
+          "density": {
+            "enable": true,
+            "value_area": 800
+          }
+        },
+        "color": { "value": "#3498DB" },
+        "shape": { "type": "circle", "stroke": { "width": 0, "color": "#3498DB" }, "polygon": { "nb_sides": 5 } },
+        "opacity": { "value": 0.5, "random": true, "anim": { "enable": false } },
+        "size": { "value": 5, "random": true, "anim": { "enable": false } },
+        "line_linked": { "enable": false },
+        "move": { "enable": true, "speed": 2, "direction": "none", "random": false, "straight": false, "out_mode": "out", "bounce": false, "attract": { "enable": false } }
+      },
+      "interactivity": {
+        "detect_on": "canvas",
+        "events": {
+          "onhover": { "enable": true, "mode": "repulse" },
+          "onclick": { "enable": true, "mode": "push" },
+          "resize": true
+        },
+        "modes": {
+          "repulse": { "distance": 100, "duration": 0.4 },
+          "push": { "particles_nb": 4 }
+        }
+      },
+      "retina_detect": true
+    });
+  }
+
+  toggleDarkMode(): void {
+    document.body.classList.toggle('dark-mode');
+    const toggleButton = document.querySelector('.toggle-dark-mode') as HTMLElement;
+    toggleButton.textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
+  }
 }
