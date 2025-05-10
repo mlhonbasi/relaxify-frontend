@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';  //
 import {AuthService} from '../../core/services/AuthService';
 
 @Component({
@@ -14,7 +15,7 @@ export class LoginComponent {
   email = '';
   password = '';
 
-  constructor(private authService : AuthService,) { }
+  constructor(private authService : AuthService, private router: Router) { }
   onSubmit() {
     this.authService.login(this.email, this.password).subscribe({
       next: (response) => {
@@ -24,6 +25,7 @@ export class LoginComponent {
         localStorage.setItem('accessToken', response.accessToken);
         localStorage.setItem('expireDate', response.expireDate);
         // 🔄 İleride başka sayfaya yönlendirme de buradan yapılabilir
+        this.router.navigate(['/home']); //anasayfaya yönlendirme
       },
       error: (err) => {
         console.error('❌ Giriş hatası:', err);
