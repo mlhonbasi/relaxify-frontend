@@ -5,6 +5,7 @@ export const routes: Routes = [
   { path: '', component: IntroComponent },
   {path: 'empty', component: EmptyComponent},
   { path: 'login', loadComponent: () => import('./pages/login/login.component').then(m => m.LoginComponent) },
+ { path: 'index', loadComponent: () => import('./pages/indexdeneme/indexdeneme.component').then(m => m.IndexdenemeComponent) },
 
   { path: 'register', loadComponent: () => import('./pages/register/register.component').then(m => m.RegisterComponent) }
 ];

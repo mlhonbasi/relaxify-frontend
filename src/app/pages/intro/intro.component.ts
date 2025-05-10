@@ -1,7 +1,7 @@
 import { Component, OnInit, AfterViewInit } from '@angular/core';
-//import { AOS } from 'aos';
 
-//import 'aos/dist/aos.css';
+import AOS from 'aos';
+import 'aos/dist/aos.css';
 
 declare var particlesJS: any;
 
@@ -16,8 +16,10 @@ export class IntroComponent implements OnInit, AfterViewInit {
 
   ngOnInit(): void {
     // AOS Başlatma
-    (window as any).AOS.init({
-      duration: 1200
+    AOS.init({
+      duration: 1200,
+      startEvent: 'DOMContentLoaded',
+      once: true,
     });
   }
 
@@ -53,11 +55,15 @@ export class IntroComponent implements OnInit, AfterViewInit {
       },
       "retina_detect": true
     });
+    AOS.refresh();
   }
 
   toggleDarkMode(): void {
-    document.body.classList.toggle('dark-mode');
+    const introPage = document.querySelector('.intro-page') as HTMLElement;
+    introPage.classList.toggle('dark-mode');
+
     const toggleButton = document.querySelector('.toggle-dark-mode') as HTMLElement;
-    toggleButton.textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
+    toggleButton.textContent = introPage.classList.contains('dark-mode') ? '☀️' : '🌙';
   }
+
 }
