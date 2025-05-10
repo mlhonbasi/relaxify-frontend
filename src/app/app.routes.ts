@@ -1,11 +1,13 @@
 import { Routes } from '@angular/router';
 import { IntroComponent} from './pages/intro/intro.component';
 import {EmptyComponent} from './pages/empty/empty.component';
+import {AuthGuard} from './core/guards/auth.guard';
+import {GuestGuard} from './core/guards/guest.guard';
 
 export const routes: Routes = [
-  { path: '', component: IntroComponent },
+  { path: '', component: IntroComponent , canActivate: [GuestGuard] },
   {path: 'empty', component: EmptyComponent},
-  { path: 'login', loadComponent: () => import('./pages/login/login.component').then(m => m.LoginComponent) },
-  { path: 'home', loadComponent: () => import('./pages/home/home.component').then(m => m.HomeComponent) },
+  { path: 'login', loadComponent: () => import('./pages/login/login.component').then(m => m.LoginComponent), canActivate: [GuestGuard]  },
+  { path: 'home', loadComponent: () => import('./pages/home/home.component').then(m => m.HomeComponent), canActivate: [AuthGuard] },
   { path: 'register', loadComponent: () => import('./pages/register/register.component').then(m => m.RegisterComponent) }
 ];

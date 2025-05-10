@@ -31,4 +31,9 @@ export class AuthService {
 
     return this.http.post(`${this.apiUrl}/Auth/Register`, body);
   }
+
+  isLoggedIn(): boolean {
+    const token = localStorage.getItem('accessToken');
+    return !!token;
+  }
 }
