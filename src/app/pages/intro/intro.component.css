@@ -13,6 +13,44 @@
   z-index: 1; /* tüm diğer içerikler particles'ın üstünde */
 }
 
+.auth-buttons {
+  position: fixed;
+  top: 20px;
+  right: 70px;
+  display: flex;
+  gap: 15px;
+  z-index: 1000;
+}
+
+
+.auth-btn {
+  background: transparent;
+  border: 2px solid #2C3E50;
+  padding: 8px 16px;
+  border-radius: 5px;
+  color: #2C3E50;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background 0.3s, color 0.3s;
+}
+
+.auth-btn:hover {
+  background: #2C3E50;
+  color: #fff;
+}
+
+/* Dark mode için */
+.intro-page.dark-mode .auth-btn {
+  border-color: #FFD700;
+  color: #FFD700;
+}
+
+.intro-page.dark-mode .auth-btn:hover {
+  background: #FFD700;
+  color: #2C3E50;
+}
+
+
 .intro-page a {
   text-decoration: none;
   color: inherit;

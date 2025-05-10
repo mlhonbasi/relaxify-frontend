@@ -1,14 +1,16 @@
 import { Component, OnInit, AfterViewInit } from '@angular/core';
+import { ButtonModule } from 'primeng/button';
 
 import AOS from 'aos';
 import 'aos/dist/aos.css';
+import {RouterModule} from '@angular/router';
 
 declare var particlesJS: any;
 
 @Component({
   selector: 'app-intro',
   standalone: true,
-  imports: [],
+  imports: [RouterModule, ButtonModule],
   templateUrl: './intro.component.html',
   styleUrls: ['./intro.component.css']
 })
