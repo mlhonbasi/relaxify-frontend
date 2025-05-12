@@ -1,0 +1,39 @@
+<div class="container profile-container">
+  <div class="row">
+    <div class="col-6 offset-3">
+      <h1 class="display-4 text-center pb-3 border-bottom">Profil</h1>
+    </div>
+  </div>
+
+  <div class="row mt-4">
+    <div class="col-6 offset-3">
+      <!-- Ad Soyad Güncelleme Formu -->
+      <form #fullNameForm="ngForm" (ngSubmit)="onFullNameSubmit()">
+        <div class="form-group mb-4">
+          <label class="form-label">Ad Soyad</label>
+          <div class="input-group">
+            <input name="fullname" [(ngModel)]="name" type="text" class="form-control" placeholder="Adınız" required />
+            <input name="fullname" [(ngModel)]="surname" type="text" class="form-control" placeholder="Soyadınız" required />
+            <button class="btn btn-secondary" type="submit">
+              <i class="fa-regular fa-floppy-disk me-2"></i>Kaydet
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <!-- Şifre Güncelleme Formu -->
+      <form #passwordForm="ngForm" (ngSubmit)="onPasswordSubmit()">
+        <div class="form-group">
+          <label class="form-label">Yeni Şifre</label>
+          <div class="input-group">
+            <input name="password" [(ngModel)]="password" type="password" class="form-control" placeholder="Şifre" required />
+            <button class="btn btn-secondary" type="submit">
+              <i class="fa-regular fa-floppy-disk me-2"></i>Kaydet
+            </button>
+          </div>
+          <span class="text-success" *ngIf="passwordChanged">Şifre Güncellendi.</span>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

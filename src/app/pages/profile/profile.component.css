@@ -1,0 +1,49 @@
+body {
+  background: linear-gradient(135deg, #A8E6CF, #DCEDC1, #FFD3B6);
+  font-family: 'Poppins', sans-serif;
+  padding: 20px;
+}
+
+h1 {
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: #00796B;
+}
+
+.form-group label {
+  font-weight: 600;
+  color: #00796B;
+}
+
+.form-control {
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.btn-secondary {
+  background-color: #00796B;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 25px;
+  transition: 0.3s;
+}
+
+.btn-secondary:hover {
+  background-color: #004D40;
+}
+
+.text-success {
+  margin-top: 10px;
+  display: block;
+  color: #004D40;
+  font-weight: 600;
+}
+
+.profile-container {
+  background: white;
+  border-radius: 16px;
+  padding: 40px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  margin-top: 40px;
+}
