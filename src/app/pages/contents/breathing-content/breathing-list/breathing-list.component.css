@@ -1,0 +1,85 @@
+
+/* Konteyner */
+.container {
+  padding: 40px 20px;
+}
+
+/* Başlık */
+h1 {
+  margin-bottom: 20px;
+  font-size: 3rem;
+  color: #fbbf24;
+}
+
+/* Izgara Sistemi */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+/* Kart */
+.card {
+  background: linear-gradient(145deg, #1e293b, #334155);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+}
+
+/* Kart Hover */
+.card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(255, 255, 255, 0.2);
+}
+
+/* Favori Butonu */
+.favorite-btn {
+  border: none;
+  background: transparent;
+  color: #fbbf24;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.favorite-btn.active {
+  color: #ff6b6b; /* Aktif durum için kırmızı */
+}
+
+.btn-primary {
+  margin-top: 10px;
+  background: #fbbf24;
+  color: #111827;
+  padding: 10px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.btn-primary:hover {
+  background: #d97706;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.favorite-btn {
+  padding: 5px;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 3;
+}
+
+.favorite-btn i {
+  font-size: 1.2rem;
+}

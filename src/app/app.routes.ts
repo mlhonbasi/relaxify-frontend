@@ -11,5 +11,5 @@ export const routes: Routes = [
   { path: 'home', loadComponent: () => import('./pages/home/home.component').then(m => m.HomeComponent), canActivate: [AuthGuard] },
   { path: 'register', loadComponent: () => import('./pages/register/register.component').then(m => m.RegisterComponent) },
   { path: 'profile', loadComponent: () => import('./pages/profile/profile.component').then(m => m.ProfileComponent), canActivate: [AuthGuard] },
-
+  { path: 'breathingmodules', loadComponent: () => import('./pages/contents/breathing-content/breathing-list/breathing-list.component').then(m => m.BreathingListComponent) },
 ];

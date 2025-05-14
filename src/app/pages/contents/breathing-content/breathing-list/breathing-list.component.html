@@ -1,0 +1,14 @@
+<div class="grid">
+  <div class="card" *ngFor="let item of contents">
+    <div class="card-header">
+      <h3>{{ item.title }}</h3>
+      <button class="favorite-btn" [ngClass]="{ 'active': item.isFavorite }">
+        <i [class]="item.isFavorite ? 'fas fa-heart' : 'far fa-heart'"></i>
+      </button>
+    </div>
+    <p>{{ item.description }}</p>
+    <p><strong>Adım Sayısı:</strong> {{ item.stepCount }}</p>
+    <p><strong>Toplam Süre:</strong> {{ item.durationInSeconds * item.stepCount }} saniye</p>
+    <button class="btn-primary">Başlat</button>
+  </div>
+</div>
