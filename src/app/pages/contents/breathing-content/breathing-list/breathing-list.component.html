@@ -2,7 +2,7 @@
   <div class="card" *ngFor="let item of contents">
     <div class="card-header">
       <h3>{{ item.title }}</h3>
-      <button class="favorite-btn" [ngClass]="{ 'active': item.isFavorite }">
+      <button class="favorite-btn" [ngClass]="{ 'active': item.isFavorite } " (click)=toggleFavorite(item)>
         <i [class]="item.isFavorite ? 'fas fa-heart' : 'far fa-heart'"></i>
       </button>
     </div>

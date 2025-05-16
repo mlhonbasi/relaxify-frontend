@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { BreathingModel } from '../../../../models/breathing.model';
 import { CommonModule } from '@angular/common';
+import {ContentService} from '../../../../core/services/ContentService';
 
 @Component({
   selector: 'app-breathing-list',
@@ -13,10 +14,23 @@ import { CommonModule } from '@angular/common';
 export class BreathingListComponent implements OnInit {
   contents: BreathingModel[] = [];
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient, private contentService: ContentService) {}
 
   ngOnInit(): void {
     this.http.get<BreathingModel[]>('https://localhost:44399/api/breathingcontent')
       .subscribe(data => this.contents = data);
+  }
+  toggleFavorite(item: BreathingModel): void {
+    this.contentService.toggleFavoriteBreathing(item.contentId)
+      .subscribe({
+        next: (res) => {
+          if (res.success) {
+            item.isFavorite = res.isFavorite;
+          }
+        },
+        error: (err) => {
+          console.error('Favori işlemi başarısız:', err);
+        }
+      });
   }
 }
