@@ -1,0 +1,19 @@
+<div
+  class="content-container"
+  *ngIf="meditation"
+  [ngStyle]="{ 'background-image': 'url(' + meditation.imagePath + ')', 'background-size': 'cover', 'background-position': 'center', 'background-attachment': 'fixed', 'background-repeat': 'no-repeat' }"
+>
+
+  <h1>{{ meditation.title }}</h1>
+  <p class="description">{{ meditation.description }}</p>
+
+  <!-- Adımlar -->
+  <h2>Uygulama Adımları</h2>
+  <ol class="steps-list">
+    <li *ngFor="let step of meditation.steps">
+      <h3>{{ step.title }}</h3>
+      <p>{{ step.description }}</p>
+    </li>
+  </ol>
+
+</div>

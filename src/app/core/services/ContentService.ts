@@ -16,4 +16,11 @@ export class ContentService {
       { contentId }
     );
   }
+  toggleFavoriteMeditation(contentId: string): Observable<{ success: boolean; isFavorite: boolean }> {
+    return this.http.post<{ success: boolean; isFavorite: boolean }>(
+      `https://localhost:44399/api/meditation/toggle-favorite`,
+      { contentId }
+    );
+  }
+
 }

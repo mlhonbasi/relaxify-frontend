@@ -1,0 +1,55 @@
+/* Genel stil */
+:host {
+  display: block;
+  min-height: 100vh;
+  font-family: 'Poppins', sans-serif;
+  color: #e2e8f0;
+  margin: 0;
+  padding: 0;
+}
+
+/* İçerik Konteyner */
+.content-container {
+  position: relative;
+  z-index: 1;
+  padding: 40px;
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+  background: rgba(30, 41, 59, 0.9); /* Hafif karartma */
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+/* Başlık */
+h1 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  color: #fbbf24;
+}
+
+/* Açıklama */
+.description {
+  font-size: 1.1rem;
+  margin-bottom: 20px;
+  color: #e2e8f0;
+}
+
+/* Adım Listesi */
+.steps-list {
+  list-style: decimal inside;
+  padding: 0;
+  text-align: left;
+}
+
+.steps-list h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: #fbbf24;
+}
+
+.steps-list p {
+  font-size: 1rem;
+  margin: 5px 0 15px;
+  color: #e2e8f0;
+}

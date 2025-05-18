@@ -11,5 +11,9 @@ export const routes: Routes = [
   { path: 'home', loadComponent: () => import('./pages/home/home.component').then(m => m.HomeComponent), canActivate: [AuthGuard] },
   { path: 'register', loadComponent: () => import('./pages/register/register.component').then(m => m.RegisterComponent) },
   { path: 'profile', loadComponent: () => import('./pages/profile/profile.component').then(m => m.ProfileComponent), canActivate: [AuthGuard] },
-  { path: 'breathingmodules', loadComponent: () => import('./pages/contents/breathing-content/breathing-list/breathing-list.component').then(m => m.BreathingListComponent) },
+  { path: 'breathing-modules', loadComponent: () => import('./pages/contents/breathing-content/breathing-list/breathing-list.component').then(m => m.BreathingListComponent) },
+  { path: 'meditation-modules', loadComponent: () => import('./pages/contents/meditation-content/meditation-list/meditation-list.component').then(m => m.MeditationListComponent) },
+  { path: 'breathing-details/:id', loadComponent: () => import('./pages/contents/breathing-content/breathing-details/breathing-details.component').then(m => m.BreathingDetailsComponent)},
+  { path: 'meditation-details/:id', loadComponent: () => import('./pages/contents/meditation-content/meditation-details/meditation-details.component').then(m => m.MeditationDetailsComponent)},
+
 ];
