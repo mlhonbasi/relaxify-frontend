@@ -1,0 +1,29 @@
+<div class="container" *ngIf="breathingData">
+  <!-- Başlık -->
+  <h1>{{ breathingData.title }}</h1>
+  <p class="description">{{ breathingData.description }}</p>
+
+  <!-- Daire Animasyonu -->
+  <div class="circle-container">
+    <div id="circle" class="circle">
+      <div class="step-info">
+        <h2 id="step-title">Başlangıç</h2>
+        <p id="step-description">Egzersize başlamak için başlat butonuna basın.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Döngü Bilgisi -->
+  <div class="cycle-info">
+    <p id="current-cycle">Döngü: {{ currentCycle }} / {{ breathingData.stepCount }}</p>
+  </div>
+
+  <!-- Kontrol Butonları -->
+  <div class="controls">
+    <button id="startButton" class="btn-primary" (click)="startStep()">Başlat</button>
+    <button id="pauseButton" class="btn-secondary" (click)="isPaused = !isPaused">
+      {{ isPaused ? 'Devam Et' : 'Duraklat' }}
+    </button>
+    <button id="resetButton" class="btn-danger" (click)="resetAnimation()">Sıfırla</button>
+  </div>
+</div>

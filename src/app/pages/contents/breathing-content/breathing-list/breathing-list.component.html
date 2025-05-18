@@ -9,6 +9,7 @@
     <p>{{ item.description }}</p>
     <p><strong>Adım Sayısı:</strong> {{ item.stepCount }}</p>
     <p><strong>Toplam Süre:</strong> {{ item.durationInSeconds * item.stepCount }} saniye</p>
-    <button class="btn-primary">Başlat</button>
+    <button class="btn-primary" (click)="goToDetails(item.contentId)">Başlat</button>
+
   </div>
 </div>

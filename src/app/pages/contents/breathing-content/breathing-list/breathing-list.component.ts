@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { BreathingModel } from '../../../../models/breathing.model';
 import { CommonModule } from '@angular/common';
 import {ContentService} from '../../../../core/services/ContentService';
+import {Router} from '@angular/router';
 
 @Component({
   selector: 'app-breathing-list',
@@ -14,7 +15,10 @@ import {ContentService} from '../../../../core/services/ContentService';
 export class BreathingListComponent implements OnInit {
   contents: BreathingModel[] = [];
 
-  constructor(private http: HttpClient, private contentService: ContentService) {}
+  constructor(
+    private http: HttpClient,
+    private contentService: ContentService,
+    private router: Router) {}
 
   ngOnInit(): void {
     this.http.get<BreathingModel[]>('https://localhost:44399/api/breathingcontent')
@@ -32,5 +36,8 @@ export class BreathingListComponent implements OnInit {
           console.error('Favori işlemi başarısız:', err);
         }
       });
+  }
+  goToDetails(id: string): void {
+    this.router.navigate(['/breathing-details', id]);
   }
 }
