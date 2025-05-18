@@ -1,0 +1,34 @@
+<div class="container">
+  <h1>Rahatlatıcı Sesler</h1>
+
+  <!-- Favori Toggle -->
+  <div class="toggle-container">
+    <label class="switch">
+      <input type="checkbox"
+             [(ngModel)]="showOnlyFavorites">
+      <span class="slider round"></span>
+    </label>
+    <span class="toggle-label">Sadece Favoriler</span>
+  </div>
+
+  <!-- Müzik Kartları -->
+  <div class="sound-grid">
+    <div
+      class="sound-item"
+      *ngFor="let item of filteredMusics"
+      [class.active]="item.isPlaying"
+      (click)="playSound(item)"
+    >
+      <!-- Görsel -->
+      <img [src]="item.imagePath" [alt]="item.title" />
+
+      <!-- Başlık -->
+      <p>{{ item.title }}</p>
+
+      <!-- Favori İkonu -->
+      <span class="favorite-icon" (click)="toggleFavorite(item, $event)">
+        <i [class]="item.isFavorite ? 'fa-solid fa-heart' : 'fa-regular fa-heart'"></i>
+      </span>
+    </div>
+  </div>
+</div>

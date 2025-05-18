@@ -1,12 +1,15 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
+import {LogRequest} from '../../models/log-request.model';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ContentService {
   private apiBreathingUrl = 'https://localhost:44399/api/breathingcontent';
+  private apiMeditationUrl:string = "https://localhost:44399/api/meditationcontent";
+  private apiMusicUrl:string = "https://localhost:44399/api/musiccontent";
 
   constructor(private http: HttpClient) {}
 
@@ -18,9 +21,19 @@ export class ContentService {
   }
   toggleFavoriteMeditation(contentId: string): Observable<{ success: boolean; isFavorite: boolean }> {
     return this.http.post<{ success: boolean; isFavorite: boolean }>(
-      `https://localhost:44399/api/meditation/toggle-favorite`,
+      `${this.apiMeditationUrl}/toggle-favorite`,
       { contentId }
     );
   }
+  toggleFavoriteMusic(contentId: string): Observable<{ success: boolean; isFavorite: boolean }> {
+    return this.http.post<{ success: boolean; isFavorite: boolean }>(
+      `${this.apiMusicUrl}/toggle-favorite`,
+      { contentId }
+    );
+  }
+  logContentUsage(log: LogRequest): Observable<any> {
+    return this.http.post('https://localhost:44399/api/usercontentlog', log);
+  }
+
 
 }
