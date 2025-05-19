@@ -17,7 +17,8 @@ let grid;
 let velocityGrid;
 
 // How big is each square?
-let w = 2;
+let w = window.innerWidth < 600 ? 4 : 2; // mobilde daha büyük kum taneleri
+
 let cols, rows;
 let hueValue = 200;
 
@@ -38,9 +39,11 @@ function setup() {
 
   let canvas = createCanvas(windowWidth, windowHeight); // Pencereye göre ayarla
   canvas.parent('game-container'); // Canvas'ı div içine koy
-  colorMode(HSB, 360, 255, 255);
 
+  colorMode(HSB, 360, 255, 255);
   background(255, 245, 245);
+  frameRate(30); // 60 yerine 30 FPS, %50 daha az işlem
+
   cols = floor(width / w);
   rows = floor(height / w);
   grid = make2DArray(cols, rows);
