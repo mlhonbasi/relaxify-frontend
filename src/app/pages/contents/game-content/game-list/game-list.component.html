@@ -1,0 +1,28 @@
+<div class="container" *ngIf="games">
+  <h1>Oyunlar</h1>
+
+  <div class="meditation-grid">
+    <div class="meditation-item"
+         *ngFor="let item of games"
+         (click)="goToDetails(item.contentId)">
+
+      <!-- Favori ikonu -->
+      <div class="favorite-icon" (click)="toggleFavorite(item)">
+        <i [class]="item.isFavorite ? 'fas fa-heart active' : 'far fa-heart'"></i>
+      </div>
+
+      <!-- Resim -->
+      <div class="image-container">
+        <img [src]="item.imagePath" [alt]="item.title" />
+      </div>
+
+      <!-- Bilgi -->
+      <div class="info">
+        <h2>{{ item.title }}</h2>
+      </div>
+
+      <!-- Açıklama -->
+      <p class="description">{{ item.description }}</p>
+    </div>
+  </div>
+</div>
