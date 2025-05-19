@@ -1,3 +1,14 @@
 <div id="game-container">
   <h1>Kum Simülasyonu</h1>
+
+  <!-- Kontrol Paneli -->
+  <div id="color-picker-panel">
+    <label for="colorPicker">Kum Rengi:</label>
+    <input id="colorPicker" type="color"
+           [(ngModel)]="selectedColor"
+           (change)="updateHueFromHex()" />
+
+    <!-- Kaydet Butonu -->
+    <button id="save-button" (click)="saveCanvasImage()">Kaydet</button>
+  </div>
 </div>

@@ -10,7 +10,7 @@ export class ContentService {
   private apiBreathingUrl = 'https://localhost:44399/api/breathingcontent';
   private apiMeditationUrl:string = "https://localhost:44399/api/meditationcontent";
   private apiMusicUrl:string = "https://localhost:44399/api/musiccontent";
-
+  private apiGameUrl :string ="https://localhost:44399/api/gamecontent";
   constructor(private http: HttpClient) {}
 
   toggleFavoriteBreathing(contentId: string): Observable<{ success: boolean; isFavorite: boolean }> {
@@ -28,6 +28,12 @@ export class ContentService {
   toggleFavoriteMusic(contentId: string): Observable<{ success: boolean; isFavorite: boolean }> {
     return this.http.post<{ success: boolean; isFavorite: boolean }>(
       `${this.apiMusicUrl}/toggle-favorite`,
+      { contentId }
+    );
+  }
+  toggleFavoriteGame(contentId: string): Observable<{ success: boolean; isFavorite: boolean }> {
+    return this.http.post<{ success: boolean; isFavorite: boolean }>(
+      `${this.apiGameUrl}/toggle-favorite`,
       { contentId }
     );
   }
