@@ -20,10 +20,31 @@
 
   <!-- Kontrol Butonları -->
   <div class="controls">
-    <button id="startButton" class="btn-primary" (click)="startStep()">Başlat</button>
-    <button id="pauseButton" class="btn-secondary" (click)="isPaused = !isPaused">
+    <button
+      id="startButton"
+      class="btn-primary"
+      (click)="startStep()"
+      [disabled]="isStarted"
+    >
+      Başlat
+    </button>
+
+    <button
+      id="pauseButton"
+      class="btn-secondary"
+      (click)="pause()"
+      [disabled]="!canPause()"
+    >
       {{ isPaused ? 'Devam Et' : 'Duraklat' }}
     </button>
-    <button id="resetButton" class="btn-danger" (click)="resetAnimation()">Sıfırla</button>
+
+    <button
+      id="resetButton"
+      class="btn-danger"
+      (click)="resetAnimation()"
+      [disabled]="!canReset()"
+    >
+      Sıfırla
+    </button>
   </div>
 </div>

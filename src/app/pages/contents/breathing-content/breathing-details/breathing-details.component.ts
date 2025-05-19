@@ -1,9 +1,8 @@
-//MUST FIX
-
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute} from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { BreathingService } from '../../../../core/services/BreathingService';
-import {BreathingDetailModel} from '../../../../models/breathing-detail.model';
+import { ContentService } from '../../../../core/services/ContentService';
+import { BreathingDetailModel } from '../../../../models/breathing-detail.model';
 import { CommonModule } from '@angular/common';
 
 @Component({
@@ -19,12 +18,15 @@ export class BreathingDetailsComponent implements OnInit {
 
   timer: any = null;
   isPaused = false;
+  isStarted = false;
+
   currentCycle = 1;
   currentStepIndex = 0;
 
   constructor(
     private route: ActivatedRoute,
     private breathingService: BreathingService,
+    private contentService: ContentService
   ) {}
 
   ngOnInit(): void {
@@ -35,6 +37,12 @@ export class BreathingDetailsComponent implements OnInit {
   }
 
   startStep(): void {
+    if (!this.isStarted) {
+      this.isStarted = true;
+      this.currentCycle = 1;
+      this.currentStepIndex = 0;
+    }
+
     const step = this.breathingData.steps[this.currentStepIndex];
     if (!step) return;
 
@@ -96,6 +104,7 @@ export class BreathingDetailsComponent implements OnInit {
     if (this.currentStepIndex >= this.breathingData.steps.length) {
       this.currentCycle++;
       if (this.currentCycle > this.breathingData.stepCount) {
+        this.sendLog();
         this.resetAnimation();
         alert('Egzersiz tamamlandı!');
         return;
@@ -111,12 +120,22 @@ export class BreathingDetailsComponent implements OnInit {
     this.startStep();
   }
 
+  pause(): void {
+    this.isPaused = !this.isPaused;
+
+    const pauseBtn = document.getElementById('pauseButton');
+    if (pauseBtn) {
+      pauseBtn.innerText = this.isPaused ? 'Devam Et' : 'Duraklat';
+    }
+  }
+
   resetAnimation(): void {
     clearInterval(this.timer);
     this.timer = null;
     this.currentStepIndex = 0;
     this.currentCycle = 1;
     this.isPaused = false;
+    this.isStarted = false;
 
     const pauseBtn = document.getElementById('pauseButton');
     if (pauseBtn) pauseBtn.innerText = 'Duraklat';
@@ -134,5 +153,27 @@ export class BreathingDetailsComponent implements OnInit {
     if (stepTitle) stepTitle.innerText = '';
     if (stepDescription) stepDescription.innerText = '';
     if (cycleText) cycleText.innerText = `Döngü: 1 / ${this.breathingData.stepCount}`;
+  }
+
+  canReset(): boolean {
+    return this.isStarted;
+  }
+
+  canPause(): boolean {
+    return this.isStarted && this.timer !== null;
+  }
+
+  sendLog(): void {
+    const singleCycleDuration = this.breathingData.steps.reduce((total, step) => total + step.duration, 0);
+    const totalDuration = singleCycleDuration * this.breathingData.stepCount;
+
+    this.contentService.logContentUsage({
+      contentId: this.breathingData.contentId,
+      category: 0,
+      durationInSeconds: totalDuration
+    }).subscribe({
+      next: () => console.log(`Breathing log gönderildi: ${totalDuration}s`),
+      error: err => console.error('Log gönderilemedi:', err)
+    });
   }
 }
