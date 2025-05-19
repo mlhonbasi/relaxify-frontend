@@ -16,5 +16,5 @@ export const routes: Routes = [
   { path: 'breathing-details/:id', loadComponent: () => import('./pages/contents/breathing-content/breathing-details/breathing-details.component').then(m => m.BreathingDetailsComponent)},
   { path: 'meditation-details/:id', loadComponent: () => import('./pages/contents/meditation-content/meditation-details/meditation-details.component').then(m => m.MeditationDetailsComponent)},
   { path: 'music-modules', loadComponent: () => import('./pages/contents/music-content/music-list/music-list.component').then(m => m.MusicListComponent)},
-
+  { path: 'sand-game', loadComponent: () => import('./pages/contents/game-content/sand-game/sand-game.component').then(m => m.SandGameComponent)},
 ];
