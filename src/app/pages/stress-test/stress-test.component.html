@@ -1,0 +1,29 @@
+<form>
+  <div class="question" *ngFor="let question of questions; let i = index">
+    <h4>{{ i + 1 }}. {{ question.text }}</h4>
+
+    <div class="answers">
+      <label *ngFor="let answer of question.answers">
+        <input
+          type="radio"
+          [name]="'q' + i"
+          [value]="answer.value"
+          [(ngModel)]="selectedAnswers[i]"
+        />
+        {{ answer.text }}
+      </label>
+    </div>
+  </div>
+</form>
+
+<div class="text-center mt-4">
+  <button type="button" (click)="calculateScore()">Stres Seviyemi Hesapla</button>
+</div>
+
+<div *ngIf="stressLevel" class="result mt-3">
+  <h3>Sonuç: {{ stressLevel }}</h3>
+  <p>Puan: {{ totalScore }}</p>
+</div>
+
+<!-- Debug amaçlı -->
+<pre>{{ selectedAnswers | json }}</pre>

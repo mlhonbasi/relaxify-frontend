@@ -19,5 +19,6 @@ export const routes: Routes = [
   { path: 'sand-game', loadComponent: () => import('./pages/contents/game-content/sand-game/sand-game.component').then(m => m.SandGameComponent)},
   { path: 'games', loadComponent: () => import('./pages/contents/game-content/game-list/game-list.component').then(m => m.GameListComponent)},
   { path: 'games/:id', loadComponent: () => import('./pages/contents/game-content/game-play-wrapper.component').then(m => m.GamePlayWrapperComponent)},
+  { path: 'stress-test', loadComponent: () => import('./pages/stress-test/stress-test.component').then(m => m.StressTestComponent)},
 
 ];
