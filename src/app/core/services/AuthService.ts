@@ -34,6 +34,14 @@ export class AuthService {
 
   isLoggedIn(): boolean {
     const token = localStorage.getItem('accessToken');
-    return !!token;
+    const expireAt = parseInt(localStorage.getItem('tokenExpire') || '0', 10);
+
+    if (!token || Date.now() > expireAt) {
+      // Token süresi dolmuşsa temizle
+      localStorage.removeItem('accessToken');
+      localStorage.removeItem('tokenExpire');
+      return false;
+    }
+    return true;
   }
 }

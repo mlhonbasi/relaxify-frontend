@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { CanActivate, Router } from '@angular/router';
-import { AuthService } from '../services/AuthService'; // kendi dosya yoluna göre ayarla
+import { AuthService } from '../services/AuthService';
 
 @Injectable({ providedIn: 'root' })
 export class AuthGuard implements CanActivate {

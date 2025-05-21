@@ -23,8 +23,10 @@ export class LoginComponent {
 
         // 🔐 Token'ı localStorage'a kaydet
         localStorage.setItem('accessToken', response.accessToken);
-        localStorage.setItem('expireDate', response.expireDate);
-        // 🔄 İleride başka sayfaya yönlendirme de buradan yapılabilir
+
+        const expireTimestamp = new Date(response.expireDate).getTime();
+        localStorage.setItem('tokenExpire', expireTimestamp.toString());
+
         this.router.navigate(['/home']); //anasayfaya yönlendirme
       },
       error: (err) => {
