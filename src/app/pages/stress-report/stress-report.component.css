@@ -1,0 +1,77 @@
+.highlight-card {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 24px;
+  border-radius: 12px;
+  background-color: #f1f8e9;
+  border-left: 6px solid #81c784;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+.highlight-card h2 {
+  margin-bottom: 12px;
+}
+.highlight-card p {
+  margin: 6px 0;
+  font-size: 16px;
+}
+
+.chart-card {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 24px;
+  border-radius: 12px;
+  background-color: #f0f4ff;
+  border-left: 6px solid #42a5f5;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+.report-wrapper {
+  background-color: #f5f7fa;
+  min-height: 100vh;
+  padding: 40px 20px;
+}
+.card-hint {
+  margin-top: 12px;
+  font-style: italic;
+  font-size: 15px;
+  color: #444;
+  background-color: #fffde7;
+  padding: 10px;
+  border-radius: 8px;
+  border-left: 4px solid #ffeb3b;
+}
+
+/* Sayfa içeriğini ortalamak ve max genişlik */
+:host {
+  display: block;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+/* Kartlar arası mesafe */
+.highlight-card,
+.chart-card,
+.history-table {
+  margin-bottom: 40px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+.chart-hint {
+  font-size: 14px;
+  color: #555;
+  margin-top: -12px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+/* Başlıklar */
+h2 {
+  font-size: 22px;
+  margin-bottom: 16px;
+  color: #333;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: center;
+}

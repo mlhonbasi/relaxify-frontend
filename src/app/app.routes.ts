@@ -20,5 +20,7 @@ export const routes: Routes = [
   { path: 'games', loadComponent: () => import('./pages/contents/game-content/game-list/game-list.component').then(m => m.GameListComponent)},
   { path: 'games/:id', loadComponent: () => import('./pages/contents/game-content/game-play-wrapper.component').then(m => m.GamePlayWrapperComponent)},
   { path: 'stress-test', loadComponent: () => import('./pages/stress-test/stress-test.component').then(m => m.StressTestComponent)},
+  { path: 'stress-history', loadComponent: () => import('./pages/stress-history/stress-history.component').then(m => m.StressHistoryComponent)},
+  { path: 'stress-report', loadComponent: () => import('./pages/stress-report/stress-report.component').then(m => m.StressReportComponent)},
 
 ];

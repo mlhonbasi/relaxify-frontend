@@ -17,5 +17,17 @@ export class StressTestService {
     const body = { score, stressLevel };
     return this.http.post(`${this.testResultUrl}/submit`, body);
   }
+  getUserResults(): Observable<any[]> {
+    return this.http.get<any[]>(`${this.testResultUrl}/user-results`);
+  }
+
+  getLastResult(): Observable<any> {
+    return this.http.get(`${this.testResultUrl}/last`);
+  }
+  getCategoryUsage(): Observable<any[]> {
+    return this.http.get<any[]>('https://localhost:44399/api/usercontentlog/getcategoryusage');
+  }
+
+
 
 }
