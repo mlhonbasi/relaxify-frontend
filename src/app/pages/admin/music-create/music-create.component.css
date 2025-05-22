@@ -1,0 +1,17 @@
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.form-label {
+  font-weight: 500;
+}
+
+textarea {
+  min-height: 100px;
+}
+
+.btn-primary {
+  margin-top: 20px;
+} 

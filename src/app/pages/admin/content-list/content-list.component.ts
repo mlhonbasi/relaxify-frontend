@@ -56,10 +56,60 @@ export class ContentListComponent implements OnInit {
   }
 
   onDelete(content: ContentDto) {
-    if (confirm(`“${content.title}” içeriğini silmek istediğine emin misin?`)) {
+    if (confirm(`"${content.title}" içeriğini silmek istediğine emin misin?`)) {
       this.contentService.delete(content.id).subscribe(() => {
         this.fetchContents();
       });
+    }
+  }
+
+  getCategoryName(category: ContentCategory | number | string): string {
+    switch (Number(category)) {
+      case ContentCategory.Breathing:
+        return 'Nefes';
+      case ContentCategory.Music:
+        return 'Müzik';
+      case ContentCategory.Meditation:
+        return 'Meditasyon';
+      case ContentCategory.Game:
+        return 'Oyun';
+      default:
+        return '-';
+    }
+  }
+
+  selectCategory(category: ContentCategory | 'All') {
+    this.selectedCategory = category;
+    this.applyFilter();
+  }
+
+  getTabPaneClass(): string {
+    switch (this.selectedCategory) {
+      case ContentCategory.Breathing:
+        return 'tab-pane-breathing';
+      case ContentCategory.Music:
+        return 'tab-pane-music';
+      case ContentCategory.Meditation:
+        return 'tab-pane-meditation';
+      case ContentCategory.Game:
+        return 'tab-pane-game';
+      default:
+        return 'tab-pane-all';
+    }
+  }
+
+  getCategoryBadgeClass(category: ContentCategory | number | string): string {
+    switch (Number(category)) {
+      case ContentCategory.Breathing:
+        return 'badge-breathing';
+      case ContentCategory.Music:
+        return 'badge-music';
+      case ContentCategory.Meditation:
+        return 'badge-meditation';
+      case ContentCategory.Game:
+        return 'badge-game';
+      default:
+        return 'badge-all';
     }
   }
 

@@ -1,0 +1,54 @@
+<div class="admin-container">
+  <div class="admin-header">
+    <h2>Yeni Müzik İçeriği Oluştur</h2>
+  </div>
+
+  <form (ngSubmit)="onSubmit()" #musicForm="ngForm">
+    <div class="admin-card">
+      <div class="admin-form-group">
+        <label for="title" class="admin-form-label">Başlık</label>
+        <input type="text" class="admin-form-control" id="title" name="title" [(ngModel)]="model.title" required>
+      </div>
+
+      <div class="admin-form-group">
+        <label for="description" class="admin-form-label">Açıklama</label>
+        <textarea class="admin-form-control admin-textarea" id="description" name="description" [(ngModel)]="model.description" required></textarea>
+      </div>
+
+      <div class="admin-form-group">
+        <label for="imagePath" class="admin-form-label">Görsel Yolu</label>
+        <input type="text" class="admin-form-control" id="imagePath" name="imagePath" [(ngModel)]="model.imagePath" required>
+      </div>
+
+      <div class="admin-form-group">
+        <label for="filePath" class="admin-form-label">Müzik Dosyası Yolu</label>
+        <input type="text" class="admin-form-control" id="filePath" name="filePath" [(ngModel)]="model.filePath" required>
+      </div>
+
+      <div class="admin-form-group">
+        <label for="category" class="admin-form-label">Kategori</label>
+        <select class="admin-form-control" id="category" name="category" [(ngModel)]="model.category" required>
+          <option value="">Kategori Seçin</option>
+          <option value="Rahatlatıcı">Rahatlatıcı</option>
+          <option value="Odaklanma">Odaklanma</option>
+          <option value="Uyku">Uyku</option>
+          <option value="Meditasyon">Meditasyon</option>
+        </select>
+      </div>
+
+      <div class="admin-form-group">
+        <label for="duration" class="admin-form-label">Süre (saniye)</label>
+        <input type="number" class="admin-form-control" id="duration" name="duration" [(ngModel)]="model.duration" required min="1">
+      </div>
+
+      <div class="admin-checkbox">
+        <input type="checkbox" id="isActive" name="isActive" [(ngModel)]="model.isActive">
+        <label for="isActive">Aktif</label>
+      </div>
+
+      <button type="submit" class="admin-btn admin-btn-primary" [disabled]="!musicForm.form.valid">
+        İçeriği Oluştur
+      </button>
+    </div>
+  </form>
+</div> 

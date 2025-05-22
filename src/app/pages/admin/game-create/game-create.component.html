@@ -1,0 +1,49 @@
+<div class="admin-container">
+  <div class="admin-header">
+    <h2>Yeni Oyun İçeriği Oluştur</h2>
+  </div>
+
+  <form (ngSubmit)="onSubmit()" #gameForm="ngForm">
+    <div class="admin-card">
+      <div class="admin-form-group">
+        <label for="title" class="admin-form-label">Başlık</label>
+        <input type="text" class="admin-form-control" id="title" name="title" [(ngModel)]="model.title" required>
+      </div>
+
+      <div class="admin-form-group">
+        <label for="description" class="admin-form-label">Açıklama</label>
+        <textarea class="admin-form-control admin-textarea" id="description" name="description" [(ngModel)]="model.description" required></textarea>
+      </div>
+
+      <div class="admin-form-group">
+        <label for="imagePath" class="admin-form-label">Görsel Yolu</label>
+        <input type="text" class="admin-form-control" id="imagePath" name="imagePath" [(ngModel)]="model.imagePath" required>
+      </div>
+
+      <div class="admin-form-group">
+        <label for="keyName" class="admin-form-label">Anahtar Adı</label>
+        <input type="text" class="admin-form-control" id="keyName" name="keyName" [(ngModel)]="model.keyName" required>
+      </div>
+
+      <div class="admin-form-group">
+        <label for="gameCategory" class="admin-form-label">Oyun Kategorisi</label>
+        <select class="admin-form-control" id="gameCategory" name="gameCategory" [(ngModel)]="model.gameCategory" required>
+          <option value="">Kategori Seçin</option>
+          <option value="Puzzle">Puzzle</option>
+          <option value="Reflex">Reflex</option>
+          <option value="Memory">Memory</option>
+          <option value="Strategy">Strategy</option>
+        </select>
+      </div>
+
+      <div class="admin-checkbox">
+        <input type="checkbox" id="isActive" name="isActive" [(ngModel)]="model.isActive">
+        <label for="isActive">Aktif</label>
+      </div>
+
+      <button type="submit" class="admin-btn admin-btn-primary" [disabled]="!gameForm.form.valid">
+        İçeriği Oluştur
+      </button>
+    </div>
+  </form>
+</div> 

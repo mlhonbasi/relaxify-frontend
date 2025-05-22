@@ -3,6 +3,7 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import{MusicContentDto} from '../../models/music-content-dto.model';
 import{UpdateMusicContentRequest} from '../../models/updatemusiccontentreq-model';
+import { CreateMusicContentRequest } from '../../models/createmusiccontentreq-model';
 
 @Injectable({ providedIn: 'root' })
 export class MusicService {
@@ -16,5 +17,9 @@ export class MusicService {
 
   update(contentId: string, req: UpdateMusicContentRequest): Observable<void> {
     return this.http.put<void>(`${this.adminApi}/${contentId}`, req);
+  }
+
+  create(request: CreateMusicContentRequest): Observable<void> {
+    return this.http.post<void>(this.adminApi, request);
   }
 }

@@ -1,24 +1,52 @@
-<div class="filter">
-  <label>Kategori:</label>
-  <select [(ngModel)]="selectedCategory" (change)="applyFilter()">
-    <option [ngValue]="'All'">Tümü</option>
-    <option [ngValue]="ContentCategory.Breathing">Nefes</option>
-    <option [ngValue]="ContentCategory.Music">Müzik</option>
-    <option [ngValue]="ContentCategory.Meditation">Meditasyon</option>
-    <option [ngValue]="ContentCategory.Game">Oyun</option>
+<div class="admin-container">
+  <div class="admin-header">
+    <h2>İçerik Listesi</h2>
+  </div>
 
-  </select>
-</div>
+  <div class="admin-tabs">
+    <div class="admin-tab" 
+         [ngClass]="{ 'active': selectedCategory === 'All', 'tab-all': true }"
+         (click)="selectCategory('All')">
+      Tümü
+    </div>
+    <div class="admin-tab tab-music" 
+         [ngClass]="{ 'active': selectedCategory === ContentCategory.Music }"
+         (click)="selectCategory(ContentCategory.Music)">
+      Müzikler
+    </div>
+    <div class="admin-tab tab-meditation" 
+         [ngClass]="{ 'active': selectedCategory === ContentCategory.Meditation }"
+         (click)="selectCategory(ContentCategory.Meditation)">
+      Meditasyonlar
+    </div>
+    <div class="admin-tab tab-breathing" 
+         [ngClass]="{ 'active': selectedCategory === ContentCategory.Breathing }"
+         (click)="selectCategory(ContentCategory.Breathing)">
+      Nefesler
+    </div>
+    <div class="admin-tab tab-game" 
+         [ngClass]="{ 'active': selectedCategory === ContentCategory.Game }"
+         (click)="selectCategory(ContentCategory.Game)">
+      Oyunlar
+    </div>
+  </div>
 
-<div class="content-grid">
-  <div *ngFor="let item of filteredContents" class="content-card">
-    <img [src]="item.imageUrl" [alt]="item.title" />
-    <h3>{{ item.title }}</h3>
-    <p>{{ item.description }}</p>
-
-    <div class="buttons">
-      <button (click)="onEdit(item)">Güncelle</button>
-      <button (click)="onDelete(item)">Sil</button>
+  <div class="admin-list" [ngClass]="getTabPaneClass()">
+    <div *ngFor="let item of filteredContents" class="admin-list-row">
+      <div class="admin-list-img">
+        <img [src]="item.imageUrl || 'https://via.placeholder.com/56x56?text=+'" [alt]="item.title" />
+      </div>
+      <div class="admin-list-info">
+        <div class="admin-list-title-row">
+          <span class="admin-list-title">{{ item.title }}</span>
+          <span class="admin-list-category-badge" [ngClass]="getCategoryBadgeClass(item.category)">{{ getCategoryName(item.category) }}</span>
+        </div>
+        <div class="admin-list-desc">{{ item.description }}</div>
+      </div>
+      <div class="admin-list-actions">
+        <button class="admin-btn admin-btn-primary" (click)="onEdit(item)" title="Güncelle"><i class="bi bi-pencil"></i> Güncelle</button>
+        <button class="admin-btn admin-btn-danger" (click)="onDelete(item)" title="Sil"><i class="bi bi-trash"></i> Sil</button>
+      </div>
     </div>
   </div>
 </div>

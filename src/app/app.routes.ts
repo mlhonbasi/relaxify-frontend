@@ -20,12 +20,15 @@ export const routes: Routes = [
   { path: 'games', loadComponent: () => import('./pages/contents/game-content/game-list/game-list.component').then(m => m.GameListComponent)},
   { path: 'games/:id', loadComponent: () => import('./pages/contents/game-content/game-play-wrapper.component').then(m => m.GamePlayWrapperComponent)},
   { path: 'stress-test', loadComponent: () => import('./pages/stress-test/stress-test.component').then(m => m.StressTestComponent)},
-  { path: 'stress-history', loadComponent: () => import('./pages/stress-history/stress-history.component').then(m => m.StressHistoryComponent)},
   { path: 'stress-report', loadComponent: () => import('./pages/stress-report/stress-report.component').then(m => m.StressReportComponent)},
   { path: 'admin/contents', loadComponent: () => import('./pages/admin/content-list/content-list.component').then(m => m.ContentListComponent)},
+  { path: 'admin/contents/breathing/create', loadComponent: () => import('./pages/admin/breathing-create/breathing-create.component').then(m => m.BreathingCreateComponent)},
   { path: 'admin/contents/breathing/:id', loadComponent: () => import('./pages/admin/breathing-edit/breathing-edit.component').then(m => m.BreathingEditComponent)},
-  { path: 'admin/contents/music/:id', loadComponent: () => import('./pages/admin/music-edit/music-edit.component').then(m => m.MusicEditComponent)},
+  { path: 'admin/contents/meditation/create', loadComponent: () => import('./pages/admin/meditation-create/meditation-create.component').then(m => m.MeditationCreateComponent)},
   { path: 'admin/contents/meditation/:id', loadComponent: () => import('./pages/admin/meditation-edit/meditation-edit.component').then(m => m.MeditationEditComponent)},
+  { path: 'admin/contents/music/create', loadComponent: () => import('./pages/admin/music-create/music-create.component').then(m => m.MusicCreateComponent)},
+  { path: 'admin/contents/music/:id', loadComponent: () => import('./pages/admin/music-edit/music-edit.component').then(m => m.MusicEditComponent)},
+  { path: 'admin/contents/game/create', loadComponent: () => import('./pages/admin/game-create/game-create.component').then(m => m.GameCreateComponent)},
   { path: 'admin/contents/game/:id', loadComponent: () => import('./pages/admin/game-edit/game-edit.component').then(m => m.GameEditComponent)},
 
 ];

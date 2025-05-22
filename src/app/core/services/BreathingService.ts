@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 import{BreathingDetailModel} from '../../models/breathing-detail.model';
 import{BreathingContentDto} from '../../models/breathing-content-dto.model';
 import{UpdateBreathingContentRequest} from '../../models/updatebreathingcontentreq-model';
+import{CreateBreathingContentRequest} from '../../models/createbreathingcontentreq-model';
 
 @Injectable({
   providedIn: 'root'
@@ -24,6 +25,11 @@ export class BreathingService {
   // 🔁 Admin güncelleme
   update(contentId: string, request: UpdateBreathingContentRequest): Observable<void> {
     return this.http.put<void>(`${this.adminApi}/${contentId}`, request);
+  }
+
+  // ➕ Admin oluşturma
+  create(request: CreateBreathingContentRequest): Observable<void> {
+    return this.http.post<void>(`${this.adminApi}`, request);
   }
 }
 

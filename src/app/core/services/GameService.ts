@@ -2,7 +2,8 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { GameContentDto } from '../../models/game-list.model';
-import {UpdateGameContentRequest} from '../../models/updategamecontentreq';
+import { UpdateGameContentRequest } from '../../models/updategamecontentreq';
+import { CreateGameContentRequest } from '../../models/creategamecontentreq-model';
 
 @Injectable({
   providedIn: 'root'
@@ -29,5 +30,9 @@ export class GameService {
 
   update(contentId: string, req: UpdateGameContentRequest): Observable<void> {
     return this.http.put<void>(`${this.adminApi}/${contentId}`, req);
+  }
+
+  create(request: CreateGameContentRequest): Observable<void> {
+    return this.http.post<void>(this.adminApi, request);
   }
 }

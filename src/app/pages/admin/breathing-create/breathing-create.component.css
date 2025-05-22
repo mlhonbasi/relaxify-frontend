@@ -1,0 +1,74 @@
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.form-label {
+  font-weight: 500;
+}
+
+textarea {
+  min-height: 100px;
+}
+
+.btn-primary {
+  margin-top: 20px;
+}
+
+.cycle-item {
+  background-color: #f8f9fa;
+  transition: all 0.3s ease;
+}
+
+.cycle-item:hover {
+  background-color: #e9ecef;
+}
+
+.step-item {
+  background-color: #ffffff;
+  transition: all 0.3s ease;
+}
+
+.step-item:hover {
+  background-color: #f8f9fa;
+}
+
+.cycle-item .btn-danger {
+  opacity: 0.7;
+  transition: opacity 0.3s ease;
+}
+
+.cycle-item:hover .btn-danger {
+  opacity: 1;
+}
+
+.cycles-container {
+  max-height: 600px;
+  overflow-y: auto;
+  padding-right: 10px;
+}
+
+.cycles-container::-webkit-scrollbar {
+  width: 8px;
+}
+
+.cycles-container::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.cycles-container::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+.cycles-container::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+.alert-info {
+  background-color: #e3f2fd;
+  border-color: #90caf9;
+  color: #0d47a1;
+} 
