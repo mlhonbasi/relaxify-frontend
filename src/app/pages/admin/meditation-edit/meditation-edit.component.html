@@ -1,0 +1,22 @@
+<div class="container" *ngIf="model">
+  <h2>Meditasyon İçeriği Düzenle</h2>
+
+  <label>Başlık:</label>
+  <input type="text" [(ngModel)]="model.title" />
+
+  <label>Açıklama:</label>
+  <textarea rows="3" [(ngModel)]="model.description"></textarea>
+
+  <label>Görsel Yolu:</label>
+  <input type="text" [(ngModel)]="model.imagePath" />
+
+  <label>Aktif mi?</label>
+  <input type="checkbox" [(ngModel)]="model.isActive" />
+
+  <hr />
+
+  <label>Adımlar (JSON formatında):</label>
+  <textarea rows="10" [(ngModel)]="model.steps"></textarea>
+
+  <button (click)="onSubmit()">Kaydet</button>
+</div>

@@ -2,6 +2,8 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import {LogRequest} from '../../models/log-request.model';
+import {ContentDto} from '../../models/contentdto-model';
+import {UpdateContentRequest} from '../../models/updatecontentreq-model';
 
 @Injectable({
   providedIn: 'root'
@@ -11,6 +13,8 @@ export class ContentService {
   private apiMeditationUrl:string = "https://localhost:44399/api/meditationcontent";
   private apiMusicUrl:string = "https://localhost:44399/api/musiccontent";
   private apiGameUrl :string ="https://localhost:44399/api/gamecontent";
+  private adminApiUrl = 'https://localhost:44399/api/admin/contents';
+
   constructor(private http: HttpClient) {}
 
   toggleFavoriteBreathing(contentId: string): Observable<{ success: boolean; isFavorite: boolean }> {
@@ -40,6 +44,24 @@ export class ContentService {
   logContentUsage(log: LogRequest): Observable<any> {
     return this.http.post('https://localhost:44399/api/usercontentlog', log);
   }
+// Tüm içerikleri getir
+  getAll(): Observable<ContentDto[]> {
+    return this.http.get<ContentDto[]>(this.adminApiUrl);
+  }
 
+// Tekil içerik getir
+  getById(id: string): Observable<ContentDto> {
+    return this.http.get<ContentDto>(`${this.adminApiUrl}/${id}`);
+  }
+
+// İçerik güncelle
+  update(id: string, request: UpdateContentRequest): Observable<void> {
+    return this.http.put<void>(`${this.adminApiUrl}/${id}`, request);
+  }
+
+// İçerik sil (soft delete)
+  delete(id: string): Observable<void> {
+    return this.http.delete<void>(`${this.adminApiUrl}/${id}`);
+  }
 
 }

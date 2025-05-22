@@ -1,0 +1,45 @@
+<div class="container" *ngIf="model">
+  <h2>Müzik İçeriği Düzenle</h2>
+
+  <label>Başlık:</label>
+  <input type="text" [(ngModel)]="model.title" />
+
+  <label>Açıklama:</label>
+  <textarea rows="3" [(ngModel)]="model.description"></textarea>
+
+  <label>Görsel Yolu:</label>
+  <input type="text" [(ngModel)]="model.imagePath" />
+
+  <label>Aktif mi?</label>
+  <input type="checkbox" [(ngModel)]="model.isActive" />
+
+  <hr />
+
+  <label>Kategori:</label>
+  <select [(ngModel)]="model.category">
+    <option [value]="categoryEnum.Relaxation">Rahatlama</option>
+    <option [value]="categoryEnum.Nature">Doğa</option>
+    <option [value]="categoryEnum.Sleep">Uyku</option>
+    <option [value]="categoryEnum.Instrumental">Enstrümantal</option>
+    <option [value]="categoryEnum.Focus">Odaklanma</option>
+    <option [value]="categoryEnum.Meditation">Meditasyon</option>
+    <option [value]="categoryEnum.NatureSounds">Doğa Sesleri</option>
+    <option [value]="categoryEnum.WhiteNoise">Beyaz Gürültü</option>
+    <option [value]="categoryEnum.ASMR">ASMR</option>
+    <option [value]="categoryEnum.BinauralBeats">Binaural Beats</option>
+    <option [value]="categoryEnum.Classical">Klasik</option>
+    <option [value]="categoryEnum.Jazz">Caz</option>
+    <option [value]="categoryEnum.Ambient">Ambient</option>
+    <option [value]="categoryEnum.LoFiHipHop">Lo-Fi Hip Hop</option>
+    <option [value]="categoryEnum.Soundscapes">Ses Manzaraları</option>
+
+  </select>
+
+  <label>Müzik Dosyası Yolu:</label>
+  <input type="text" [(ngModel)]="model.filePath" />
+
+  <label>Süre (saniye):</label>
+  <input type="number" [(ngModel)]="model.duration" />
+
+  <button (click)="onSubmit()">Kaydet</button>
+</div>
