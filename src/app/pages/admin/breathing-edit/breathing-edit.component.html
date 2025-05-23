@@ -1,46 +1,82 @@
-<div class="container" *ngIf="model">
-  <h2>Nefes Egzersizi Düzenle</h2>
-
-  <!-- Content bilgileri -->
-  <div class="form-group">
-    <label>Başlık:</label>
-    <input type="text" [(ngModel)]="model.title" />
+<div class="admin-container" *ngIf="model">
+  <div class="admin-header">
+    <h2>Nefes Egzersizi Düzenle</h2>
   </div>
 
-  <div class="form-group">
-    <label>Açıklama:</label>
-    <textarea rows="3" [(ngModel)]="model.description"></textarea>
-  </div>
+  <form (ngSubmit)="onSubmit()" #breathingForm="ngForm">
+    <div class="admin-card">
+      <div class="admin-form-group">
+        <label for="title" class="admin-form-label">Başlık</label>
+        <input type="text" class="admin-form-control" id="title" name="title" [(ngModel)]="model.title" [ngModelOptions]="{standalone: true}" required>
+      </div>
 
-  <div class="form-group">
-    <label>Görsel Yolu (ImagePath):</label>
-    <input type="text" [(ngModel)]="model.imagePath" />
-  </div>
+      <div class="admin-form-group">
+        <label for="description" class="admin-form-label">Açıklama</label>
+        <textarea class="admin-form-control admin-textarea" id="description" name="description" [(ngModel)]="model.description" [ngModelOptions]="{standalone: true}" required></textarea>
+      </div>
 
-  <div class="form-group">
-    <label>Aktif mi?</label>
-    <input type="checkbox" [(ngModel)]="model.isActive" />
-  </div>
+      <div class="admin-form-group">
+        <label for="imagePath" class="admin-form-label">Görsel Yolu</label>
+        <input type="text" class="admin-form-control" id="imagePath" name="imagePath" [(ngModel)]="model.imagePath" [ngModelOptions]="{standalone: true}" required>
+      </div>
+    </div>
 
-  <hr />
+    <div class="admin-card">
+      <div class="admin-form-group">
+        <label class="admin-form-label">Nefes Egzersizi Döngüleri</label>
+        <div class="admin-steps-container">
+          <div *ngFor="let cycle of cycles; let cycleIndex = index" class="admin-step-item">
+            <div class="admin-step-header">
+              <h5 class="admin-step-title">Döngü {{cycleIndex + 1}}</h5>
+              <button type="button" class="admin-btn admin-btn-danger" (click)="removeCycle(cycleIndex)">
+                <i class="bi bi-trash"></i> Döngüyü Sil
+              </button>
+            </div>
+            <div class="admin-step-content">
+              <div *ngFor="let step of cycle; let stepIndex = index" class="admin-form-group">
+                <div class="admin-step-item">
+                  <div class="admin-form-group">
+                    <label [for]="'stepTitle' + cycleIndex + '_' + stepIndex" class="admin-form-label">
+                      Adım {{stepIndex + 1}}: {{step.title}}
+                    </label>
+                    <input type="text" class="admin-form-control" [id]="'stepTitle' + cycleIndex + '_' + stepIndex" 
+                           [(ngModel)]="step.title" [name]="'stepTitle' + cycleIndex + '_' + stepIndex" [ngModelOptions]="{standalone: true}" readonly>
+                  </div>
+                  <div class="admin-form-group">
+                    <label [for]="'stepDescription' + cycleIndex + '_' + stepIndex" class="admin-form-label">Açıklama</label>
+                    <textarea class="admin-form-control admin-textarea" [id]="'stepDescription' + cycleIndex + '_' + stepIndex" 
+                              [(ngModel)]="step.description" [name]="'stepDescription' + cycleIndex + '_' + stepIndex" [ngModelOptions]="{standalone: true}" required></textarea>
+                  </div>
+                  <div class="admin-form-group">
+                    <label [for]="'stepDuration' + cycleIndex + '_' + stepIndex" class="admin-form-label">Süre (saniye)</label>
+                    <input type="number" class="admin-form-control" [id]="'stepDuration' + cycleIndex + '_' + stepIndex" 
+                           [(ngModel)]="step.duration" [name]="'stepDuration' + cycleIndex + '_' + stepIndex" [ngModelOptions]="{standalone: true}"
+                           required min="0" (ngModelChange)="calculateTotalDuration()">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="admin-btn admin-btn-secondary" (click)="addCycle()">
+          <i class="bi bi-plus-circle"></i> Yeni Döngü Ekle
+        </button>
+      </div>
+    </div>
 
-  <!-- Breathing özel alanları -->
-  <div class="form-group">
-    <label>Adım Sayısı:</label>
-    <input type="number" [(ngModel)]="model.stepCount" />
-  </div>
+    <div class="admin-card">
+      <div class="admin-alert admin-alert-info">
+        <strong>Toplam Süre:</strong> {{totalDuration}} saniye
+      </div>
 
-  <div class="form-group">
-    <label>Süre (saniye):</label>
-    <input type="number" [(ngModel)]="model.duration" />
-  </div>
+      <div class="admin-checkbox">
+        <input type="checkbox" id="isActive" name="isActive" [(ngModel)]="model.isActive" [ngModelOptions]="{standalone: true}">
+        <label for="isActive">Aktif</label>
+      </div>
 
-  <div class="form-group">
-    <label>Adımlar (JSON formatında):</label>
-    <textarea rows="8" [(ngModel)]="model.steps"></textarea>
-  </div>
-
-  <div class="buttons">
-    <button (click)="onSubmit()">Kaydet</button>
-  </div>
+      <button type="submit" class="admin-btn admin-btn-primary" [disabled]="!breathingForm.form.valid || cycles.length === 0">
+        Kaydet
+      </button>
+    </div>
+  </form>
 </div>

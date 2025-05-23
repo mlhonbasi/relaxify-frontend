@@ -1,45 +1,64 @@
-<div class="container" *ngIf="model">
-  <h2>Müzik İçeriği Düzenle</h2>
+<div class="admin-container" *ngIf="model">
+  <div class="admin-header">
+    <h2>Müzik İçeriği Düzenle</h2>
+  </div>
 
-  <label>Başlık:</label>
-  <input type="text" [(ngModel)]="model.title" />
+  <form (ngSubmit)="onSubmit()" #musicForm="ngForm">
+    <div class="admin-card">
+      <div class="admin-form-group">
+        <label for="title" class="admin-form-label">Başlık</label>
+        <input type="text" class="admin-form-control" id="title" name="title" [(ngModel)]="model.title" [ngModelOptions]="{standalone: true}" required>
+      </div>
 
-  <label>Açıklama:</label>
-  <textarea rows="3" [(ngModel)]="model.description"></textarea>
+      <div class="admin-form-group">
+        <label for="description" class="admin-form-label">Açıklama</label>
+        <textarea class="admin-form-control admin-textarea" id="description" name="description" [(ngModel)]="model.description" [ngModelOptions]="{standalone: true}" required></textarea>
+      </div>
 
-  <label>Görsel Yolu:</label>
-  <input type="text" [(ngModel)]="model.imagePath" />
+      <div class="admin-form-group">
+        <label for="imagePath" class="admin-form-label">Görsel Yolu</label>
+        <input type="text" class="admin-form-control" id="imagePath" name="imagePath" [(ngModel)]="model.imagePath" [ngModelOptions]="{standalone: true}" required>
+      </div>
 
-  <label>Aktif mi?</label>
-  <input type="checkbox" [(ngModel)]="model.isActive" />
+      <div class="admin-form-group">
+        <label for="filePath" class="admin-form-label">Müzik Dosyası Yolu</label>
+        <input type="text" class="admin-form-control" id="filePath" name="filePath" [(ngModel)]="model.filePath" [ngModelOptions]="{standalone: true}" required>
+      </div>
 
-  <hr />
+      <div class="admin-form-group">
+        <label for="category" class="admin-form-label">Kategori</label>
+        <select class="admin-form-control" id="category" name="category" [(ngModel)]="model.category" [ngModelOptions]="{standalone: true}" required>
+          <option [value]="categoryEnum.Relaxation">Rahatlama</option>
+          <option [value]="categoryEnum.Nature">Doğa</option>
+          <option [value]="categoryEnum.Sleep">Uyku</option>
+          <option [value]="categoryEnum.Instrumental">Enstrümantal</option>
+          <option [value]="categoryEnum.Focus">Odaklanma</option>
+          <option [value]="categoryEnum.Meditation">Meditasyon</option>
+          <option [value]="categoryEnum.NatureSounds">Doğa Sesleri</option>
+          <option [value]="categoryEnum.WhiteNoise">Beyaz Gürültü</option>
+          <option [value]="categoryEnum.ASMR">ASMR</option>
+          <option [value]="categoryEnum.BinauralBeats">Binaural Beats</option>
+          <option [value]="categoryEnum.Classical">Klasik</option>
+          <option [value]="categoryEnum.Jazz">Caz</option>
+          <option [value]="categoryEnum.Ambient">Ambient</option>
+          <option [value]="categoryEnum.LoFiHipHop">Lo-Fi Hip Hop</option>
+          <option [value]="categoryEnum.Soundscapes">Ses Manzaraları</option>
+        </select>
+      </div>
 
-  <label>Kategori:</label>
-  <select [(ngModel)]="model.category">
-    <option [value]="categoryEnum.Relaxation">Rahatlama</option>
-    <option [value]="categoryEnum.Nature">Doğa</option>
-    <option [value]="categoryEnum.Sleep">Uyku</option>
-    <option [value]="categoryEnum.Instrumental">Enstrümantal</option>
-    <option [value]="categoryEnum.Focus">Odaklanma</option>
-    <option [value]="categoryEnum.Meditation">Meditasyon</option>
-    <option [value]="categoryEnum.NatureSounds">Doğa Sesleri</option>
-    <option [value]="categoryEnum.WhiteNoise">Beyaz Gürültü</option>
-    <option [value]="categoryEnum.ASMR">ASMR</option>
-    <option [value]="categoryEnum.BinauralBeats">Binaural Beats</option>
-    <option [value]="categoryEnum.Classical">Klasik</option>
-    <option [value]="categoryEnum.Jazz">Caz</option>
-    <option [value]="categoryEnum.Ambient">Ambient</option>
-    <option [value]="categoryEnum.LoFiHipHop">Lo-Fi Hip Hop</option>
-    <option [value]="categoryEnum.Soundscapes">Ses Manzaraları</option>
+      <div class="admin-form-group">
+        <label for="duration" class="admin-form-label">Süre (saniye)</label>
+        <input type="number" class="admin-form-control" id="duration" name="duration" [(ngModel)]="model.duration" [ngModelOptions]="{standalone: true}" required min="1">
+      </div>
 
-  </select>
+      <div class="admin-checkbox">
+        <input type="checkbox" id="isActive" name="isActive" [(ngModel)]="model.isActive" [ngModelOptions]="{standalone: true}">
+        <label for="isActive">Aktif</label>
+      </div>
 
-  <label>Müzik Dosyası Yolu:</label>
-  <input type="text" [(ngModel)]="model.filePath" />
-
-  <label>Süre (saniye):</label>
-  <input type="number" [(ngModel)]="model.duration" />
-
-  <button (click)="onSubmit()">Kaydet</button>
+      <button type="submit" class="admin-btn admin-btn-primary" [disabled]="!musicForm.form.valid">
+        Kaydet
+      </button>
+    </div>
+  </form>
 </div>

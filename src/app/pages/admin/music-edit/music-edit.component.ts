@@ -11,7 +11,10 @@ import {UpdateMusicContentRequest} from '../../../models/updatemusiccontentreq-m
   standalone: true,
   imports: [CommonModule, FormsModule],
   templateUrl: './music-edit.component.html',
-  styleUrls: ['./music-edit.component.css']
+  styleUrls: [
+    './music-edit.component.css',
+    '../admin-styles.css'
+  ]
 })
 export class MusicEditComponent implements OnInit {
   contentId!: string;

@@ -1,22 +1,67 @@
-<div class="container" *ngIf="model">
-  <h2>Meditasyon İçeriği Düzenle</h2>
+<pre>{{ model | json }}</pre>
+<div class="admin-container" *ngIf="model">
+  <div class="admin-header">
+    <h2>Meditasyon İçeriği Düzenle</h2>
+  </div>
 
-  <label>Başlık:</label>
-  <input type="text" [(ngModel)]="model.title" />
+  <form (ngSubmit)="onSubmit()" #meditationForm="ngForm">
+    <div class="admin-card">
+      <div class="admin-form-group">
+        <label for="title" class="admin-form-label">Başlık</label>
+        <input type="text" class="admin-form-control" id="title" name="title" [(ngModel)]="model.title" [ngModelOptions]="{standalone: true}" required>
+      </div>
 
-  <label>Açıklama:</label>
-  <textarea rows="3" [(ngModel)]="model.description"></textarea>
+      <div class="admin-form-group">
+        <label for="description" class="admin-form-label">Açıklama</label>
+        <textarea class="admin-form-control admin-textarea" id="description" name="description" [(ngModel)]="model.description" [ngModelOptions]="{standalone: true}" required></textarea>
+      </div>
 
-  <label>Görsel Yolu:</label>
-  <input type="text" [(ngModel)]="model.imagePath" />
+      <div class="admin-form-group">
+        <label for="imagePath" class="admin-form-label">Görsel Yolu</label>
+        <input type="text" class="admin-form-control" id="imagePath" name="imagePath" [(ngModel)]="model.imagePath" [ngModelOptions]="{standalone: true}" required>
+      </div>
+    </div>
 
-  <label>Aktif mi?</label>
-  <input type="checkbox" [(ngModel)]="model.isActive" />
+    <div class="admin-card">
+      <div class="admin-form-group">
+        <label class="admin-form-label">Meditasyon Adımları</label>
+        <div class="admin-steps-container">
+          <div *ngFor="let step of steps; let i = index" class="admin-step-item">
+            <div class="admin-step-header">
+              <h5 class="admin-step-title">Adım {{i + 1}}</h5>
+              <button type="button" class="admin-btn admin-btn-danger" (click)="removeStep(i)">
+                <i class="bi bi-trash"></i> Adımı Sil
+              </button>
+            </div>
+            <div class="admin-step-content">
+              <div class="admin-form-group">
+                <label [for]="'stepTitle' + i" class="admin-form-label">Başlık</label>
+                <input type="text" class="admin-form-control" [id]="'stepTitle' + i"
+                       [(ngModel)]="step.title" [name]="'stepTitle' + i" [ngModelOptions]="{standalone: true}" required>
+              </div>
+              <div class="admin-form-group">
+                <label [for]="'stepDescription' + i" class="admin-form-label">Açıklama</label>
+                <textarea class="admin-form-control admin-textarea" [id]="'stepDescription' + i"
+                          [(ngModel)]="step.description" [name]="'stepDescription' + i" [ngModelOptions]="{standalone: true}" required></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="admin-btn admin-btn-secondary" (click)="addStep()">
+          <i class="bi bi-plus-circle"></i> Yeni Adım Ekle
+        </button>
+      </div>
+    </div>
 
-  <hr />
+    <div class="admin-card">
+      <div class="admin-checkbox">
+        <input type="checkbox" id="isActive" name="isActive" [(ngModel)]="model.isActive" [ngModelOptions]="{standalone: true}">
+        <label for="isActive">Aktif</label>
+      </div>
 
-  <label>Adımlar (JSON formatında):</label>
-  <textarea rows="10" [(ngModel)]="model.steps"></textarea>
-
-  <button (click)="onSubmit()">Kaydet</button>
+      <button type="submit" class="admin-btn admin-btn-primary" [disabled]="!meditationForm.form.valid || steps.length === 0">
+        Kaydet
+      </button>
+    </div>
+  </form>
 </div>
