@@ -97,32 +97,60 @@
       </div>
     </div>
 
+
     <!-- Progress Section -->
-    <div class="card progress-card">
+    <div class="card progress-card" *ngIf="progressStats?.length">
       <div class="card-header">
         <h2>İlerleme Durumu</h2>
       </div>
       <div class="progress-content">
-        <div class="progress-item">
+        <div class="progress-item" *ngFor="let item of progressStats">
           <div class="progress-info">
-            <h4>Haftalık Hedef</h4>
-            <span>3/5 gün</span>
+            <h4>{{ getCategoryName(item.category) }}</h4>
+            <span>{{ item.usedDays }}/{{ item.targetDays }} gün |
+              {{ item.usedMinutes }}/{{ item.targetMinutes }} dk</span>
           </div>
+
+          <!-- Günlük hedef barı -->
           <div class="progress-bar">
-            <div class="progress" style="width: 60%"></div>
+            <div class="progress" [style.width.%]="item.completionRateDays"></div>
           </div>
-        </div>
-        <div class="progress-item">
-          <div class="progress-info">
-            <h4>Meditasyon Süresi</h4>
-            <span>120/180 dk</span>
-          </div>
+
+          <!-- Süre hedef barı -->
           <div class="progress-bar">
-            <div class="progress" style="width: 66%"></div>
+            <div class="progress green" [style.width.%]="item.completionRateMinutes"></div>
           </div>
+
+          <!-- Dinamik mesaj -->
+          <p class="progress-message">{{ item.message }}</p>
         </div>
       </div>
     </div>
+
+
+    <!-- Progress Section (Dinamik) -->
+<!--    <div class="card progress-card" *ngIf="progressStats.length">-->
+<!--      <div class="card-header">-->
+<!--        <h2>İlerleme Durumu</h2>-->
+<!--      </div>-->
+<!--      <div class="progress-content" *ngFor="let item of progressStats">-->
+<!--        <div class="progress-info">-->
+<!--          <h4>{{ getCategoryName(item.category) }}</h4>-->
+<!--          <span>{{ item.usedDays }}/{{ item.targetDays }} gün | {{ item.usedMinutes }}/{{ item.targetMinutes }} dk</span>-->
+<!--        </div>-->
+
+<!--        <div class="progress-bar">-->
+<!--          <div class="progress" [style.width.%]="item.completionRateDays"></div>-->
+<!--        </div>-->
+
+<!--        <div class="progress-bar" style="margin-top: 5px;">-->
+<!--          <div class="progress" [style.width.%]="item.completionRateMinutes" style="background-color:#4caf50;"></div>-->
+<!--        </div>-->
+
+<!--        <p class="progress-message">{{ item.message }}</p>-->
+<!--      </div>-->
+<!--    </div>-->
+
 
   </div>
 </div>

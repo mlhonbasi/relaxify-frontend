@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { StressTestService } from '../../core/services/StressTestService';
 import { Chart } from 'chart.js/auto';
 import { StressSummary } from '../../models/stress-summary.model';
+import { ProgressStats } from '../../models/progress-stats.model';
 
 @Component({
   standalone: true,
@@ -30,6 +31,7 @@ export class StressReportComponent implements OnInit {
   private usageChartInstance: Chart | null = null;
   private stressChartInstance: Chart | null = null;
 
+  progressStats: ProgressStats[] = [];
 
   constructor(private stressService: StressTestService) {}
 
@@ -40,6 +42,15 @@ export class StressReportComponent implements OnInit {
       },
       error: (err) => {
         console.error('Sonuç alınamadı:', err);
+      }
+    });
+    this.stressService.getProgressStats().subscribe({
+      next: (stats) => {
+        console.log("Progress verisi:", stats);
+        this.progressStats = stats.map(item => ({
+          ...item,
+          message: this.generateMotivationalMessage(item)
+        }));
       }
     });
 
@@ -104,6 +115,15 @@ export class StressReportComponent implements OnInit {
         console.error('Kullanım istatistikleri alınamadı:', err);
       }
     });
+  }
+  getCategoryName(cat: string | number): string {
+    const map: { [key: number]: string } = {
+      0: 'Nefes',
+      1: 'Müzik',
+      2: 'Meditasyon',
+      3: 'Oyun'
+    };
+    return map[+cat] || 'Bilinmeyen';
   }
 
   getColorForLevel(level: string): string {
@@ -231,6 +251,17 @@ export class StressReportComponent implements OnInit {
         }
       }
     });
+  }
+  generateMotivationalMessage(item: ProgressStats): string {
+    if (item.goalCompleted) {
+      return '🎉 Harika! Bu haftaki hedefini tamamladın.';
+    } else if (item.completionRateDays >= 80 || item.completionRateMinutes >= 80) {
+      return '💪 Çok yaklaştın, az kaldı!';
+    } else if (item.completionRateDays >= 40 || item.completionRateMinutes >= 40) {
+      return '🔄 Bu hafta biraz eksik kaldı, ama haftaya birlikte başarırız!';
+    } else {
+      return '🌱 Yeni bir başlangıç için hazır ol. Haftaya güzel bir ritim tutturabiliriz!';
+    }
   }
 
 }

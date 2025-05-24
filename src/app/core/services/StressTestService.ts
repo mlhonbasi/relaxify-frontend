@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { StressSummary } from '../../models/stress-summary.model';
 import { UsageStats } from '../../models/usage-stats.model';
+import { ProgressStats } from '../../models/progress-stats.model';
 
 @Injectable({
   providedIn: 'root'
@@ -37,6 +38,9 @@ export class StressTestService {
     return this.http.get<any[]>(`https://localhost:44399/api/usercontentlog/getcategoryusage?filter=${filter}`);
   }
 
+  getProgressStats(): Observable<ProgressStats[]> {
+    return this.http.get<ProgressStats[]>('https://localhost:44399/api/usercontentlog/progress');
+  }
 
   // getCategoryUsage(): Observable<any[]> {
   //   return this.http.get<any[]>('https://localhost:44399/api/usercontentlog/getcategoryusage');
