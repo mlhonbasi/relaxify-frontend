@@ -27,6 +27,10 @@ export class StressReportComponent implements OnInit {
   mostUsedCategory = '';
   dailyAverageMinutes = 0;
 
+  private usageChartInstance: Chart | null = null;
+  private stressChartInstance: Chart | null = null;
+
+
   constructor(private stressService: StressTestService) {}
 
   ngOnInit(): void {
@@ -66,6 +70,7 @@ export class StressReportComponent implements OnInit {
   loadStressHistory() {
     this.stressService.getUserResults(this.selectedFilter).subscribe({
       next: (results) => {
+        console.log("📈 Gelen stres geçmişi:", results);
         this.stressHistory = results.map((item: any) => ({
           date: new Date(item.createdAt).toLocaleString('tr-TR', {
             day: '2-digit',
@@ -110,9 +115,12 @@ export class StressReportComponent implements OnInit {
 
   drawChart() {
     const canvas = document.getElementById('stressChart') as HTMLCanvasElement;
-    const ctx = canvas?.getContext('2d');
-    if (!ctx || !this.stressHistory.length) return;
-    Chart.getChart(canvas)?.destroy();
+    if (!canvas || !this.stressHistory.length) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    // 🔥 Eski grafik varsa sil
+    this.stressChartInstance?.destroy();
 
     const scores = this.stressHistory.map(item => item.score);
     const dates = this.stressHistory.map(item => item.date);
@@ -128,7 +136,7 @@ export class StressReportComponent implements OnInit {
       return gradient;
     };
 
-    new Chart(ctx, {
+    this.stressChartInstance = new Chart(ctx, {
       type: 'line',
       data: {
         labels: dates,
@@ -161,14 +169,16 @@ export class StressReportComponent implements OnInit {
     });
   }
 
+
   drawUsageChart() {
     const canvas = document.getElementById('usageChart') as HTMLCanvasElement;
     if (!canvas || !this.categoryUsage.length) return;
     const ctx = canvas.getContext('2d');
-
-    Chart.getChart(canvas)?.destroy();
-
     if (!ctx) return;
+
+    // 🔥 Eski grafik varsa sil
+    this.usageChartInstance?.destroy();
+
     const translatedLabels: { [key: string]: string } = {
       Breathing: 'Nefes Egzersizi',
       Meditation: 'Meditasyon',
@@ -185,7 +195,7 @@ export class StressReportComponent implements OnInit {
       'rgba(153, 102, 255, 0.7)'
     ];
 
-    new Chart(ctx, {
+    this.usageChartInstance = new Chart(ctx, {
       type: 'doughnut',
       data: {
         labels,
@@ -222,4 +232,5 @@ export class StressReportComponent implements OnInit {
       }
     });
   }
+
 }
