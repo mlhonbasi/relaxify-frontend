@@ -1,25 +1,128 @@
-<div class="report-wrapper">
-  <div class="highlight-card" *ngIf="lastResult">
-    <h2>🧠 Son Stres Testi Sonucun</h2>
-    <p><strong>Puan:</strong> {{ lastResult.score }}</p>
-    <p><strong>Seviye:</strong> {{ lastResult.stressLevel }}</p>
-    <p><strong>Tarih:</strong> {{ lastResult.createdAt | date:'longDate' }}</p>
+<div class="stress-report-container">
+  <!-- Header Section -->
+  <div class="header-section">
+    <h1>Stres Raporu</h1>
+    <p class="subtitle">Stres seviyenizi ve aktivite kullanımınızı takip edin</p>
   </div>
 
-  <div class="chart-card" [style.display]="stressHistory.length > 0 ? 'block' : 'none'">
-    <h2>📈 Son günlerde stres seviyen nasıl değişmiş?</h2>
-    <p class="chart-hint">
-      Bu grafik stres skorlarının zaman içindeki değişimini gösterir.
-      Artışlar, düşüşler ve genel eğilimi buradan takip edebilirsin.
-    </p>
-    <canvas id="stressChart" width="800" height="400"></canvas>
+  <!-- Filtre Seçimi (Tüm sayfa için geçerli) -->
+  <div class="time-filter">
+    <button
+      *ngFor="let f of filterOptions"
+      [class.active]="selectedFilter === f"
+      (click)="setFilter(f)">
+      {{ f === 'daily' ? 'Günlük' : f === 'weekly' ? 'Haftalık' : 'Aylık' }}
+    </button>
   </div>
 
-  <div class="chart-card" [style.display]="categoryUsage.length > 0 ? 'block' : 'none'">
-    <h2>🧘 Hangi içerikleri daha çok kullandın?</h2>
-    <canvas id="usageChart" width="600" height="400"></canvas>
-  </div>
+  <!-- Main Content Grid -->
+  <div class="main-grid">
 
+    <!-- Last Result Card -->
+    <div class="card last-result-card" *ngIf="lastResult">
+      <div class="card-header">
+        <h2>Son Test Sonucu</h2>
+        <span class="date">{{lastResult.createdAt | date:'dd MMM HH:mm'}}</span>
+      </div>
+      <div class="result-content">
+        <div class="score-circle" [style.background-color]="getColorForLevel(lastResult.stressLevel)">
+          <span class="score">{{lastResult.score}}</span>
+          <span class="label">Puan</span>
+        </div>
+        <div class="level-info">
+          <h3>Stres Seviyesi</h3>
+          <p class="level" [style.color]="getColorForLevel(lastResult.stressLevel)">{{lastResult.stressLevel}}</p>
+          <div class="stress-tips">
+            <h4>Öneriler</h4>
+            <ul>
+              <li>Günlük 15 dakika meditasyon yapın</li>
+              <li>Düzenli nefes egzersizleri uygulayın</li>
+              <li>Yeterli uyku alın (7-8 saat)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stress History Chart -->
+    <div class="card chart-card stress-history" *ngIf="summary">
+      <div class="card-header">
+        <h2>Stres Geçmişi</h2>
+        <div class="chart-legend">
+          <span class="legend-item"><span class="dot low"></span>Düşük</span>
+          <span class="legend-item"><span class="dot medium"></span>Orta</span>
+          <span class="legend-item"><span class="dot high"></span>Yüksek</span>
+        </div>
+      </div>
+      <div class="chart-container">
+        <canvas id="stressChart"></canvas>
+      </div>
+      <div class="chart-insights">
+        <div class="insight-card">
+          <h4>Ortalama Stres Seviyesi</h4>
+          <p class="insight-value">{{ summary.averageScore | number: '1.0-1' }}</p>
+        </div>
+        <div class="insight-card">
+          <h4>En Yüksek Seviye</h4>
+          <p class="insight-value">{{ summary.maxScore }}</p>
+        </div>
+        <div class="insight-card">
+          <h4>En Düşük Seviye</h4>
+          <p class="insight-value">{{ summary.minScore }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Category Usage Chart -->
+    <div class="card chart-card usage-history">
+      <div class="card-header">
+        <h2>Aktivite Kullanımı</h2>
+      </div>
+      <div class="chart-container">
+        <canvas id="usageChart"></canvas>
+      </div>
+      <div class="usage-stats">
+        <div class="stat-card">
+          <h4>Toplam Kullanım</h4>
+          <p class="stat-value">{{ totalDurationMinutes }} dk</p>
+        </div>
+        <div class="stat-card">
+          <h4>En Çok Kullanılan</h4>
+          <p class="stat-value">{{ mostUsedCategory }}</p>
+        </div>
+        <div class="stat-card">
+          <h4>Günlük Ortalama</h4>
+          <p class="stat-value">{{ dailyAverageMinutes }} dk</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Progress Section -->
+    <div class="card progress-card">
+      <div class="card-header">
+        <h2>İlerleme Durumu</h2>
+      </div>
+      <div class="progress-content">
+        <div class="progress-item">
+          <div class="progress-info">
+            <h4>Haftalık Hedef</h4>
+            <span>3/5 gün</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress" style="width: 60%"></div>
+          </div>
+        </div>
+        <div class="progress-item">
+          <div class="progress-info">
+            <h4>Meditasyon Süresi</h4>
+            <span>120/180 dk</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress" style="width: 66%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
 </div>
-
-

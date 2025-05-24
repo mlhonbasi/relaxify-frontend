@@ -1,6 +1,8 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { StressSummary } from '../../models/stress-summary.model';
+import { UsageStats } from '../../models/usage-stats.model';
 
 @Injectable({
   providedIn: 'root'
@@ -17,16 +19,33 @@ export class StressTestService {
     const body = { score, stressLevel };
     return this.http.post(`${this.testResultUrl}/submit`, body);
   }
-  getUserResults(): Observable<any[]> {
-    return this.http.get<any[]>(`${this.testResultUrl}/user-results`);
+  getUserResults(filter: 'daily' | 'weekly' | 'monthly'): Observable<any[]> {
+    return this.http.get<any[]>(`${this.testResultUrl}/user-results?filter=${filter}`);
   }
+  getUsageStats(filter: 'daily' | 'weekly' | 'monthly'): Observable<UsageStats> {
+    return this.http.get<UsageStats>(`${this.testResultUrl}/../usercontentlog/usagestats?filter=${filter}`);
+  }
+
+  // getUserResults(): Observable<any[]> {
+  //   return this.http.get<any[]>(`${this.testResultUrl}/user-results`);
+  // }
 
   getLastResult(): Observable<any> {
     return this.http.get(`${this.testResultUrl}/last`);
   }
-  getCategoryUsage(): Observable<any[]> {
-    return this.http.get<any[]>('https://localhost:44399/api/usercontentlog/getcategoryusage');
+  getCategoryUsage(filter: 'daily' | 'weekly' | 'monthly'): Observable<any[]> {
+    return this.http.get<any[]>(`https://localhost:44399/api/usercontentlog/getcategoryusage?filter=${filter}`);
   }
+
+
+  // getCategoryUsage(): Observable<any[]> {
+  //   return this.http.get<any[]>('https://localhost:44399/api/usercontentlog/getcategoryusage');
+  // }
+
+  getSummary(filter: 'daily' | 'weekly' | 'monthly'): Observable<StressSummary> {
+    return this.http.get<StressSummary>(`${this.testResultUrl}/summary?filter=${filter}`);
+  }
+
 
 
 

@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import {StressTestService} from '../../core/services/StressTestService';
-import {Chart} from 'chart.js/auto';
-import { forkJoin } from 'rxjs';
+import { StressTestService } from '../../core/services/StressTestService';
+import { Chart } from 'chart.js/auto';
+import { StressSummary } from '../../models/stress-summary.model';
 
 @Component({
   standalone: true,
@@ -16,25 +16,57 @@ export class StressReportComponent implements OnInit {
   stressHistory: { date: string, score: number, level: string }[] = [];
   categoryUsage: { category: string, totalDuration: number }[] = [];
 
+  // 🔧 null yapılabilir tanım
+  summary: StressSummary | null = null;
+
+  // 🔧 Enum type olarak tanımlandı
+  selectedFilter: 'daily' | 'weekly' | 'monthly' = 'weekly';
+  filterOptions: Array<'daily' | 'weekly' | 'monthly'> = ['daily', 'weekly', 'monthly'];
+
+  totalDurationMinutes = 0;
+  mostUsedCategory = '';
+  dailyAverageMinutes = 0;
+
   constructor(private stressService: StressTestService) {}
 
   ngOnInit(): void {
     this.stressService.getLastResult().subscribe({
       next: (data) => {
         this.lastResult = data;
-        console.log('Son test sonucu:', data);
       },
       error: (err) => {
         console.error('Sonuç alınamadı:', err);
       }
     });
 
-    forkJoin({
-      stressHistory: this.stressService.getUserResults(),
-      categoryUsage: this.stressService.getCategoryUsage()
-    }).subscribe({
+    this.loadSummary();
+    this.loadStressHistory();
+    this.loadUsageStats();
+  }
+
+  setFilter(filter: 'daily' | 'weekly' | 'monthly') {
+    if (this.selectedFilter === filter) return;
+    this.selectedFilter = filter;
+    this.loadSummary();
+    this.loadStressHistory();
+    this.loadUsageStats();
+  }
+
+  loadSummary() {
+    this.stressService.getSummary(this.selectedFilter).subscribe({
+      next: (data) => {
+        this.summary = data;
+      },
+      error: (err) => {
+        console.error('Özet alınamadı:', err);
+      }
+    });
+  }
+
+  loadStressHistory() {
+    this.stressService.getUserResults(this.selectedFilter).subscribe({
       next: (results) => {
-        this.stressHistory = results.stressHistory.map((item: any) => ({
+        this.stressHistory = results.map((item: any) => ({
           date: new Date(item.createdAt).toLocaleString('tr-TR', {
             day: '2-digit',
             month: 'short',
@@ -44,52 +76,57 @@ export class StressReportComponent implements OnInit {
           score: item.score,
           level: item.stressLevel
         }));
-        this.categoryUsage = results.categoryUsage;
-
-        console.log('Stres geçmişi (grafik için):', this.stressHistory);
-        console.log('Kategorik kullanım süresi:', this.categoryUsage);
-
-        // Wait for DOM to update after data is available
-        setTimeout(() => {
-          this.drawChart();
-          console.log('🧩 drawUsageChart çağrılıyor');
-          this.drawUsageChart();
-        }, 0);
-
-      },
-      error: (err) => {
-        console.error('Grafik verileri yüklenemedi:', err);
+        setTimeout(() => this.drawChart(), 0);
       }
     });
-
   }
+
+  loadUsageStats() {
+    this.stressService.getUsageStats(this.selectedFilter).subscribe({
+      next: (stats) => {
+        this.totalDurationMinutes = stats.totalMinutes;
+        this.mostUsedCategory = stats.mostUsedCategory;
+        this.dailyAverageMinutes = stats.dailyAverageMinutes;
+
+        this.stressService.getCategoryUsage(this.selectedFilter).subscribe({
+          next: (usage) => {
+            this.categoryUsage = usage;
+            setTimeout(() => this.drawUsageChart(), 0);
+          }
+        });
+      },
+      error: (err) => {
+        console.error('Kullanım istatistikleri alınamadı:', err);
+      }
+    });
+  }
+
   getColorForLevel(level: string): string {
-    if (level.includes('Düşük')) return '#4caf50'; // yeşil
-    if (level.includes('Orta')) return '#ffa000';  // turuncu
-    if (level.includes('Yüksek')) return '#e53935'; // kırmızı
-    return '#9e9e9e'; // gri fallback
+    if (level.includes('Düşük')) return '#4caf50';
+    if (level.includes('Orta')) return '#ffa000';
+    if (level.includes('Yüksek')) return '#e53935';
+    return '#9e9e9e';
   }
 
   drawChart() {
     const canvas = document.getElementById('stressChart') as HTMLCanvasElement;
     const ctx = canvas?.getContext('2d');
-
-    if (!ctx || !this.stressHistory.length) {
-      console.error('Stress chart canvas not found or data is empty.');
-      return;
-    }
+    if (!ctx || !this.stressHistory.length) return;
+    Chart.getChart(canvas)?.destroy();
 
     const scores = this.stressHistory.map(item => item.score);
     const dates = this.stressHistory.map(item => item.date);
-    const pointColors = this.stressHistory.map(item =>
-      this.getColorForLevel(item.level)
-    );
-    const gradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
+    const pointColors = this.stressHistory.map(item => this.getColorForLevel(item.level));
 
-// Alt → üst (yeşil → kırmızı)
-    gradient.addColorStop(0, '#e53935'); // en yüksek (kırmızı)
-    gradient.addColorStop(0.5, '#ffa000'); // orta (sarı)
-    gradient.addColorStop(1, '#4caf50'); // en düşük (yeşil)
+    const createGradient = (chartContext: any) => {
+      const { ctx, chartArea } = chartContext.chart;
+      if (!chartArea) return null;
+      const gradient = ctx.createLinearGradient(0, chartArea.top, 0, chartArea.bottom);
+      gradient.addColorStop(0, '#e53935');
+      gradient.addColorStop(0.5, '#ffa000');
+      gradient.addColorStop(1, '#4caf50');
+      return gradient;
+    };
 
     new Chart(ctx, {
       type: 'line',
@@ -99,50 +136,39 @@ export class StressReportComponent implements OnInit {
           label: 'Stres Puanı',
           data: scores,
           fill: true,
-          borderColor: gradient,
+          borderColor: createGradient,
           backgroundColor: 'rgba(66, 165, 245, 0.2)',
           tension: 0.4,
           pointBackgroundColor: pointColors,
           pointRadius: 5,
-          pointHoverRadius : 7,
+          pointHoverRadius: 7,
         }]
       },
       options: {
         responsive: true,
+        maintainAspectRatio: false,
         scales: {
           y: {
             beginAtZero: true,
             max: 40,
-            title: {
-              display: true,
-              text: 'Stres Skoru'
-            }
+            title: { display: true, text: 'Stres Skoru' }
           },
           x: {
-            title: {
-              display: true,
-              text: 'Tarih',
-            }
-
+            title: { display: true, text: 'Tarih' }
           }
         }
       }
     });
   }
+
   drawUsageChart() {
     const canvas = document.getElementById('usageChart') as HTMLCanvasElement;
-    console.log('Canvas (usageChart):', canvas);  // null gelirse DOM'da yok!
-    if (!canvas || !this.categoryUsage.length) {
-      console.error('Usage chart canvas not found or data is empty.');
-      return;
-    }
-
+    if (!canvas || !this.categoryUsage.length) return;
     const ctx = canvas.getContext('2d');
-    if (!ctx) {
-       console.error('Usage chart canvas context not found.');
-       return;
-    }
 
+    Chart.getChart(canvas)?.destroy();
+
+    if (!ctx) return;
     const translatedLabels: { [key: string]: string } = {
       Breathing: 'Nefes Egzersizi',
       Meditation: 'Meditasyon',
@@ -152,7 +178,6 @@ export class StressReportComponent implements OnInit {
 
     const labels = this.categoryUsage.map(c => translatedLabels[c.category] || c.category);
     const durations = this.categoryUsage.map(c => c.totalDuration);
-
     const colors = [
       'rgba(255, 99, 132, 0.7)',
       'rgba(75, 192, 192, 0.7)',
@@ -173,6 +198,7 @@ export class StressReportComponent implements OnInit {
       },
       options: {
         responsive: true,
+        maintainAspectRatio: false,
         plugins: {
           title: {
             display: true,
@@ -181,7 +207,7 @@ export class StressReportComponent implements OnInit {
           },
           tooltip: {
             callbacks: {
-              label: function(context) {
+              label: (context) => {
                 const seconds = context.parsed;
                 const mins = Math.floor(seconds / 60);
                 const secs = seconds % 60;
@@ -196,6 +222,4 @@ export class StressReportComponent implements OnInit {
       }
     });
   }
-
-
 }
