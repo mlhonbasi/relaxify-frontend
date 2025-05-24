@@ -5,6 +5,7 @@ import { Router } from '@angular/router';
 import { MeditationService } from '../../../core/services/MeditationService';
 import { CreateMeditationContentRequest } from '../../../models/createmeditationcontentreq-model';
 import { MeditationStep } from '../../../models/meditation-detail.model';
+import { FileUploadService } from '../../../core/services/FileUploadService';
 
 @Component({
   selector: 'app-meditation-create',
@@ -25,11 +26,21 @@ export class MeditationCreateComponent {
   };
 
   steps: MeditationStep[] = [];
+  selectedFile: File | null = null;
+  isUploading = false;
 
   constructor(
     private meditationService: MeditationService,
+    private fileUploadService: FileUploadService,
     private router: Router
   ) {}
+
+  onFileSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    if (input.files && input.files.length > 0) {
+      this.selectedFile = input.files[0];
+    }
+  }
 
   addStep(): void {
     this.steps.push({ title: '', description: '' });
@@ -40,22 +51,39 @@ export class MeditationCreateComponent {
   }
 
   onSubmit(): void {
-    const createRequest: CreateMeditationContentRequest = {
-      contentRequest: {
-        title: this.model.title,
-        description: this.model.description,
-        imagePath: this.model.imagePath,
-        isActive: this.model.isActive
-      },
-      steps: JSON.stringify(this.steps)
-    };
+    if (!this.selectedFile) {
+      alert('Lütfen bir görsel seçin');
+      return;
+    }
 
-    this.meditationService.create(createRequest).subscribe({
-      next: () => {
-        alert('✅ Oluşturuldu');
-        this.router.navigate(['/admin/contents']);
+    this.isUploading = true;
+    this.fileUploadService.uploadFile(this.selectedFile).subscribe({
+      next: (response) => {
+        const createRequest: CreateMeditationContentRequest = {
+          contentRequest: {
+            title: this.model.title,
+            description: this.model.description,
+            imagePath: response.filePath,
+            isActive: this.model.isActive
+          },
+          steps: JSON.stringify(this.steps)
+        };
+
+        this.meditationService.create(createRequest).subscribe({
+          next: () => {
+            alert('✅ Oluşturuldu');
+            this.router.navigate(['/admin/contents']);
+          },
+          error: () => {
+            alert('❌ Oluşturma başarısız');
+            this.isUploading = false;
+          }
+        });
       },
-      error: () => alert('❌ Oluşturma başarısız')
+      error: () => {
+        alert('❌ Görsel yükleme başarısız');
+        this.isUploading = false;
+      }
     });
   }
 } 

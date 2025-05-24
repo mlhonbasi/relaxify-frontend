@@ -16,8 +16,10 @@
       </div>
 
       <div class="admin-form-group">
-        <label for="imagePath" class="admin-form-label">Görsel Yolu</label>
-        <input type="text" class="admin-form-control" id="imagePath" name="imagePath" [(ngModel)]="model.imagePath" required>
+        <label for="imagePath" class="admin-form-label">Görsel</label>
+        <input type="file" class="admin-form-control" id="imagePath" name="imagePath" 
+               accept="image/*" (change)="onFileSelected($event)" required>
+        <small class="form-text text-muted">Desteklenen formatlar: JPG, PNG, GIF</small>
       </div>
 
       <div class="admin-form-group">
@@ -41,8 +43,8 @@
         <label for="isActive">Aktif</label>
       </div>
 
-      <button type="submit" class="admin-btn admin-btn-primary" [disabled]="!gameForm.form.valid">
-        İçeriği Oluştur
+      <button type="submit" class="admin-btn admin-btn-primary" [disabled]="!gameForm.form.valid || isUploading">
+        {{ isUploading ? 'Yükleniyor...' : 'İçeriği Oluştur' }}
       </button>
     </div>
   </form>

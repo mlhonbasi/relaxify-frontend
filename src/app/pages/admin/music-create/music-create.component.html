@@ -16,23 +16,37 @@
       </div>
 
       <div class="admin-form-group">
-        <label for="imagePath" class="admin-form-label">Görsel Yolu</label>
-        <input type="text" class="admin-form-control" id="imagePath" name="imagePath" [(ngModel)]="model.imagePath" required>
+        <label for="imagePath" class="admin-form-label">Görsel</label>
+        <input type="file" class="admin-form-control" id="imagePath" name="imagePath"
+               accept="image/*" (change)="onImageFileSelected($event)" required>
+        <small class="form-text text-muted">Desteklenen formatlar: JPG, PNG, GIF</small>
       </div>
 
       <div class="admin-form-group">
-        <label for="filePath" class="admin-form-label">Müzik Dosyası Yolu</label>
-        <input type="text" class="admin-form-control" id="filePath" name="filePath" [(ngModel)]="model.filePath" required>
+        <label for="filePath" class="admin-form-label">Müzik Dosyası</label>
+        <input type="file" class="admin-form-control" id="filePath" name="filePath"
+               accept="audio/*,.mp3,.wav" (change)="onAudioFileSelected($event)" required>
+        <small class="form-text text-muted">Desteklenen formatlar: MP3, WAV</small>
       </div>
 
       <div class="admin-form-group">
         <label for="category" class="admin-form-label">Kategori</label>
         <select class="admin-form-control" id="category" name="category" [(ngModel)]="model.category" required>
-          <option value="">Kategori Seçin</option>
-          <option value="Rahatlatıcı">Rahatlatıcı</option>
-          <option value="Odaklanma">Odaklanma</option>
-          <option value="Uyku">Uyku</option>
-          <option value="Meditasyon">Meditasyon</option>
+          <option [value]="categoryEnum.Relaxation">Rahatlama</option>
+          <option [value]="categoryEnum.Nature">Doğa</option>
+          <option [value]="categoryEnum.Sleep">Uyku</option>
+          <option [value]="categoryEnum.Instrumental">Enstrümantal</option>
+          <option [value]="categoryEnum.Focus">Odaklanma</option>
+          <option [value]="categoryEnum.Meditation">Meditasyon</option>
+          <option [value]="categoryEnum.NatureSounds">Doğa Sesleri</option>
+          <option [value]="categoryEnum.WhiteNoise">Beyaz Gürültü</option>
+          <option [value]="categoryEnum.ASMR">ASMR</option>
+          <option [value]="categoryEnum.BinauralBeats">Binaural Beats</option>
+          <option [value]="categoryEnum.Classical">Klasik</option>
+          <option [value]="categoryEnum.Jazz">Caz</option>
+          <option [value]="categoryEnum.Ambient">Ambient</option>
+          <option [value]="categoryEnum.LoFiHipHop">Lo-Fi Hip Hop</option>
+          <option [value]="categoryEnum.Soundscapes">Ses Manzaraları</option>
         </select>
       </div>
 
@@ -46,9 +60,9 @@
         <label for="isActive">Aktif</label>
       </div>
 
-      <button type="submit" class="admin-btn admin-btn-primary" [disabled]="!musicForm.form.valid">
-        İçeriği Oluştur
+      <button type="submit" class="admin-btn admin-btn-primary" [disabled]="!musicForm.form.valid || isUploadingImage || isUploadingAudio">
+        {{ (isUploadingImage || isUploadingAudio) ? 'Yükleniyor...' : 'İçeriği Oluştur' }}
       </button>
     </div>
   </form>
-</div> 
+</div>

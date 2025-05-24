@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { BreathingService } from '../../../core/services/BreathingService';
 import { CreateBreathingContentRequest } from '../../../models/createbreathingcontentreq-model';
+import { FileUploadService } from '../../../core/services/FileUploadService';
 
 interface BreathingStep {
   title: string;
@@ -31,9 +32,12 @@ export class BreathingCreateComponent {
 
   cycles: BreathingStep[][] = [];
   totalDuration: number = 0;
+  selectedFile: File | null = null;
+  isUploading = false;
 
   constructor(
     private breathingService: BreathingService,
+    private fileUploadService: FileUploadService,
     private router: Router
   ) {}
 
@@ -58,25 +62,47 @@ export class BreathingCreateComponent {
     }, 0);
   }
 
-  onSubmit(): void {
-    const createRequest: CreateBreathingContentRequest = {
-      contentRequest: {
-        title: this.model.title,
-        description: this.model.description,
-        imagePath: this.model.imagePath,
-        isActive: this.model.isActive
-      },
-      stepCount: this.cycles.length,
-      duration: this.totalDuration,
-      steps: JSON.stringify(this.cycles)
-    };
+  onFileSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    if (input.files && input.files.length > 0) {
+      this.selectedFile = input.files[0];
+    }
+  }
 
-    this.breathingService.create(createRequest).subscribe({
-      next: () => {
-        alert('✅ Oluşturuldu');
-        this.router.navigate(['/admin/contents']);
+  onSubmit(): void {
+    if (!this.selectedFile) {
+      alert('Lütfen bir görsel seçin');
+      return;
+    }
+    this.isUploading = true;
+    this.fileUploadService.uploadFile(this.selectedFile).subscribe({
+      next: (response) => {
+        const createRequest: CreateBreathingContentRequest = {
+          contentRequest: {
+            title: this.model.title,
+            description: this.model.description,
+            imagePath: response.filePath,
+            isActive: this.model.isActive
+          },
+          stepCount: this.cycles.length,
+          duration: this.totalDuration,
+          steps: JSON.stringify(this.cycles)
+        };
+        this.breathingService.create(createRequest).subscribe({
+          next: () => {
+            alert('✅ Oluşturuldu');
+            this.router.navigate(['/admin/contents']);
+          },
+          error: () => {
+            alert('❌ Oluşturma başarısız');
+            this.isUploading = false;
+          }
+        });
       },
-      error: () => alert('❌ Oluşturma başarısız')
+      error: () => {
+        alert('❌ Görsel yükleme başarısız');
+        this.isUploading = false;
+      }
     });
   }
 } 

@@ -20,7 +20,7 @@
       (click)="playSound(item)"
     >
       <!-- Görsel -->
-      <img [src]="item.imagePath" [alt]="item.title" />
+      <img [src]="'https://localhost:44399' + item.imagePath" [alt]="item.title" />
 
       <!-- Başlık -->
       <p>{{ item.title }}</p>

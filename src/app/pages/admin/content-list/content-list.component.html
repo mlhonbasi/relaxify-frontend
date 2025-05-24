@@ -4,27 +4,27 @@
   </div>
 
   <div class="admin-tabs">
-    <div class="admin-tab" 
+    <div class="admin-tab"
          [ngClass]="{ 'active': selectedCategory === 'All', 'tab-all': true }"
          (click)="selectCategory('All')">
       Tümü
     </div>
-    <div class="admin-tab tab-music" 
+    <div class="admin-tab tab-music"
          [ngClass]="{ 'active': selectedCategory === ContentCategory.Music }"
          (click)="selectCategory(ContentCategory.Music)">
       Müzikler
     </div>
-    <div class="admin-tab tab-meditation" 
+    <div class="admin-tab tab-meditation"
          [ngClass]="{ 'active': selectedCategory === ContentCategory.Meditation }"
          (click)="selectCategory(ContentCategory.Meditation)">
       Meditasyonlar
     </div>
-    <div class="admin-tab tab-breathing" 
+    <div class="admin-tab tab-breathing"
          [ngClass]="{ 'active': selectedCategory === ContentCategory.Breathing }"
          (click)="selectCategory(ContentCategory.Breathing)">
       Nefesler
     </div>
-    <div class="admin-tab tab-game" 
+    <div class="admin-tab tab-game"
          [ngClass]="{ 'active': selectedCategory === ContentCategory.Game }"
          (click)="selectCategory(ContentCategory.Game)">
       Oyunlar
@@ -34,7 +34,7 @@
   <div class="admin-list" [ngClass]="getTabPaneClass()">
     <div *ngFor="let item of filteredContents" class="admin-list-row">
       <div class="admin-list-img">
-        <img [src]="item.imageUrl || 'https://via.placeholder.com/56x56?text=+'" [alt]="item.title" />
+        <img [src]="'https://localhost:44399' +item.imageUrl || 'https://via.placeholder.com/56x56?text=+'" [alt]="item.title" />
       </div>
       <div class="admin-list-info">
         <div class="admin-list-title-row">
