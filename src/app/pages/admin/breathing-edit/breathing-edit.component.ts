@@ -5,6 +5,7 @@ import { FormsModule } from '@angular/forms';
 import {BreathingService} from '../../../core/services/BreathingService';
 import{BreathingContentDto} from '../../../models/breathing-content-dto.model';
 import{UpdateBreathingContentRequest} from '../../../models/updatebreathingcontentreq-model';
+import { FileUploadService } from '../../../core/services/FileUploadService';
 
 interface BreathingStep {
   title: string;
@@ -26,10 +27,13 @@ export class BreathingEditComponent implements OnInit {
   model!: BreathingContentDto;
   cycles: BreathingStep[][] = [];
   totalDuration: number = 0;
+  selectedFile: File | null = null;
+  isUploading = false;
 
   constructor(
     private route: ActivatedRoute,
-    private breathingService: BreathingService
+    private breathingService: BreathingService,
+    private fileUploadService: FileUploadService
   ) {}
 
   ngOnInit(): void {
@@ -97,7 +101,32 @@ export class BreathingEditComponent implements OnInit {
     }, 0);
   }
 
+  onFileSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    if (input.files && input.files.length > 0) {
+      this.selectedFile = input.files[0];
+    }
+  }
+
   onSubmit(): void {
+    if (this.selectedFile) {
+      this.isUploading = true;
+      this.fileUploadService.uploadFile(this.selectedFile).subscribe({
+        next: (response) => {
+          this.model.imagePath = response.filePath;
+          this.finalizeSubmit();
+        },
+        error: () => {
+          alert('❌ Görsel yükleme başarısız');
+          this.isUploading = false;
+        }
+      });
+    } else {
+      this.finalizeSubmit();
+    }
+  }
+
+  finalizeSubmit(): void {
     const updateRequest: UpdateBreathingContentRequest = {
       contentRequest: {
         title: this.model.title!,
@@ -111,8 +140,14 @@ export class BreathingEditComponent implements OnInit {
     };
 
     this.breathingService.update(this.contentId, updateRequest).subscribe({
-      next: () => alert('✅ Güncellendi'),
-      error: () => alert('❌ Güncelleme başarısız')
+      next: () => {
+        alert('✅ Güncellendi');
+        this.isUploading = false;
+      },
+      error: () => {
+        alert('❌ Güncelleme başarısız');
+        this.isUploading = false;
+      }
     });
   }
 }

@@ -17,8 +17,10 @@
       </div>
 
       <div class="admin-form-group">
-        <label for="imagePath" class="admin-form-label">Görsel Yolu</label>
-        <input type="text" class="admin-form-control" id="imagePath" name="imagePath" [(ngModel)]="model.imagePath" [ngModelOptions]="{standalone: true}" required>
+        <label for="imagePath" class="admin-form-label">Görsel</label>
+        <input type="file" class="admin-form-control" id="imagePath" name="imagePath" 
+               accept="image/*" (change)="onFileSelected($event)">
+        <small class="form-text text-muted">Desteklenen formatlar: JPG, PNG, GIF</small>
       </div>
     </div>
 
