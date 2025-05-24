@@ -6,7 +6,7 @@
     <p><strong>Tarih:</strong> {{ lastResult.createdAt | date:'longDate' }}</p>
   </div>
 
-  <div class="chart-card" *ngIf="stressHistory.length > 0">
+  <div class="chart-card" [style.display]="stressHistory.length > 0 ? 'block' : 'none'">
     <h2>📈 Son günlerde stres seviyen nasıl değişmiş?</h2>
     <p class="chart-hint">
       Bu grafik stres skorlarının zaman içindeki değişimini gösterir.
@@ -15,7 +15,7 @@
     <canvas id="stressChart" width="800" height="400"></canvas>
   </div>
 
-  <div class="chart-card" *ngIf="categoryUsage.length > 0">
+  <div class="chart-card" [style.display]="categoryUsage.length > 0 ? 'block' : 'none'">
     <h2>🧘 Hangi içerikleri daha çok kullandın?</h2>
     <canvas id="usageChart" width="600" height="400"></canvas>
   </div>

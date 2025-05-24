@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {StressTestService} from '../../core/services/StressTestService';
 import {Chart} from 'chart.js/auto';
+import { forkJoin } from 'rxjs';
 
 @Component({
   standalone: true,
@@ -27,9 +28,13 @@ export class StressReportComponent implements OnInit {
         console.error('Sonuç alınamadı:', err);
       }
     });
-    this.stressService.getUserResults().subscribe({
-      next: (data) => {
-        this.stressHistory = data.map((item: any) => ({
+
+    forkJoin({
+      stressHistory: this.stressService.getUserResults(),
+      categoryUsage: this.stressService.getCategoryUsage()
+    }).subscribe({
+      next: (results) => {
+        this.stressHistory = results.stressHistory.map((item: any) => ({
           date: new Date(item.createdAt).toLocaleString('tr-TR', {
             day: '2-digit',
             month: 'short',
@@ -39,24 +44,21 @@ export class StressReportComponent implements OnInit {
           score: item.score,
           level: item.stressLevel
         }));
+        this.categoryUsage = results.categoryUsage;
 
         console.log('Stres geçmişi (grafik için):', this.stressHistory);
-
-        setTimeout(() => this.drawChart(), 0);
-      },
-      error: (err) => console.error('Geçmiş alınamadı', err)
-    });
-    this.stressService.getCategoryUsage().subscribe({
-      next: (data) => {
-        this.categoryUsage = data;
         console.log('Kategorik kullanım süresi:', this.categoryUsage);
+
+        // Wait for DOM to update after data is available
         setTimeout(() => {
+          this.drawChart();
           console.log('🧩 drawUsageChart çağrılıyor');
-          this.drawUsageChart()
+          this.drawUsageChart();
         }, 0);
+
       },
       error: (err) => {
-        console.error('Kategori verisi alınamadı:', err);
+        console.error('Grafik verileri yüklenemedi:', err);
       }
     });
 
@@ -70,9 +72,12 @@ export class StressReportComponent implements OnInit {
 
   drawChart() {
     const canvas = document.getElementById('stressChart') as HTMLCanvasElement;
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas?.getContext('2d');
 
-    if (!ctx || !this.stressHistory.length) return;
+    if (!ctx || !this.stressHistory.length) {
+      console.error('Stress chart canvas not found or data is empty.');
+      return;
+    }
 
     const scores = this.stressHistory.map(item => item.score);
     const dates = this.stressHistory.map(item => item.date);
@@ -126,11 +131,17 @@ export class StressReportComponent implements OnInit {
   }
   drawUsageChart() {
     const canvas = document.getElementById('usageChart') as HTMLCanvasElement;
-    console.log('Canvas:', canvas);  // null gelirse DOM'da yok!
-    if (!canvas || !this.categoryUsage.length) return;
+    console.log('Canvas (usageChart):', canvas);  // null gelirse DOM'da yok!
+    if (!canvas || !this.categoryUsage.length) {
+      console.error('Usage chart canvas not found or data is empty.');
+      return;
+    }
 
     const ctx = canvas.getContext('2d');
-    if (!ctx) return;
+    if (!ctx) {
+       console.error('Usage chart canvas context not found.');
+       return;
+    }
 
     const translatedLabels: { [key: string]: string } = {
       Breathing: 'Nefes Egzersizi',
