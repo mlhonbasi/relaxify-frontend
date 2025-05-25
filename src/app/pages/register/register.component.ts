@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import {AuthService} from '../../core/services/AuthService';
+import {Router} from '@angular/router';
 
 @Component({
   selector: 'app-register',
@@ -16,7 +17,7 @@ export class RegisterComponent {
   password = '';
   rePassword = '';
 
-  constructor(private authService : AuthService,) { }
+  constructor(private authService : AuthService, private router:Router) { }
   onSubmit() {
     this.authService.register(this.email, this.name, this.surname, this.password, this.rePassword).subscribe({
       next: () => {
@@ -28,7 +29,7 @@ export class RegisterComponent {
           password: this.password,
           confirmPassword: this.rePassword
         });
-        // 🔄 İleride başka sayfaya yönlendirme de buradan yapılabilir
+        this.router.navigate(['/login']);
       },
       error: (err) => {
         console.error('❌ Giriş hatası:', err);

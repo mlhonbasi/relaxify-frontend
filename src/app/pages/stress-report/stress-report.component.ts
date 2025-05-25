@@ -33,7 +33,8 @@ export class StressReportComponent implements OnInit {
   private usageChartInstance: Chart | null = null;
   private stressChartInstance: Chart | null = null;
 
-  progressStats: ProgressStats[] = [];
+  progressStats: ProgressStats[] | null = null;
+
 
   goalForm: FormGroup;
   showGoalForm = false;
@@ -61,13 +62,16 @@ export class StressReportComponent implements OnInit {
     });
     this.stressService.getProgressStats().subscribe({
       next: (stats) => {
-        console.log("Progress verisi:", stats);
         this.progressStats = stats.map(item => ({
           ...item,
           message: this.generateMotivationalMessage(item)
         }));
+      },
+      error: () => {
+        this.progressStats = []; // veya null da kalabilir
       }
     });
+
 
     this.loadSummary();
     this.loadStressHistory();
@@ -150,26 +154,18 @@ export class StressReportComponent implements OnInit {
 
   drawChart() {
     const canvas = document.getElementById('stressChart') as HTMLCanvasElement;
-    if (!canvas || !this.stressHistory.length) return;
+    if (!canvas) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    // 🔥 Eski grafik varsa sil
     this.stressChartInstance?.destroy();
 
-    const scores = this.stressHistory.map(item => item.score);
-    const dates = this.stressHistory.map(item => item.date);
-    const pointColors = this.stressHistory.map(item => this.getColorForLevel(item.level));
-
-    const createGradient = (chartContext: any) => {
-      const { ctx, chartArea } = chartContext.chart;
-      if (!chartArea) return null;
-      const gradient = ctx.createLinearGradient(0, chartArea.top, 0, chartArea.bottom);
-      gradient.addColorStop(0, '#e53935');
-      gradient.addColorStop(0.5, '#ffa000');
-      gradient.addColorStop(1, '#4caf50');
-      return gradient;
-    };
+    const hasData = this.stressHistory.length > 0;
+    const scores = hasData ? this.stressHistory.map(item => item.score) : [0];
+    const dates = hasData ? this.stressHistory.map(item => item.date) : ['Veri Yok'];
+    const pointColors = hasData
+      ? this.stressHistory.map(item => this.getColorForLevel(item.level))
+      : ['#ccc'];
 
     this.stressChartInstance = new Chart(ctx, {
       type: 'line',
@@ -179,8 +175,8 @@ export class StressReportComponent implements OnInit {
           label: 'Stres Puanı',
           data: scores,
           fill: true,
-          borderColor: createGradient,
-          backgroundColor: 'rgba(66, 165, 245, 0.2)',
+          borderColor: '#ccc',
+          backgroundColor: hasData ? 'rgba(66, 165, 245, 0.2)' : 'rgba(200, 200, 200, 0.2)',
           tension: 0.4,
           pointBackgroundColor: pointColors,
           pointRadius: 5,
@@ -207,13 +203,13 @@ export class StressReportComponent implements OnInit {
 
   drawUsageChart() {
     const canvas = document.getElementById('usageChart') as HTMLCanvasElement;
-    if (!canvas || !this.categoryUsage.length) return;
+    if (!canvas) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    // 🔥 Eski grafik varsa sil
     this.usageChartInstance?.destroy();
 
+    const hasData = this.categoryUsage.length > 0;
     const translatedLabels: { [key: string]: string } = {
       Breathing: 'Nefes Egzersizi',
       Meditation: 'Meditasyon',
@@ -221,14 +217,22 @@ export class StressReportComponent implements OnInit {
       Game: 'Oyun'
     };
 
-    const labels = this.categoryUsage.map(c => translatedLabels[c.category] || c.category);
-    const durations = this.categoryUsage.map(c => c.totalDuration);
-    const colors = [
-      'rgba(255, 99, 132, 0.7)',
-      'rgba(75, 192, 192, 0.7)',
-      'rgba(255, 206, 86, 0.7)',
-      'rgba(153, 102, 255, 0.7)'
-    ];
+    const labels = hasData
+      ? this.categoryUsage.map(c => translatedLabels[c.category] || c.category)
+      : ['Veri Yok'];
+
+    const durations = hasData
+      ? this.categoryUsage.map(c => c.totalDuration)
+      : [1];
+
+    const colors = hasData
+      ? [
+        'rgba(255, 99, 132, 0.7)',
+        'rgba(75, 192, 192, 0.7)',
+        'rgba(255, 206, 86, 0.7)',
+        'rgba(153, 102, 255, 0.7)'
+      ]
+      : ['#ccc'];
 
     this.usageChartInstance = new Chart(ctx, {
       type: 'doughnut',
@@ -253,6 +257,7 @@ export class StressReportComponent implements OnInit {
           tooltip: {
             callbacks: {
               label: (context) => {
+                if (!hasData) return 'Veri Yok';
                 const seconds = context.parsed;
                 const mins = Math.floor(seconds / 60);
                 const secs = seconds % 60;
@@ -267,6 +272,7 @@ export class StressReportComponent implements OnInit {
       }
     });
   }
+
   generateMotivationalMessage(item: ProgressStats): string {
     if (item.goalCompleted) {
       return '🎉 Harika! Bu haftaki hedefini tamamladın.';

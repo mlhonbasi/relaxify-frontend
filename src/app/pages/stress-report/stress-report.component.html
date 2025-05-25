@@ -57,6 +57,10 @@
       <div class="chart-container">
         <canvas id="stressChart"></canvas>
       </div>
+      <p class="chart-hint" *ngIf="!stressHistory.length">
+        Henüz stres testi sonucu yok. Kullandıkça burada görünecek.
+      </p>
+
       <div class="chart-insights">
         <div class="insight-card">
           <h4>Ortalama Stres Seviyesi</h4>
@@ -81,6 +85,9 @@
       <div class="chart-container">
         <canvas id="usageChart"></canvas>
       </div>
+      <p class="chart-hint" *ngIf="!categoryUsage.length">
+        Henüz aktivite kaydınız yok. Kullandıkça burada görünecek.
+      </p>
       <div class="usage-stats">
         <div class="stat-card">
           <h4>Toplam Kullanım</h4>
@@ -99,7 +106,7 @@
 
 
     <!-- Progress Section -->
-    <div class="card progress-card" *ngIf="progressStats?.length">
+    <div class="card progress-card" *ngIf="progressStats !== null">
       <div class="card-header d-flex justify-content-between align-items-center">
         <h2>İlerleme Durumu</h2>
         <button class="btn btn-primary" (click)="toggleGoalForm()">
@@ -140,7 +147,8 @@
         </form>
       </div>
 
-      <div class="progress-content">
+      <!-- Hedef varsa göster -->
+      <div class="progress-content" *ngIf="progressStats.length > 0; else noGoals">
         <div class="progress-item" *ngFor="let item of progressStats">
           <div class="progress-info">
             <h4>{{ getCategoryName(item.category) }}</h4>
@@ -162,7 +170,17 @@
           <p class="progress-message">{{ item.message }}</p>
         </div>
       </div>
+
+      <!-- Hedef yoksa -->
+      <ng-template #noGoals>
+        <div class="highlight-card">
+          <h2>Henüz hedef belirlemediniz</h2>
+          <p>Bu bölümde haftalık hedeflerinizi görebilir, gelişiminizi takip edebilirsiniz.</p>
+          <p>“Yeni Hedef Ekle” butonuna tıklayarak hemen bir hedef belirleyin!</p>
+        </div>
+      </ng-template>
     </div>
+
 
 
     <!-- Progress Section (Dinamik) -->
