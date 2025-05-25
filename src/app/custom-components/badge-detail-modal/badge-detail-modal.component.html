@@ -1,0 +1,21 @@
+<div class="modal-overlay" *ngIf="visible">
+  <div class="modal-content">
+    <button class="close-button" (click)="close()">×</button>
+
+    <div class="badge-icon">{{ badge.icon }}</div>
+    <h2>{{ badge.name }}</h2>
+    <p class="badge-desc">{{ badge.description }}</p>
+
+    <p><strong>Kategori:</strong> {{ getCategoryLabel(badge.type) }}</p>
+
+    <ng-container *ngIf="badge.achieved; else notYet">
+      <p><strong>Kazandığın Tarih:</strong> {{ badge.achievedAt | date:'dd MMMM y HH:mm' }}</p>
+      <p class="badge-status success">🎉 Bu rozeti kazandın!</p>
+    </ng-container>
+
+    <ng-template #notYet>
+      <p class="badge-status not-achieved">🚫 Henüz kazanmadın</p>
+      <p><em>Hedefe ulaşmak için biraz daha devam et!</em></p>
+    </ng-template>
+  </div>
+</div>

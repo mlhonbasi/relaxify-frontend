@@ -19,6 +19,12 @@ export class AuthService {
 
     return this.http.post(`${this.apiUrl}/Auth/Login`, body);
   }
+  logout(): void {
+    localStorage.removeItem('accessToken');
+    localStorage.removeItem('tokenExpire');
+    localStorage.removeItem('earnedBadges'); // 🧼 Rozet kazanç bilgisi temizlenir
+  }
+
 
   register(email:string , name:string, surname:string, password:string, confirmPassword: string): Observable<any> {
     const body = {

@@ -7,6 +7,7 @@ export interface ProgressStats {
   completionRateDays: number;
   completionRateMinutes: number;
   goalCompleted: boolean;
-
+  activeDates: string[];
+  weeklyStatus?: { day: string, active: boolean }[];
   message?: string;
 }

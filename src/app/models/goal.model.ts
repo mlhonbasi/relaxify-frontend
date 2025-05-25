@@ -9,4 +9,5 @@ export interface SetUserGoalRequest {
   category: ContentCategory;
   targetDays: number;
   targetMinutes: number;
-} 
+  minimumDailyMinutes: number;
+}

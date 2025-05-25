@@ -22,16 +22,16 @@
     <div class="card last-result-card" *ngIf="lastResult">
       <div class="card-header">
         <h2>Son Test Sonucu</h2>
-        <span class="date">{{lastResult.createdAt | date:'dd MMM HH:mm'}}</span>
+        <span class="date">{{ lastResult.createdAt | date:'dd MMM HH:mm' }}</span>
       </div>
       <div class="result-content">
         <div class="score-circle" [style.background-color]="getColorForLevel(lastResult.stressLevel)">
-          <span class="score">{{lastResult.score}}</span>
+          <span class="score">{{ lastResult.score }}</span>
           <span class="label">Puan</span>
         </div>
         <div class="level-info">
           <h3>Stres Seviyesi</h3>
-          <p class="level" [style.color]="getColorForLevel(lastResult.stressLevel)">{{lastResult.stressLevel}}</p>
+          <p class="level" [style.color]="getColorForLevel(lastResult.stressLevel)">{{ lastResult.stressLevel }}</p>
           <div class="stress-tips">
             <h4>Öneriler</h4>
             <ul>
@@ -114,6 +114,45 @@
           {{ showGoalForm ? 'İptal' : 'Yeni Hedef Ekle' }}
         </button>
       </div>
+      <div class="highlight-badge" *ngIf="latestBadge">
+        <h4>🎉 Tebrikler!</h4>
+        <p>
+          <span class="badge-icon">{{ latestBadge.icon }}</span>
+          <strong>{{ latestBadge.name }}</strong> rozetini kazandın!
+        </p>
+        <small>{{ latestBadge.achievedAt | date:'dd MMMM y HH:mm' }}</small>
+      </div>
+
+      <div class="badge-section" *ngIf="badges.length">
+        <div class="badge-filters">
+          <button [class.active]="selectedBadgeFilter === 'all'" (click)="selectedBadgeFilter = 'all'">Tümü</button>
+          <button [class.active]="selectedBadgeFilter === 'beginner'" (click)="selectedBadgeFilter = 'beginner'">Başlangıç</button>
+          <button [class.active]="selectedBadgeFilter === 'consistency'" (click)="selectedBadgeFilter = 'consistency'">İstikrar</button>
+          <button [class.active]="selectedBadgeFilter === 'content'" (click)="selectedBadgeFilter = 'content'">İçerik</button>
+          <button [class.active]="selectedBadgeFilter === 'progress'" (click)="selectedBadgeFilter = 'progress'">Gelişim</button>
+        </div>
+
+        <h3>🏅 Rozetlerin</h3>
+
+        <!-- Rozet Sayısı -->
+        <p class="badge-stats">
+          Kazanılan: {{ achievedBadgeCount }} / {{ totalBadgeCount }}
+        </p>
+
+        <div class="badge-grid">
+          <div *ngFor="let badge of filteredBadges" class="badge-box" [class.achieved]="badge.achieved" (click)="openBadgeDetail(badge)">
+            <div class="icon">{{ badge.icon }}</div>
+            <p class="badge-name">{{ badge.name }}</p>
+            <p class="badge-desc">{{ badge.description }}</p>
+
+            <!-- 🗓️ Kazanım tarihi -->
+            <p class="badge-date" *ngIf="badge.achievedAt">
+              🗓️ {{ badge.achievedAt | date:'dd MMMM y' }}
+            </p>
+          </div>
+        </div>
+      </div>
+
 
       <!-- Hedef Ekleme Formu -->
       <div class="card-body" *ngIf="showGoalForm">
@@ -139,6 +178,14 @@
               <small class="text-muted">Günlük minimum süre</small>
             </div>
           </div>
+          <div class="row">
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Minimum Günlük Süre</label>
+              <input type="number" class="form-control" formControlName="minimumDailyMinutes" min="1">
+              <small class="text-muted">O günün sayılması için en az kaç dakika yapılmalı?</small>
+            </div>
+          </div>
+
           <div class="text-end">
             <button type="submit" class="btn btn-success" [disabled]="!goalForm.valid">
               <i class="bi bi-check-circle"></i> Hedef Oluştur
@@ -168,6 +215,32 @@
 
           <!-- Dinamik mesaj -->
           <p class="progress-message">{{ item.message }}</p>
+
+          <!-- Mini haftalık tablo -->
+          <div class="mini-week-table" *ngIf="item.activeDates?.length">
+            <div class="day" *ngFor="let day of item.weeklyStatus">
+              {{ day.day }}<br>
+              <span class="icon-wrapper">
+                <img
+                  *ngIf="day.active; else inactiveIcon"
+                  src="assets/icons/check.svg"
+                  alt="Aktif"
+                  width="20"
+                  height="20">
+                <ng-template #inactiveIcon>
+                  <img src="assets/icons/cross.svg" alt="Pasif" width="20" height="20">
+                </ng-template>
+              </span>
+
+            </div>
+          </div>
+
+          <div class="success-banner" *ngIf="item.goalCompleted">
+            <h4>🎉 Harika!</h4>
+            <p>Bu haftaki <strong>{{ getCategoryName(item.category) }}</strong> hedefini tamamladın.</p>
+          </div>
+
+
         </div>
       </div>
 
@@ -182,30 +255,35 @@
     </div>
 
 
-
     <!-- Progress Section (Dinamik) -->
-<!--    <div class="card progress-card" *ngIf="progressStats.length">-->
-<!--      <div class="card-header">-->
-<!--        <h2>İlerleme Durumu</h2>-->
-<!--      </div>-->
-<!--      <div class="progress-content" *ngFor="let item of progressStats">-->
-<!--        <div class="progress-info">-->
-<!--          <h4>{{ getCategoryName(item.category) }}</h4>-->
-<!--          <span>{{ item.usedDays }}/{{ item.targetDays }} gün | {{ item.usedMinutes }}/{{ item.targetMinutes }} dk</span>-->
-<!--        </div>-->
+    <!--    <div class="card progress-card" *ngIf="progressStats.length">-->
+    <!--      <div class="card-header">-->
+    <!--        <h2>İlerleme Durumu</h2>-->
+    <!--      </div>-->
+    <!--      <div class="progress-content" *ngFor="let item of progressStats">-->
+    <!--        <div class="progress-info">-->
+    <!--          <h4>{{ getCategoryName(item.category) }}</h4>-->
+    <!--          <span>{{ item.usedDays }}/{{ item.targetDays }} gün | {{ item.usedMinutes }}/{{ item.targetMinutes }} dk</span>-->
+    <!--        </div>-->
 
-<!--        <div class="progress-bar">-->
-<!--          <div class="progress" [style.width.%]="item.completionRateDays"></div>-->
-<!--        </div>-->
+    <!--        <div class="progress-bar">-->
+    <!--          <div class="progress" [style.width.%]="item.completionRateDays"></div>-->
+    <!--        </div>-->
 
-<!--        <div class="progress-bar" style="margin-top: 5px;">-->
-<!--          <div class="progress" [style.width.%]="item.completionRateMinutes" style="background-color:#4caf50;"></div>-->
-<!--        </div>-->
+    <!--        <div class="progress-bar" style="margin-top: 5px;">-->
+    <!--          <div class="progress" [style.width.%]="item.completionRateMinutes" style="background-color:#4caf50;"></div>-->
+    <!--        </div>-->
 
-<!--        <p class="progress-message">{{ item.message }}</p>-->
-<!--      </div>-->
-<!--    </div>-->
+    <!--        <p class="progress-message">{{ item.message }}</p>-->
+    <!--      </div>-->
+    <!--    </div>-->
 
 
   </div>
 </div>
+
+<app-badge-detail-modal
+  [badge]="selectedBadge!"
+  [visible]="showBadgeModal"
+  (closed)="closeBadgeDetail()">
+</app-badge-detail-modal>

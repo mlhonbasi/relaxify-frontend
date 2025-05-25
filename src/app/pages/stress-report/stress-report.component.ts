@@ -6,11 +6,13 @@ import { Chart } from 'chart.js/auto';
 import { StressSummary } from '../../models/stress-summary.model';
 import { ProgressStats } from '../../models/progress-stats.model';
 import { ContentCategory } from '../../models/goal.model';
-
+import { AchievementService, Achievement } from '../../core/services/AchievementService';
+import confetti from 'canvas-confetti';
+import {BadgeDetailModalComponent} from '../../custom-components/badge-detail-modal/badge-detail-modal.component';
 @Component({
   standalone: true,
   selector: 'app-stress-report',
-  imports: [CommonModule, FormsModule, ReactiveFormsModule],
+  imports: [CommonModule, FormsModule, ReactiveFormsModule, BadgeDetailModalComponent],
   templateUrl: './stress-report.component.html',
   styleUrls: ['./stress-report.component.css']
 })
@@ -33,8 +35,13 @@ export class StressReportComponent implements OnInit {
   private usageChartInstance: Chart | null = null;
   private stressChartInstance: Chart | null = null;
 
-  progressStats: ProgressStats[] | null = null;
+  selectedBadgeFilter: string = 'all';
 
+  progressStats: ProgressStats[] | null = null;
+  badges: Achievement[] = [];
+
+  selectedBadge: Achievement | null = null;
+  showBadgeModal = false;
 
   goalForm: FormGroup;
   showGoalForm = false;
@@ -42,12 +49,14 @@ export class StressReportComponent implements OnInit {
 
   constructor(
     private stressService: StressTestService,
+    private achievementService: AchievementService,
     private fb: FormBuilder
   ) {
     this.goalForm = this.fb.group({
       category: [ContentCategory.Breathing, Validators.required],
       targetDays: [3, [Validators.required, Validators.min(1), Validators.max(7)]],
-      targetMinutes: [30, [Validators.required, Validators.min(5)]]
+      targetMinutes: [30, [Validators.required, Validators.min(5)]],
+      minimumDailyMinutes: [5, [Validators.required, Validators.min(1)]]
     });
   }
 
@@ -64,7 +73,8 @@ export class StressReportComponent implements OnInit {
       next: (stats) => {
         this.progressStats = stats.map(item => ({
           ...item,
-          message: this.generateMotivationalMessage(item)
+          message: this.generateMotivationalMessage(item),
+          weeklyStatus: this.getWeeklyStatus(item.activeDates)
         }));
       },
       error: () => {
@@ -76,6 +86,29 @@ export class StressReportComponent implements OnInit {
     this.loadSummary();
     this.loadStressHistory();
     this.loadUsageStats();
+    this.achievementService.getAchievements().subscribe({
+      next: (data) => {
+        this.badges = data;
+
+        // 📦 Daha önce kazanılmış rozet isimleri
+        const previouslyEarned: string[] = JSON.parse(localStorage.getItem('earnedBadges') || '[]');
+
+        // 🆕 Bu oturumda yeni kazanılan rozetler
+        const newlyEarned = this.badges.filter(b =>
+          b.achieved &&
+          b.achievedAt &&
+          !previouslyEarned.includes(b.name)
+        );
+
+        if (newlyEarned.length > 0) {
+          this.launchConfetti(); // 🎉 kutlama animasyonu
+
+          // 🧠 Yeni rozetleri kaydet
+          const allEarned = [...new Set([...previouslyEarned, ...newlyEarned.map(b => b.name)])];
+          localStorage.setItem('earnedBadges', JSON.stringify(allEarned));
+        }
+      }
+    });
   }
 
   setFilter(filter: 'daily' | 'weekly' | 'monthly') {
@@ -96,7 +129,13 @@ export class StressReportComponent implements OnInit {
       }
     });
   }
-
+  launchConfetti(): void {
+    confetti({
+      particleCount: 100,
+      spread: 80,
+      origin: { y: 0.6 }
+    });
+  }
   loadStressHistory() {
     this.stressService.getUserResults(this.selectedFilter).subscribe({
       next: (results) => {
@@ -135,6 +174,42 @@ export class StressReportComponent implements OnInit {
       }
     });
   }
+  getWeekDayNames(dates: string[]): string[] {
+    return dates.map(dateStr => {
+      const date = new Date(dateStr);
+      return date.toLocaleDateString('tr-TR', { weekday: 'short' }); // Örn: "Paz"
+    });
+  }
+  get filteredBadges(): Achievement[] {
+    if (this.selectedBadgeFilter === 'all') return this.badges;
+    return this.badges.filter(b => b.type === this.selectedBadgeFilter);
+  }
+  getWeeklyStatus(dates: string[]): { day: string, active: boolean }[] {
+    const activeDays = dates.map(d => new Date(d).getDay()); // 0 = Paz, 1 = Pzt, ...
+    const weekDays = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];
+
+    return weekDays.map((day, index) => {
+      const jsDayIndex = (index + 1) % 7; // çünkü JS'te 0 = Paz, bizim listede 0 = Pzt
+      return {
+        day,
+        active: activeDays.includes(jsDayIndex)
+      };
+    });
+  }
+
+
+  openBadgeDetail(badge: Achievement): void {
+    this.selectedBadge = badge;
+    this.showBadgeModal = true;
+  }
+
+  closeBadgeDetail(): void {
+    console.log('❌ Modal kapatılıyor');
+    this.showBadgeModal = false;
+    this.selectedBadge = null;
+  }
+
+
   getCategoryName(cat: string | number): string {
     const map: { [key: number]: string } = {
       0: 'Nefes',
@@ -143,6 +218,20 @@ export class StressReportComponent implements OnInit {
       3: 'Oyun'
     };
     return map[+cat] || 'Bilinmeyen';
+  }
+  get totalBadgeCount(): number {
+    return this.badges.length;
+  }
+
+  get achievedBadgeCount(): number {
+    return this.badges.filter(b => b.achieved).length;
+  }
+  get latestBadge(): Achievement | null {
+    const earned = this.badges
+      .filter(b => b.achieved && b.achievedAt)
+      .sort((a, b) => new Date(b.achievedAt!).getTime() - new Date(a.achievedAt!).getTime());
+
+    return earned.length > 0 ? earned[0] : null;
   }
 
   getColorForLevel(level: string): string {
