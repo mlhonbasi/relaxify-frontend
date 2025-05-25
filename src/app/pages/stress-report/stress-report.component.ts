@@ -86,29 +86,21 @@ export class StressReportComponent implements OnInit {
     this.loadSummary();
     this.loadStressHistory();
     this.loadUsageStats();
-    this.achievementService.getAchievements().subscribe({
-      next: (data) => {
-        this.badges = data;
+    this.achievementService.getAchievements().subscribe(badges => {
+      this.badges = badges;
 
-        // 📦 Daha önce kazanılmış rozet isimleri
-        const previouslyEarned: string[] = JSON.parse(localStorage.getItem('earnedBadges') || '[]');
+      const newBadges = badges.filter(b => b.isNewThisSession);
 
-        // 🆕 Bu oturumda yeni kazanılan rozetler
-        const newlyEarned = this.badges.filter(b =>
-          b.achieved &&
-          b.achievedAt &&
-          !previouslyEarned.includes(b.name)
-        );
+      if (newBadges.length > 0) {
+        this.launchConfetti();
 
-        if (newlyEarned.length > 0) {
-          this.launchConfetti(); // 🎉 kutlama animasyonu
-
-          // 🧠 Yeni rozetleri kaydet
-          const allEarned = [...new Set([...previouslyEarned, ...newlyEarned.map(b => b.name)])];
-          localStorage.setItem('earnedBadges', JSON.stringify(allEarned));
-        }
+        // 🎯 Kutlama sonrası backend'e bildir
+        this.achievementService.markAsSeen().subscribe({
+          next: () => console.log("✅ Rozetler görüldü olarak işaretlendi.")
+        });
       }
     });
+
   }
 
   setFilter(filter: 'daily' | 'weekly' | 'monthly') {

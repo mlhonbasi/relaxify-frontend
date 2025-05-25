@@ -153,6 +153,10 @@
   cursor: pointer;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
+.badge-box.new {
+  border: 2px solid gold;
+  animation: pulse 1s infinite;
+}
 
 .badge-box:hover {
   transform: translateY(-4px);

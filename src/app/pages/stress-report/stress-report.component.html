@@ -140,7 +140,7 @@
         </p>
 
         <div class="badge-grid">
-          <div *ngFor="let badge of filteredBadges" class="badge-box" [class.achieved]="badge.achieved" (click)="openBadgeDetail(badge)">
+          <div *ngFor="let badge of filteredBadges" class="badge-box" [class.achieved]="badge.achieved" [class.new]="badge.isNewThisSession" (click)="openBadgeDetail(badge)">
             <div class="icon">{{ badge.icon }}</div>
             <p class="badge-name">{{ badge.name }}</p>
             <p class="badge-desc">{{ badge.description }}</p>

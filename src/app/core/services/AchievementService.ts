@@ -9,6 +9,8 @@ export interface Achievement {
   achieved: boolean;
   achievedAt?: string;
   type: string;
+
+  isNewThisSession: boolean;
 }
 
 @Injectable({
@@ -22,4 +24,8 @@ export class AchievementService {
   getAchievements(): Observable<Achievement[]> {
     return this.http.get<Achievement[]>(this.baseUrl);
   }
+  markAsSeen(): Observable<void> {
+    return this.http.post<void>(`${this.baseUrl}/mark-seen`, {});
+  }
+
 }
