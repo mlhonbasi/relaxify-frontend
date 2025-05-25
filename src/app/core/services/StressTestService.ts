@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 import { StressSummary } from '../../models/stress-summary.model';
 import { UsageStats } from '../../models/usage-stats.model';
 import { ProgressStats } from '../../models/progress-stats.model';
+import { SetUserGoalRequest } from '../../models/goal.model';
 
 @Injectable({
   providedIn: 'root'
@@ -11,6 +12,8 @@ import { ProgressStats } from '../../models/progress-stats.model';
 export class StressTestService {
   private readonly baseUrl = 'https://localhost:44399/api/stress';
   private readonly testResultUrl = 'https://localhost:44399/api/stresstestresult';
+  private readonly goalUrl = 'https://localhost:44399/api/usergoal';
+
   constructor(private http: HttpClient) {}
 
   getQuestions(): Observable<any[]> {
@@ -50,7 +53,7 @@ export class StressTestService {
     return this.http.get<StressSummary>(`${this.testResultUrl}/summary?filter=${filter}`);
   }
 
-
-
-
+  setOrUpdateGoal(request: SetUserGoalRequest): Observable<any> {
+    return this.http.post(`${this.goalUrl}`, request);
+  }
 }

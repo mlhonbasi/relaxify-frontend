@@ -100,9 +100,46 @@
 
     <!-- Progress Section -->
     <div class="card progress-card" *ngIf="progressStats?.length">
-      <div class="card-header">
+      <div class="card-header d-flex justify-content-between align-items-center">
         <h2>İlerleme Durumu</h2>
+        <button class="btn btn-primary" (click)="toggleGoalForm()">
+          <i class="bi" [class.bi-plus-circle]="!showGoalForm" [class.bi-x-circle]="showGoalForm"></i>
+          {{ showGoalForm ? 'İptal' : 'Yeni Hedef Ekle' }}
+        </button>
       </div>
+
+      <!-- Hedef Ekleme Formu -->
+      <div class="card-body" *ngIf="showGoalForm">
+        <form [formGroup]="goalForm" (ngSubmit)="onSubmitGoal()" class="goal-form">
+          <div class="row">
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Aktivite Kategorisi</label>
+              <select class="form-select" formControlName="category">
+                <option [ngValue]="ContentCategory.Breathing">Nefes Egzersizi</option>
+                <option [ngValue]="ContentCategory.Music">Müzik</option>
+                <option [ngValue]="ContentCategory.Meditation">Meditasyon</option>
+                <option [ngValue]="ContentCategory.Game">Oyun</option>
+              </select>
+            </div>
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Hedef Gün Sayısı</label>
+              <input type="number" class="form-control" formControlName="targetDays" min="1" max="7">
+              <small class="text-muted">Haftada kaç gün yapmak istiyorsunuz?</small>
+            </div>
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Hedef Süre (Dakika)</label>
+              <input type="number" class="form-control" formControlName="targetMinutes" min="5">
+              <small class="text-muted">Günlük minimum süre</small>
+            </div>
+          </div>
+          <div class="text-end">
+            <button type="submit" class="btn btn-success" [disabled]="!goalForm.valid">
+              <i class="bi bi-check-circle"></i> Hedef Oluştur
+            </button>
+          </div>
+        </form>
+      </div>
+
       <div class="progress-content">
         <div class="progress-item" *ngFor="let item of progressStats">
           <div class="progress-info">

@@ -1,14 +1,16 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormsModule, ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { StressTestService } from '../../core/services/StressTestService';
 import { Chart } from 'chart.js/auto';
 import { StressSummary } from '../../models/stress-summary.model';
 import { ProgressStats } from '../../models/progress-stats.model';
+import { ContentCategory } from '../../models/goal.model';
 
 @Component({
   standalone: true,
   selector: 'app-stress-report',
-  imports: [CommonModule],
+  imports: [CommonModule, FormsModule, ReactiveFormsModule],
   templateUrl: './stress-report.component.html',
   styleUrls: ['./stress-report.component.css']
 })
@@ -33,7 +35,20 @@ export class StressReportComponent implements OnInit {
 
   progressStats: ProgressStats[] = [];
 
-  constructor(private stressService: StressTestService) {}
+  goalForm: FormGroup;
+  showGoalForm = false;
+  ContentCategory = ContentCategory;
+
+  constructor(
+    private stressService: StressTestService,
+    private fb: FormBuilder
+  ) {
+    this.goalForm = this.fb.group({
+      category: [ContentCategory.Breathing, Validators.required],
+      targetDays: [3, [Validators.required, Validators.min(1), Validators.max(7)]],
+      targetMinutes: [30, [Validators.required, Validators.min(5)]]
+    });
+  }
 
   ngOnInit(): void {
     this.stressService.getLastResult().subscribe({
@@ -261,6 +276,39 @@ export class StressReportComponent implements OnInit {
       return '🔄 Bu hafta biraz eksik kaldı, ama haftaya birlikte başarırız!';
     } else {
       return '🌱 Yeni bir başlangıç için hazır ol. Haftaya güzel bir ritim tutturabiliriz!';
+    }
+  }
+
+  toggleGoalForm() {
+    this.showGoalForm = !this.showGoalForm;
+    if (!this.showGoalForm) {
+      this.goalForm.reset({
+        category: ContentCategory.Breathing,
+        targetDays: 3,
+        targetMinutes: 30
+      });
+    }
+  }
+
+  onSubmitGoal() {
+    if (this.goalForm.valid) {
+      this.stressService.setOrUpdateGoal(this.goalForm.value).subscribe({
+        next: () => {
+          this.stressService.getProgressStats().subscribe({
+            next: (stats) => {
+              console.log("Progress verisi:", stats);
+              this.progressStats = stats.map(item => ({
+                ...item,
+                message: this.generateMotivationalMessage(item)
+              }));
+            }
+          });
+          this.toggleGoalForm();
+        },
+        error: (err) => {
+          console.error('Hedef kaydedilemedi:', err);
+        }
+      });
     }
   }
 
