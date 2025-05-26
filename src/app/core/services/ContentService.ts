@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 import {LogRequest} from '../../models/log-request.model';
 import {ContentDto} from '../../models/contentdto-model';
 import {UpdateContentRequest} from '../../models/updatecontentreq-model';
+import {FeedbackRequest} from '../../models/feedback-request.model';
 
 @Injectable({
   providedIn: 'root'
@@ -44,6 +45,14 @@ export class ContentService {
   logContentUsage(log: LogRequest): Observable<any> {
     return this.http.post('https://localhost:44399/api/usercontentlog', log);
   }
+  uploadFeedback(feedback: FeedbackRequest): Observable<{ success: boolean; message: string }> {
+    return this.http.post<{ success: boolean; message: string }>(
+      'https://localhost:44399/api/feedback',
+      feedback
+    );
+  }
+
+
 // Tüm içerikleri getir
   getAll(): Observable<ContentDto[]> {
     return this.http.get<ContentDto[]>(this.adminApiUrl);

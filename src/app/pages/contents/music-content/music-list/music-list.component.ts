@@ -4,11 +4,13 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MusicListModel } from '../../../../models/music.model';
 import { ContentService } from '../../../../core/services/ContentService';
+import {FeedbackModalComponent} from '../../../../custom-components/feedback-modal/feedback-modal.component';
+import {ContentCategory} from '../../../../models/content-category.model';
 
 @Component({
   selector: 'app-music-list',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, FeedbackModalComponent],
   templateUrl: './music-list.component.html',
   styleUrls: ['./music-list.component.css']
 })
@@ -20,6 +22,10 @@ export class MusicListComponent implements OnInit {
   playStartTime: Record<string, number> = {};
   totalDurations: Record<string, number> = {};
 
+  selectedContentId: string | null = null;
+  showFeedbackModal = false;
+  feedbackDuration: number = 0;
+
   constructor(
     private http: HttpClient,
     private contentService: ContentService
@@ -27,6 +33,11 @@ export class MusicListComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadMusic();
+    setInterval(() => {
+      this.musics
+        .filter(m => m.isPlaying)
+        .forEach(m => this.getElapsedTime(m.contentId));
+    }, 1000);
   }
 
   loadMusic(): void {
@@ -52,7 +63,6 @@ export class MusicListComponent implements OnInit {
       error: err => console.error('Favori güncellenemedi:', err)
     });
   }
-
   playSound(item: MusicListModel): void {
     const id = item.contentId;
     const src = 'https://localhost:44399' + item.filePath;
@@ -66,32 +76,136 @@ export class MusicListComponent implements OnInit {
 
     if (!audio.paused) {
       // Durdurma zamanı
-      const end = new Date().getTime();
-      const elapsed = Math.floor((end - this.playStartTime[id]) / 1000);
+      const startTime = this.playStartTime[id];
+      const end = Date.now();
+      const elapsed = startTime ? Math.floor((end - startTime) / 1000) : 0;
 
       audio.pause();
       audio.currentTime = 0;
       item.isPlaying = false;
 
-      // 🔥 Log gönder (yalnızca bu çalma süresi)
       this.contentService.logContentUsage({
         contentId: id,
-        category: 1, // Music kategorisi
+        category: 1, // Music
         durationInSeconds: elapsed
       }).subscribe({
         next: () => console.log(`Log kaydedildi: ${elapsed}s`),
         error: err => console.error('Log gönderilemedi:', err)
       });
 
-      // Süreyi sıfırla
+      if (this.canShowFeedback(id)) {
+        this.selectedContentId = id;
+        const duration = elapsed;
+        this.feedbackDuration = duration;
+        this.showFeedbackModal = true;
+        this.markFeedbackShown(id);
+      }
+
       this.playStartTime[id] = 0;
 
     } else {
       // Başlama zamanı
-      this.playStartTime[id] = new Date().getTime();
+      this.playStartTime[id] = Date.now();
       audio.play();
       item.isPlaying = true;
     }
+  }
+
+  // playSound(item: MusicListModel): void {
+  //   const id = item.contentId;
+  //   const src = 'https://localhost:44399' + item.filePath;
+  //
+  //   if (!this.audioElements[id]) {
+  //     this.audioElements[id] = new Audio(src);
+  //     this.audioElements[id].loop = true;
+  //   }
+  //
+  //   const audio = this.audioElements[id];
+  //
+  //   if (!audio.paused) {
+  //     // Durdurma zamanı
+  //     const end = new Date().getTime();
+  //     const elapsed = Math.floor((end - this.playStartTime[id]) / 1000);
+  //
+  //     audio.pause();
+  //     audio.currentTime = 0;
+  //     item.isPlaying = false;
+  //
+  //     // 🔥 Log gönder (yalnızca bu çalma süresi)
+  //     this.contentService.logContentUsage({
+  //       contentId: id,
+  //       category: 1, // Music kategorisi
+  //       durationInSeconds: elapsed
+  //     }).subscribe({
+  //       next: () => console.log(`Log kaydedildi: ${elapsed}s`),
+  //       error: err => console.error('Log gönderilemedi:', err)
+  //     });
+  //     if (this.canShowFeedback(id)) {
+  //       this.selectedContentId = id;
+  //       this.showFeedbackModal = true;
+  //       this.markFeedbackShown(id);
+  //     }
+  //     // Süreyi sıfırla
+  //     this.playStartTime[id] = 0;
+  //
+  //   } else {
+  //     // Başlama zamanı
+  //     this.playStartTime[id] = new Date().getTime();
+  //     audio.play();
+  //     item.isPlaying = true;
+  //   }
+  // }
+  getElapsedTime(contentId: string): string {
+    const startTime = this.playStartTime[contentId];
+    if (!startTime) return '00:00';
+
+    const elapsedMs = new Date().getTime() - startTime;
+    const elapsedSec = Math.floor(elapsedMs / 1000);
+    const minutes = Math.floor(elapsedSec / 60).toString().padStart(2, '0');
+    const seconds = (elapsedSec % 60).toString().padStart(2, '0');
+    return `${minutes}:${seconds}`;
+  }
+  handleFeedback(feedbackType: 'relaxed' | 'neutral' | 'stressed') {
+    console.log('Kullanıcı geri bildirimi:', feedbackType);
+    const feedbackMap = {
+      relaxed: 0,
+      neutral: 1,
+      stressed: 2
+    };
+    const contentId = this.selectedContentId!;
+    const duration = this.feedbackDuration;
+    const category = ContentCategory.Music; // Music sabit değer veya yukarıda gösterdiğim gibi al
+    this.contentService.uploadFeedback({
+      contentId,
+      duration,
+      category,
+      feedback: feedbackMap[feedbackType]
+    }).subscribe({
+      next: (res) => console.log('✅ Feedback kaydedildi:', res),
+      error: (err) => console.error('🚫 Feedback gönderilemedi:', err)
+    });
+
+  }
+  canShowFeedback(contentId: string): boolean {
+    const key = `feedback-shown-${contentId}`;
+    if (localStorage.getItem(key)) return false;
+
+    const today = new Date().toISOString().split('T')[0];
+    const countKey = `feedback-count-${today}`;
+    const count = +(localStorage.getItem(countKey) || 0);
+
+    if (count >= 3) return false;
+
+    return true;
+  }
+  markFeedbackShown(contentId: string): void {
+    const key = `feedback-shown-${contentId}`;
+    localStorage.setItem(key, '1');
+
+    const today = new Date().toISOString().split('T')[0];
+    const countKey = `feedback-count-${today}`;
+    const count = +(localStorage.getItem(countKey) || 0);
+    localStorage.setItem(countKey, (count + 1).toString());
   }
 
   get filteredMusics(): MusicListModel[] {

@@ -190,3 +190,64 @@ input:checked + .slider:before {
     font-size: 12px;
   }
 }
+.music-controls {
+  margin-top: 8px;
+  font-size: 12px;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  align-items: center;
+  background: rgba(0,0,0,0.3);
+  padding: 4px 6px;
+  border-radius: 8px;
+}
+.music-controls button {
+  background: #fbbf24;
+  color: #1f2937;
+  border: none;
+  padding: 3px 8px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.mini-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 8px;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 6px;
+  font-size: 12px;
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #fbbf24;
+}
+.circle-button {
+  background-color: #fbbf24;
+  border: none;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1f2937;
+  cursor: pointer;
+}
+
+.circle-button i {
+  font-size: 14px;
+}
+
+.elapsed {
+  font-family: monospace;
+  font-size: 12px;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

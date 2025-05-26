@@ -29,6 +29,19 @@
       <span class="favorite-icon" (click)="toggleFavorite(item, $event)">
         <i [class]="item.isFavorite ? 'fa-solid fa-heart' : 'fa-regular fa-heart'"></i>
       </span>
+      <div *ngIf="item.isPlaying" class="mini-panel" (click)="$event.stopPropagation()">
+        <button class="circle-button" (click)="playSound(item); $event.stopPropagation()" title="Durdur">
+          <i class="fa-solid fa-pause"></i>
+        </button>
+        <i class="fa-solid fa-infinity" title="Döngü aktif"></i>
+        <span class="elapsed">{{ getElapsedTime(item.contentId) }}</span>
+      </div>
     </div>
   </div>
 </div>
+
+<app-feedback-modal
+  [visible]="showFeedbackModal"
+  (onClose)="showFeedbackModal = false"
+  (onSubmit)="handleFeedback($event)">
+</app-feedback-modal>
