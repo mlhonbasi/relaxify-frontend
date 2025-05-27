@@ -8,6 +8,7 @@ import {FeedbackModalComponent} from '../../../../custom-components/feedback-mod
 import {ContentCategory} from '../../../../models/content-category.model';
 import {MusicSummary, SummaryRange} from '../../../../models/music-summary.model';
 import {MusicFeedbackDistribution} from '../../../../models/music-feedback-distribution.model';
+import {MusicFeedbackDetail} from '../../../../models/music-feedback-detail.model';
 
 @Component({
   selector: 'app-music-list',
@@ -29,6 +30,8 @@ export class MusicListComponent implements OnInit {
   selectedContentId: string | null = null;
   showFeedbackModal = false;
   feedbackDuration: number = 0;
+
+  feedbackDetailsMap: { [key: number]: MusicFeedbackDetail[] } = {};
 
   selectedRange: SummaryRange = 'week';
   feedbackDistribution: MusicFeedbackDistribution | null = null;
@@ -228,6 +231,27 @@ export class MusicListComponent implements OnInit {
 
     return true;
   }
+  getCountByType(type: number): number {
+    if (!this.feedbackDistribution) return 0;
+    return type === 0 ? this.feedbackDistribution.relaxedCount
+      : type === 1 ? this.feedbackDistribution.neutralCount
+        : this.feedbackDistribution.stressedCount;
+  }
+  loadFeedbackDetails(type: number): void {
+    if (this.feedbackDetailsMap[type]) return; // önceden yüklendiyse tekrar çekme
+
+    this.contentService.getFeedbackDetails(type).subscribe({
+      next: (data) => this.feedbackDetailsMap[type] = data,
+      error: (err) => console.error('Feedback detay alınamadı:', err)
+    });
+  }
+  playContentById(contentId: string) {
+    const item = this.musics.find(m => m.contentId === contentId);
+    if (item) {
+      this.playSound(item);
+    }
+  }
+
   markFeedbackShown(contentId: string): void {
     const key = `feedback-shown-${contentId}`;
     localStorage.setItem(key, '1');

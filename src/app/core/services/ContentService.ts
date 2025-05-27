@@ -7,6 +7,7 @@ import {UpdateContentRequest} from '../../models/updatecontentreq-model';
 import {FeedbackRequest} from '../../models/feedback-request.model';
 import {MusicSummary, SummaryRange} from '../../models/music-summary.model';
 import {MusicFeedbackDistribution} from '../../models/music-feedback-distribution.model';
+import {MusicFeedbackDetail} from '../../models/music-feedback-detail.model';
 
 @Injectable({
   providedIn: 'root'
@@ -82,4 +83,8 @@ export class ContentService {
   getMusicFeedbackDistribution(): Observable<MusicFeedbackDistribution> {
     return this.http.get<MusicFeedbackDistribution>('https://localhost:44399/api/feedback/music-distribution');
   }
+  getFeedbackDetails(type: number): Observable<MusicFeedbackDetail[]> {
+    return this.http.get<MusicFeedbackDetail[]>(`https://localhost:44399/api/feedback/music-feedback-details?type=${type}`);
+  }
+
 }

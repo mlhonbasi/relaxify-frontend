@@ -343,4 +343,41 @@ input:checked + .slider:before {
   margin-top: 4px;
   color: #e5e7eb;
 }
+.feedback-card .btn-sm {
+  margin-top: 10px;
+  background-color: #374151;
+  color: #fbbf24;
+  border: none;
+  border-radius: 4px;
+  padding: 4px 8px;
+  cursor: pointer;
+  font-size: 12px;
+}
+.feedback-card .btn-sm:hover {
+  background-color: #4b5563;
+}
+.feedback-details ul {
+  padding: 0;
+  margin-top: 8px;
+  list-style: none;
+}
+.feedback-details li {
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+.feedback-details button {
+  background-color: #fbbf24;
+  color: #111827;
+  border: none;
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 12px;
+  cursor: pointer;
+  margin-left: 8px;
+  transition: background-color 0.3s ease;
+}
+.feedback-details button:hover {
+  background-color: #facc15;
+}
+
 

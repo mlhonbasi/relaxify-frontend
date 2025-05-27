@@ -35,35 +35,68 @@
   </div>
   <div class="feedback-distribution" *ngIf="feedbackDistribution && totalFeedbackCount > 0">
     <h3>🎧 Geri Bildirim Dağılımın</h3>
-
     <div class="feedback-cards">
-      <div class="feedback-card relaxed">
-        <div class="emoji">😌</div>
-        <div class="label">Rahatladım</div>
-        <div class="bar-container">
-          <div class="bar" [style.width.%]="getFeedbackPercent(feedbackDistribution.relaxedCount)"></div>
-        </div>
-        <div class="value">{{ feedbackDistribution.relaxedCount }} kez (%{{ getFeedbackPercent(feedbackDistribution.relaxedCount) }})</div>
-      </div>
+      <div class="feedback-card" *ngFor="let type of [0, 1, 2]">
 
-      <div class="feedback-card neutral">
-        <div class="emoji">😐</div>
-        <div class="label">Nötr</div>
-        <div class="bar-container">
-          <div class="bar" [style.width.%]="getFeedbackPercent(feedbackDistribution.neutralCount)"></div>
+        <!-- Emoji ve Etiket -->
+        <div class="emoji">{{ type === 0 ? '😌' : type === 1 ? '😐' : '😣' }}</div>
+        <div class="label">
+          {{ type === 0 ? 'Rahatladım' : type === 1 ? 'Nötr' : 'Rahatsız Oldum' }}
         </div>
-        <div class="value">{{ feedbackDistribution.neutralCount }} kez (%{{ getFeedbackPercent(feedbackDistribution.neutralCount) }})</div>
-      </div>
 
-      <div class="feedback-card stressed">
-        <div class="emoji">😣</div>
-        <div class="label">Rahatsız Oldum</div>
+        <!-- Oran Barı -->
         <div class="bar-container">
-          <div class="bar" [style.width.%]="getFeedbackPercent(feedbackDistribution.stressedCount)"></div>
+          <div class="bar" [style.width.%]="getFeedbackPercent(getCountByType(type))"></div>
         </div>
-        <div class="value">{{ feedbackDistribution.stressedCount }} kez (%{{ getFeedbackPercent(feedbackDistribution.stressedCount) }})</div>
+        <div class="value">
+          {{ getCountByType(type) }} kez (%{{ getFeedbackPercent(getCountByType(type)) }})
+        </div>
+
+        <!-- İçerikleri Göster Butonu -->
+        <button class="btn-sm" (click)="loadFeedbackDetails(type)">
+          Bu hissi yaşadığın içerikleri göster
+        </button>
+
+        <!-- Dinamik içerik önerisi -->
+        <div class="feedback-details" *ngIf="feedbackDetailsMap[type]?.length">
+          <ul>
+            <li *ngFor="let item of feedbackDetailsMap[type]">
+              {{ item.title }} – {{ item.count }} kez
+              <button (click)="playContentById(item.contentId)">▶️ Tekrar Dinle</button>
+            </li>
+          </ul>
+        </div>
       </div>
     </div>
+
+<!--    <div class="feedback-cards">-->
+<!--      <div class="feedback-card relaxed">-->
+<!--        <div class="emoji">😌</div>-->
+<!--        <div class="label">Rahatladım</div>-->
+<!--        <div class="bar-container">-->
+<!--          <div class="bar" [style.width.%]="getFeedbackPercent(feedbackDistribution.relaxedCount)"></div>-->
+<!--        </div>-->
+<!--        <div class="value">{{ feedbackDistribution.relaxedCount }} kez (%{{ getFeedbackPercent(feedbackDistribution.relaxedCount) }})</div>-->
+<!--      </div>-->
+
+<!--      <div class="feedback-card neutral">-->
+<!--        <div class="emoji">😐</div>-->
+<!--        <div class="label">Nötr</div>-->
+<!--        <div class="bar-container">-->
+<!--          <div class="bar" [style.width.%]="getFeedbackPercent(feedbackDistribution.neutralCount)"></div>-->
+<!--        </div>-->
+<!--        <div class="value">{{ feedbackDistribution.neutralCount }} kez (%{{ getFeedbackPercent(feedbackDistribution.neutralCount) }})</div>-->
+<!--      </div>-->
+
+<!--      <div class="feedback-card stressed">-->
+<!--        <div class="emoji">😣</div>-->
+<!--        <div class="label">Rahatsız Oldum</div>-->
+<!--        <div class="bar-container">-->
+<!--          <div class="bar" [style.width.%]="getFeedbackPercent(feedbackDistribution.stressedCount)"></div>-->
+<!--        </div>-->
+<!--        <div class="value">{{ feedbackDistribution.stressedCount }} kez (%{{ getFeedbackPercent(feedbackDistribution.stressedCount) }})</div>-->
+<!--      </div>-->
+<!--    </div>-->
   </div>
 
 
