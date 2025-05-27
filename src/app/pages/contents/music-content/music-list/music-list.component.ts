@@ -6,7 +6,7 @@ import { MusicListModel } from '../../../../models/music.model';
 import { ContentService } from '../../../../core/services/ContentService';
 import {FeedbackModalComponent} from '../../../../custom-components/feedback-modal/feedback-modal.component';
 import {ContentCategory} from '../../../../models/content-category.model';
-import {MusicSummary} from '../../../../models/music-summary.model';
+import {MusicSummary, SummaryRange} from '../../../../models/music-summary.model';
 
 @Component({
   selector: 'app-music-list',
@@ -28,6 +28,9 @@ export class MusicListComponent implements OnInit {
   selectedContentId: string | null = null;
   showFeedbackModal = false;
   feedbackDuration: number = 0;
+
+  selectedRange: SummaryRange = 'week';
+
 
   constructor(
     private http: HttpClient,
@@ -115,7 +118,7 @@ export class MusicListComponent implements OnInit {
     }
   }
   refreshMusicSummary() {
-    this.contentService.getMusicSummary().subscribe({
+    this.contentService.getMusicSummary(this.selectedRange).subscribe({
       next: summary => {
         this.musicSummary = summary;
       },

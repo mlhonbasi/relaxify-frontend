@@ -10,6 +10,15 @@
     </label>
     <span class="toggle-label">Sadece Favoriler</span>
   </div>
+  <div class="summary-controls">
+    <label for="rangeSelect">Zaman Aralığı:</label>
+    <select id="rangeSelect" [(ngModel)]="selectedRange" (change)="refreshMusicSummary()">
+      <option value="today">Bugün</option>
+      <option value="week">Bu Hafta</option>
+      <option value="month">Bu Ay</option>
+      <option value="all">Tüm Zamanlar</option>
+    </select>
+  </div>
 
   <div class="music-summary-card" *ngIf="musicSummary">
     <h3>🎧 Müzik Özeti</h3>

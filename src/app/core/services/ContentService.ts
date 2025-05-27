@@ -5,7 +5,7 @@ import {LogRequest} from '../../models/log-request.model';
 import {ContentDto} from '../../models/contentdto-model';
 import {UpdateContentRequest} from '../../models/updatecontentreq-model';
 import {FeedbackRequest} from '../../models/feedback-request.model';
-import {MusicSummary} from '../../models/music-summary.model';
+import {MusicSummary, SummaryRange} from '../../models/music-summary.model';
 
 @Injectable({
   providedIn: 'root'
@@ -74,7 +74,8 @@ export class ContentService {
     return this.http.delete<void>(`${this.adminApiUrl}/${id}`);
   }
 
-  getMusicSummary(): Observable<MusicSummary> {
-    return this.http.get<MusicSummary>('https://localhost:44399/api/feedback/music-summary');
+  getMusicSummary(range: SummaryRange = 'week'): Observable<MusicSummary> {
+    return this.http.get<MusicSummary>(`https://localhost:44399/api/feedback/music-summary?range=${range}`);
+
   }
 }

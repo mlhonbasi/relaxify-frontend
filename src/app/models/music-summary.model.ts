@@ -11,3 +11,4 @@ export interface MusicSummary {
     playedAt: string;
   } | null;
 }
+export type SummaryRange = 'today' | 'week' | 'month' | 'all';
