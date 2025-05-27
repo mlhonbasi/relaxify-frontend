@@ -6,6 +6,7 @@ import { MusicListModel } from '../../../../models/music.model';
 import { ContentService } from '../../../../core/services/ContentService';
 import {FeedbackModalComponent} from '../../../../custom-components/feedback-modal/feedback-modal.component';
 import {ContentCategory} from '../../../../models/content-category.model';
+import {MusicSummary} from '../../../../models/music-summary.model';
 
 @Component({
   selector: 'app-music-list',
@@ -17,6 +18,8 @@ import {ContentCategory} from '../../../../models/content-category.model';
 export class MusicListComponent implements OnInit {
   musics: MusicListModel[] = [];
   showOnlyFavorites = false;
+
+  musicSummary: MusicSummary | null = null;
 
   audioElements: Record<string, HTMLAudioElement> = {};
   playStartTime: Record<string, number> = {};
@@ -33,6 +36,7 @@ export class MusicListComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadMusic();
+    this.refreshMusicSummary();
     setInterval(() => {
       this.musics
         .filter(m => m.isPlaying)
@@ -92,7 +96,7 @@ export class MusicListComponent implements OnInit {
         next: () => console.log(`Log kaydedildi: ${elapsed}s`),
         error: err => console.error('Log gönderilemedi:', err)
       });
-
+      this.refreshMusicSummary();
       if (this.canShowFeedback(id)) {
         this.selectedContentId = id;
         const duration = elapsed;
@@ -109,6 +113,14 @@ export class MusicListComponent implements OnInit {
       audio.play();
       item.isPlaying = true;
     }
+  }
+  refreshMusicSummary() {
+    this.contentService.getMusicSummary().subscribe({
+      next: summary => {
+        this.musicSummary = summary;
+      },
+      error: err => console.error('Özet alınamadı:', err)
+    });
   }
 
   // playSound(item: MusicListModel): void {

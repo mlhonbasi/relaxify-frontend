@@ -11,6 +11,21 @@
     <span class="toggle-label">Sadece Favoriler</span>
   </div>
 
+  <div class="music-summary-card" *ngIf="musicSummary">
+    <h3>🎧 Müzik Özeti</h3>
+    <ul>
+      <li>🕒 Bugün dinlediğin süre: <strong>{{ musicSummary.todayDurationInMinutes }} dk</strong></li>
+      <li *ngIf="musicSummary.mostPlayed">
+        🥇 En çok dinlediğin: <strong>{{ musicSummary.mostPlayed.title }}</strong> ({{ musicSummary.mostPlayed.playCount }} kez)
+      </li>
+      <li *ngIf="musicSummary.lastPlayed">
+        🔁 Son dinlediğin: <strong>{{ musicSummary.lastPlayed.title }}</strong>
+        ({{ musicSummary.lastPlayed.playedAt | date:'dd MMM HH:mm' }})
+      </li>
+    </ul>
+  </div>
+
+
   <!-- Müzik Kartları -->
   <div class="sound-grid">
     <div

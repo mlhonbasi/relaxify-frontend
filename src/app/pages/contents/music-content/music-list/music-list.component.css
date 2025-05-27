@@ -251,3 +251,23 @@ input:checked + .slider:before {
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: translateY(0); }
 }
+.music-summary-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-left: 4px solid #fbbf24;
+  padding: 16px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  color: #fbbf24;
+  font-size: 14px;
+}
+
+.music-summary-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.music-summary-card li {
+  margin: 4px 0;
+}
+
