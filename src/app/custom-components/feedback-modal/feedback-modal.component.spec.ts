@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { FeedbackModalTsComponent } from './feedback-modal.component';
+import { FeedbackModalComponent } from './feedback-modal.component';
 
 describe('FeedbackModalTsComponent', () => {
-  let component: FeedbackModalTsComponent;
-  let fixture: ComponentFixture<FeedbackModalTsComponent>;
+  let component: FeedbackModalComponent;
+  let fixture: ComponentFixture<FeedbackModalComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [FeedbackModalTsComponent]
+      imports: [FeedbackModalComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(FeedbackModalTsComponent);
+    fixture = TestBed.createComponent(FeedbackModalComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

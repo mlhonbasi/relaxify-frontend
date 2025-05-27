@@ -6,6 +6,7 @@ import {ContentDto} from '../../models/contentdto-model';
 import {UpdateContentRequest} from '../../models/updatecontentreq-model';
 import {FeedbackRequest} from '../../models/feedback-request.model';
 import {MusicSummary, SummaryRange} from '../../models/music-summary.model';
+import {MusicFeedbackDistribution} from '../../models/music-feedback-distribution.model';
 
 @Injectable({
   providedIn: 'root'
@@ -77,5 +78,8 @@ export class ContentService {
   getMusicSummary(range: SummaryRange = 'week'): Observable<MusicSummary> {
     return this.http.get<MusicSummary>(`https://localhost:44399/api/feedback/music-summary?range=${range}`);
 
+  }
+  getMusicFeedbackDistribution(): Observable<MusicFeedbackDistribution> {
+    return this.http.get<MusicFeedbackDistribution>('https://localhost:44399/api/feedback/music-distribution');
   }
 }

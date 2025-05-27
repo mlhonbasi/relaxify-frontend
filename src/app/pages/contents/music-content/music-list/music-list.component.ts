@@ -7,6 +7,7 @@ import { ContentService } from '../../../../core/services/ContentService';
 import {FeedbackModalComponent} from '../../../../custom-components/feedback-modal/feedback-modal.component';
 import {ContentCategory} from '../../../../models/content-category.model';
 import {MusicSummary, SummaryRange} from '../../../../models/music-summary.model';
+import {MusicFeedbackDistribution} from '../../../../models/music-feedback-distribution.model';
 
 @Component({
   selector: 'app-music-list',
@@ -30,7 +31,7 @@ export class MusicListComponent implements OnInit {
   feedbackDuration: number = 0;
 
   selectedRange: SummaryRange = 'week';
-
+  feedbackDistribution: MusicFeedbackDistribution | null = null;
 
   constructor(
     private http: HttpClient,
@@ -40,6 +41,11 @@ export class MusicListComponent implements OnInit {
   ngOnInit(): void {
     this.loadMusic();
     this.refreshMusicSummary();
+    this.contentService.getMusicFeedbackDistribution().subscribe({
+      next: data => this.feedbackDistribution = data,
+      error: err => console.error('Feedback dağılımı alınamadı:', err)
+    });
+
     setInterval(() => {
       this.musics
         .filter(m => m.isPlaying)
@@ -69,6 +75,15 @@ export class MusicListComponent implements OnInit {
       },
       error: err => console.error('Favori güncellenemedi:', err)
     });
+  }
+  get totalFeedbackCount(): number {
+    const d = this.feedbackDistribution;
+    return d ? d.relaxedCount + d.neutralCount + d.stressedCount : 0;
+  }
+
+  getFeedbackPercent(count: number): number {
+    const total = this.totalFeedbackCount;
+    return total === 0 ? 0 : Math.round((count / total) * 100);
   }
   playSound(item: MusicListModel): void {
     const id = item.contentId;

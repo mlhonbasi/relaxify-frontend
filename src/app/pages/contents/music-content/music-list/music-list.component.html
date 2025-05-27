@@ -33,6 +33,38 @@
       </li>
     </ul>
   </div>
+  <div class="feedback-distribution" *ngIf="feedbackDistribution && totalFeedbackCount > 0">
+    <h3>🎧 Geri Bildirim Dağılımın</h3>
+
+    <div class="feedback-cards">
+      <div class="feedback-card relaxed">
+        <div class="emoji">😌</div>
+        <div class="label">Rahatladım</div>
+        <div class="bar-container">
+          <div class="bar" [style.width.%]="getFeedbackPercent(feedbackDistribution.relaxedCount)"></div>
+        </div>
+        <div class="value">{{ feedbackDistribution.relaxedCount }} kez (%{{ getFeedbackPercent(feedbackDistribution.relaxedCount) }})</div>
+      </div>
+
+      <div class="feedback-card neutral">
+        <div class="emoji">😐</div>
+        <div class="label">Nötr</div>
+        <div class="bar-container">
+          <div class="bar" [style.width.%]="getFeedbackPercent(feedbackDistribution.neutralCount)"></div>
+        </div>
+        <div class="value">{{ feedbackDistribution.neutralCount }} kez (%{{ getFeedbackPercent(feedbackDistribution.neutralCount) }})</div>
+      </div>
+
+      <div class="feedback-card stressed">
+        <div class="emoji">😣</div>
+        <div class="label">Rahatsız Oldum</div>
+        <div class="bar-container">
+          <div class="bar" [style.width.%]="getFeedbackPercent(feedbackDistribution.stressedCount)"></div>
+        </div>
+        <div class="value">{{ feedbackDistribution.stressedCount }} kez (%{{ getFeedbackPercent(feedbackDistribution.stressedCount) }})</div>
+      </div>
+    </div>
+  </div>
 
 
   <!-- Müzik Kartları -->

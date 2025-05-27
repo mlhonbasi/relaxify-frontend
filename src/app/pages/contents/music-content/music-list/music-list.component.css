@@ -286,3 +286,61 @@ input:checked + .slider:before {
   background-color: #1e293b;
   color: #fbbf24;
 }
+.feedback-distribution {
+  margin-top: 24px;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border-left: 4px solid #fbbf24;
+  border-radius: 8px;
+  color: #fbbf24;
+}
+
+.feedback-cards {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.feedback-card {
+  flex: 1;
+  min-width: 200px;
+  background: #1f2937;
+  padding: 12px;
+  border-radius: 8px;
+  text-align: center;
+  position: relative;
+}
+
+.feedback-card .emoji {
+  font-size: 32px;
+}
+
+.feedback-card .label {
+  font-weight: bold;
+  margin: 6px 0;
+}
+
+.bar-container {
+  background: #374151;
+  border-radius: 4px;
+  height: 8px;
+  margin: 6px 0;
+  overflow: hidden;
+}
+
+.bar {
+  height: 100%;
+  background-color: #fbbf24;
+  transition: width 0.5s ease;
+}
+
+.feedback-card.relaxed .bar { background-color: #34d399; }
+.feedback-card.neutral .bar { background-color: #fbbf24; }
+.feedback-card.stressed .bar { background-color: #f87171; }
+
+.value {
+  font-size: 13px;
+  margin-top: 4px;
+  color: #e5e7eb;
+}
+
