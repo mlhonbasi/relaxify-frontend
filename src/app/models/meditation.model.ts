@@ -6,3 +6,9 @@ export interface MeditationListModel {
   duration: number;
   isFavorite: boolean;
 }
+export enum MeditationPurpose {
+  Focus = 0,
+  Relax = 1,
+  Sleep = 2,
+  SelfCompassion = 3
+}

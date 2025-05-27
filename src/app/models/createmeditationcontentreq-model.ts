@@ -1,3 +1,5 @@
+import {MeditationCategory} from './meditation-content-dto.model';
+
 export interface CreateMeditationContentRequest {
   contentRequest: {
     title: string;
@@ -6,4 +8,5 @@ export interface CreateMeditationContentRequest {
     isActive: boolean;
   };
   steps: string;
-} 
+  purpose: MeditationCategory;
+}

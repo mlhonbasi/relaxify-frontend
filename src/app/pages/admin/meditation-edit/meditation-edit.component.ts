@@ -1,12 +1,12 @@
 import {Component, OnInit} from '@angular/core';
 import {CommonModule} from '@angular/common';
-import {MeditationContentDto} from '../../../models/meditation-content-dto.model';
+import {MeditationCategory, MeditationContentDto} from '../../../models/meditation-content-dto.model';
 import {ActivatedRoute} from '@angular/router';
 import {MeditationService} from '../../../core/services/MeditationService';
 import {UpdateMeditationContentRequest} from '../../../models/updatemeditationcontentreq-model';
 import {FormsModule} from '@angular/forms';
-import { MeditationStep } from '../../../models/meditation-detail.model';
-import { FileUploadService } from '../../../core/services/FileUploadService';
+import {MeditationStep} from '../../../models/meditation-detail.model';
+import {FileUploadService} from '../../../core/services/FileUploadService';
 
 @Component({
   selector: 'app-meditation-edit',
@@ -21,6 +21,7 @@ import { FileUploadService } from '../../../core/services/FileUploadService';
 export class MeditationEditComponent implements OnInit {
   contentId!: string;
   model!: MeditationContentDto;
+  categoryEnum: typeof MeditationCategory = MeditationCategory;
   steps: MeditationStep[] = [];
   selectedFile: File | null = null;
   isUploading = false;
@@ -28,6 +29,7 @@ export class MeditationEditComponent implements OnInit {
   constructor(private route: ActivatedRoute, private meditationService: MeditationService, private fileUploadService: FileUploadService) {}
 
   ngOnInit(): void {
+
     this.contentId = this.route.snapshot.paramMap.get('id')!;
     this.meditationService.getById(this.contentId).subscribe({
       next: (data) => {
@@ -37,8 +39,11 @@ export class MeditationEditComponent implements OnInit {
           description: data.description,
           imagePath: data.imagePath,
           isActive: data.isActive,
+          purpose : Number(data.purpose),
           steps: data.steps
         };
+        console.log('Gelen veri:', data);
+
         try {
           const rawSteps = JSON.parse(data.steps || '[]');
           this.steps = rawSteps.map((s: any) => ({
@@ -88,12 +93,16 @@ export class MeditationEditComponent implements OnInit {
   }
 
   finalizeSubmit(): void {
+    console.log('Gönderilen model:', this.model);
+    console.log('Gönderilen purpose tipi:', typeof this.model.purpose);
+
     const request: UpdateMeditationContentRequest = {
       contentRequest: {
         title: this.model.title,
         description: this.model.description,
         imagePath: this.model.imagePath,
-        isActive: this.model.isActive
+        isActive: this.model.isActive,
+        purpose: Number(this.model.purpose)
       },
       steps: JSON.stringify(this.steps)
     };

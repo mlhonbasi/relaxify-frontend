@@ -17,11 +17,18 @@
 
       <div class="admin-form-group">
         <label for="imagePath" class="admin-form-label">Görsel</label>
-        <input type="file" class="admin-form-control" id="imagePath" name="imagePath" 
+        <input type="file" class="admin-form-control" id="imagePath" name="imagePath"
                accept="image/*" (change)="onFileSelected($event)" required>
         <small class="form-text text-muted">Desteklenen formatlar: JPG, PNG, GIF</small>
       </div>
     </div>
+    <label for="purpose">Meditasyon Amacı:</label>
+    <select id="purpose" [(ngModel)]="model.purpose" [ngModelOptions]="{standalone: true}">
+      <option [ngValue]="0">🎯 Odaklanmak</option>
+      <option [ngValue]="1">😌 Rahatlamak</option>
+      <option [ngValue]="2">🌙 Uykuya Geçmek</option>
+      <option [ngValue]="3">💖 Özbakım</option>
+    </select>
 
     <div class="admin-card">
       <div class="admin-form-group">
@@ -34,16 +41,16 @@
                 <i class="bi bi-trash"></i> Adımı Sil
               </button>
             </div>
-            
+
             <div class="admin-step-content">
               <div class="admin-form-group">
                 <label [for]="'stepTitle' + i" class="admin-form-label">Başlık</label>
-                <input type="text" class="admin-form-control" [id]="'stepTitle' + i" 
+                <input type="text" class="admin-form-control" [id]="'stepTitle' + i"
                        [(ngModel)]="step.title" [name]="'stepTitle' + i" required>
               </div>
               <div class="admin-form-group">
                 <label [for]="'stepDescription' + i" class="admin-form-label">Açıklama</label>
-                <textarea class="admin-form-control admin-textarea" [id]="'stepDescription' + i" 
+                <textarea class="admin-form-control admin-textarea" [id]="'stepDescription' + i"
                           [(ngModel)]="step.description" [name]="'stepDescription' + i" required></textarea>
               </div>
             </div>
@@ -61,10 +68,10 @@
         <label for="isActive">Aktif</label>
       </div>
 
-      <button type="submit" class="admin-btn admin-btn-primary" 
+      <button type="submit" class="admin-btn admin-btn-primary"
               [disabled]="!meditationForm.form.valid || steps.length === 0 || isUploading">
         {{ isUploading ? 'Yükleniyor...' : 'İçeriği Oluştur' }}
       </button>
     </div>
   </form>
-</div> 
+</div>

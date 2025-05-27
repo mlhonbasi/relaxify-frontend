@@ -6,6 +6,8 @@ import { MeditationService } from '../../../core/services/MeditationService';
 import { CreateMeditationContentRequest } from '../../../models/createmeditationcontentreq-model';
 import { MeditationStep } from '../../../models/meditation-detail.model';
 import { FileUploadService } from '../../../core/services/FileUploadService';
+import {MeditationCategory} from '../../../models/meditation-content-dto.model';
+import {MeditationPurpose} from '../../../models/meditation.model';
 
 @Component({
   selector: 'app-meditation-create',
@@ -22,7 +24,8 @@ export class MeditationCreateComponent {
     title: '',
     description: '',
     imagePath: '',
-    isActive: true
+    isActive: true,
+    purpose: MeditationCategory.Focus
   };
 
   steps: MeditationStep[] = [];
@@ -64,13 +67,15 @@ export class MeditationCreateComponent {
             title: this.model.title,
             description: this.model.description,
             imagePath: response.filePath,
-            isActive: this.model.isActive
+            isActive: this.model.isActive,
           },
-          steps: JSON.stringify(this.steps)
+          steps: JSON.stringify(this.steps),
+          purpose : Number(this.model.purpose)
         };
 
         this.meditationService.create(createRequest).subscribe({
           next: () => {
+            console.log("purpose create: " + createRequest.purpose);
             alert('✅ Oluşturuldu');
             this.router.navigate(['/admin/contents']);
           },
@@ -86,4 +91,4 @@ export class MeditationCreateComponent {
       }
     });
   }
-} 
+}

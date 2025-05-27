@@ -4,6 +4,7 @@ export interface UpdateMeditationContentRequest {
     description: string;
     imagePath: string;
     isActive: boolean;
+    purpose : number;
   };
   steps: string;
 }
