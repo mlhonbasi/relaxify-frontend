@@ -302,13 +302,16 @@ input:checked + .slider:before {
 }
 
 .feedback-card {
-  flex: 1;
-  min-width: 200px;
-  background: #1f2937;
-  padding: 12px;
-  border-radius: 8px;
-  text-align: center;
+  background: rgba(30, 41, 59, 0.8);
+  border-radius: 12px;
+  padding: 20px;
+  margin: 10px;
   position: relative;
+  min-height: 150px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(251, 191, 36, 0.2);
+  transition: all 0.3s ease;
+  text-align: center;
 }
 
 .feedback-card .emoji {
@@ -356,28 +359,46 @@ input:checked + .slider:before {
 .feedback-card .btn-sm:hover {
   background-color: #4b5563;
 }
+.feedback-details {
+  position: absolute;
+  left: 0;
+  right: 0;
+  background: rgba(30, 41, 59, 0.95);
+  border-radius: 8px;
+  padding: 15px;
+  margin-top: 10px;
+  z-index: 10;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(251, 191, 36, 0.2);
+}
 .feedback-details ul {
-  padding: 0;
-  margin-top: 8px;
   list-style: none;
+  padding: 0;
+  margin: 0;
+  text-align: left;
 }
 .feedback-details li {
-  font-size: 13px;
-  margin-bottom: 4px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(251, 191, 36, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 .feedback-details button {
-  background-color: #fbbf24;
-  color: #111827;
+  background: #fbbf24;
+  color: #1e293b;
   border: none;
-  border-radius: 4px;
   padding: 4px 8px;
+  border-radius: 4px;
   font-size: 12px;
   cursor: pointer;
-  margin-left: 8px;
-  transition: background-color 0.3s ease;
+  transition: all 0.3s ease;
+  margin-left: 10px;
 }
 .feedback-details button:hover {
-  background-color: #facc15;
+  background: #d97706;
+  transform: translateY(-1px);
 }
 
 

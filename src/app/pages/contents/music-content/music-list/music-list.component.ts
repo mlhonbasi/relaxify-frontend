@@ -20,6 +20,7 @@ import {MusicFeedbackDetail} from '../../../../models/music-feedback-detail.mode
 export class MusicListComponent implements OnInit {
   musics: MusicListModel[] = [];
   showOnlyFavorites = false;
+  openFeedbackType: number | null = null;
 
   musicSummary: MusicSummary | null = null;
 
@@ -238,12 +239,18 @@ export class MusicListComponent implements OnInit {
         : this.feedbackDistribution.stressedCount;
   }
   loadFeedbackDetails(type: number): void {
-    if (this.feedbackDetailsMap[type]) return; // önceden yüklendiyse tekrar çekme
-
-    this.contentService.getFeedbackDetails(type).subscribe({
-      next: (data) => this.feedbackDetailsMap[type] = data,
-      error: (err) => console.error('Feedback detay alınamadı:', err)
-    });
+    if (this.openFeedbackType === type) {
+      this.openFeedbackType = null;
+      this.feedbackDetailsMap[type] = [];
+    } else {
+      this.openFeedbackType = type;
+      this.contentService.getFeedbackDetails(type).subscribe({
+        next: (details: MusicFeedbackDetail[]) => {
+          this.feedbackDetailsMap[type] = details;
+        },
+        error: (err: Error) => console.error('Feedback detayları alınamadı:', err)
+      });
+    }
   }
   playContentById(contentId: string) {
     const item = this.musics.find(m => m.contentId === contentId);

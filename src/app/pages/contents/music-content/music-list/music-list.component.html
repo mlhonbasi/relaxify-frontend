@@ -58,7 +58,7 @@
         </button>
 
         <!-- Dinamik içerik önerisi -->
-        <div class="feedback-details" *ngIf="feedbackDetailsMap[type]?.length">
+        <div class="feedback-details" *ngIf="openFeedbackType === type && feedbackDetailsMap[type]?.length">
           <ul>
             <li *ngFor="let item of feedbackDetailsMap[type]">
               {{ item.title }} – {{ item.count }} kez
