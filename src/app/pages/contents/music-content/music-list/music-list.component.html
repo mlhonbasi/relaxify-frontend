@@ -1,130 +1,113 @@
 <div class="container">
   <h1>Rahatlatıcı Sesler</h1>
 
-  <!-- Favori Toggle -->
-  <div class="toggle-container">
-    <label class="switch">
-      <input type="checkbox"
-             [(ngModel)]="showOnlyFavorites">
-      <span class="slider round"></span>
-    </label>
-    <span class="toggle-label">Sadece Favoriler</span>
-  </div>
-  <div class="summary-controls">
-    <label for="rangeSelect">Zaman Aralığı:</label>
-    <select id="rangeSelect" [(ngModel)]="selectedRange" (change)="refreshMusicSummary()">
-      <option value="today">Bugün</option>
-      <option value="week">Bu Hafta</option>
-      <option value="month">Bu Ay</option>
-      <option value="all">Tüm Zamanlar</option>
-    </select>
-  </div>
-
-  <div class="music-summary-card" *ngIf="musicSummary">
-    <h3>🎧 Müzik Özeti</h3>
-    <ul>
-      <li>🕒 Bugün dinlediğin süre: <strong>{{ musicSummary.todayDurationInMinutes }} dk</strong></li>
-      <li *ngIf="musicSummary.mostPlayed">
-        🥇 En çok dinlediğin: <strong>{{ musicSummary.mostPlayed.title }}</strong> ({{ musicSummary.mostPlayed.playCount }} kez)
-      </li>
-      <li *ngIf="musicSummary.lastPlayed">
-        🔁 Son dinlediğin: <strong>{{ musicSummary.lastPlayed.title }}</strong>
-        ({{ musicSummary.lastPlayed.playedAt | date:'dd MMM HH:mm' }})
-      </li>
-    </ul>
-  </div>
-  <div class="feedback-distribution" *ngIf="feedbackDistribution && totalFeedbackCount > 0">
-    <h3>🎧 Geri Bildirim Dağılımın</h3>
-    <div class="feedback-cards">
-      <div class="feedback-card" *ngFor="let type of [0, 1, 2]">
-
-        <!-- Emoji ve Etiket -->
-        <div class="emoji">{{ type === 0 ? '😌' : type === 1 ? '😐' : '😣' }}</div>
-        <div class="label">
-          {{ type === 0 ? 'Rahatladım' : type === 1 ? 'Nötr' : 'Rahatsız Oldum' }}
-        </div>
-
-        <!-- Oran Barı -->
-        <div class="bar-container">
-          <div class="bar" [style.width.%]="getFeedbackPercent(getCountByType(type))"></div>
-        </div>
-        <div class="value">
-          {{ getCountByType(type) }} kez (%{{ getFeedbackPercent(getCountByType(type)) }})
-        </div>
-
-        <!-- İçerikleri Göster Butonu -->
-        <button class="btn-sm" (click)="loadFeedbackDetails(type)">
-          Bu hissi yaşadığın içerikleri göster
-        </button>
-
-        <!-- Dinamik içerik önerisi -->
-        <div class="feedback-details" *ngIf="openFeedbackType === type && feedbackDetailsMap[type]?.length">
-          <ul>
-            <li *ngFor="let item of feedbackDetailsMap[type]">
-              {{ item.title }} – {{ item.count }} kez
-              <button (click)="playContentById(item.contentId)">▶️ Tekrar Dinle</button>
-            </li>
-          </ul>
+  <div class="main-content">
+    <!-- Sol Sütun: Müzik Kartları -->
+    <div class="left-column">
+      <div class="sound-grid">
+        <div
+          class="sound-item"
+          *ngFor="let item of filteredMusics"
+          [class.active]="item.isPlaying"
+          (click)="playSound(item)"
+        >
+          <img [src]="'https://localhost:44399' + item.imagePath" [alt]="item.title" />
+          <p>{{ item.title }}</p>
+          <span class="favorite-icon" (click)="toggleFavorite(item, $event)">
+            <i [class]="item.isFavorite ? 'fa-solid fa-heart' : 'fa-regular fa-heart'"></i>
+          </span>
+          <div *ngIf="item.isPlaying" class="mini-panel" (click)="$event.stopPropagation()">
+            <button class="circle-button" (click)="playSound(item); $event.stopPropagation()" title="Durdur">
+              <i class="fa-solid fa-pause"></i>
+            </button>
+            <i class="fa-solid fa-infinity" title="Döngü aktif"></i>
+            <span class="elapsed">{{ getElapsedTime(item.contentId) }}</span>
+          </div>
         </div>
       </div>
     </div>
 
-<!--    <div class="feedback-cards">-->
-<!--      <div class="feedback-card relaxed">-->
-<!--        <div class="emoji">😌</div>-->
-<!--        <div class="label">Rahatladım</div>-->
-<!--        <div class="bar-container">-->
-<!--          <div class="bar" [style.width.%]="getFeedbackPercent(feedbackDistribution.relaxedCount)"></div>-->
-<!--        </div>-->
-<!--        <div class="value">{{ feedbackDistribution.relaxedCount }} kez (%{{ getFeedbackPercent(feedbackDistribution.relaxedCount) }})</div>-->
-<!--      </div>-->
-
-<!--      <div class="feedback-card neutral">-->
-<!--        <div class="emoji">😐</div>-->
-<!--        <div class="label">Nötr</div>-->
-<!--        <div class="bar-container">-->
-<!--          <div class="bar" [style.width.%]="getFeedbackPercent(feedbackDistribution.neutralCount)"></div>-->
-<!--        </div>-->
-<!--        <div class="value">{{ feedbackDistribution.neutralCount }} kez (%{{ getFeedbackPercent(feedbackDistribution.neutralCount) }})</div>-->
-<!--      </div>-->
-
-<!--      <div class="feedback-card stressed">-->
-<!--        <div class="emoji">😣</div>-->
-<!--        <div class="label">Rahatsız Oldum</div>-->
-<!--        <div class="bar-container">-->
-<!--          <div class="bar" [style.width.%]="getFeedbackPercent(feedbackDistribution.stressedCount)"></div>-->
-<!--        </div>-->
-<!--        <div class="value">{{ feedbackDistribution.stressedCount }} kez (%{{ getFeedbackPercent(feedbackDistribution.stressedCount) }})</div>-->
-<!--      </div>-->
-<!--    </div>-->
-  </div>
-
-
-  <!-- Müzik Kartları -->
-  <div class="sound-grid">
-    <div
-      class="sound-item"
-      *ngFor="let item of filteredMusics"
-      [class.active]="item.isPlaying"
-      (click)="playSound(item)"
-    >
-      <!-- Görsel -->
-      <img [src]="'https://localhost:44399' + item.imagePath" [alt]="item.title" />
-
-      <!-- Başlık -->
-      <p>{{ item.title }}</p>
-
-      <!-- Favori İkonu -->
-      <span class="favorite-icon" (click)="toggleFavorite(item, $event)">
-        <i [class]="item.isFavorite ? 'fa-solid fa-heart' : 'fa-regular fa-heart'"></i>
-      </span>
-      <div *ngIf="item.isPlaying" class="mini-panel" (click)="$event.stopPropagation()">
-        <button class="circle-button" (click)="playSound(item); $event.stopPropagation()" title="Durdur">
-          <i class="fa-solid fa-pause"></i>
-        </button>
-        <i class="fa-solid fa-infinity" title="Döngü aktif"></i>
-        <span class="elapsed">{{ getElapsedTime(item.contentId) }}</span>
+    <!-- Sağ Sütun: Özet ve Geri Bildirim -->
+    <div class="right-column">
+      <!-- Favori Toggle -->
+      <div class="toggle-container">
+        <label class="switch">
+          <input type="checkbox" [(ngModel)]="showOnlyFavorites">
+          <span class="slider round"></span>
+        </label>
+        <span class="toggle-label">Sadece Favoriler</span>
       </div>
+
+      <!-- Zaman Aralığı Seçici -->
+      <div class="summary-controls">
+        <label for="rangeSelect">Zaman Aralığı:</label>
+        <select id="rangeSelect" [(ngModel)]="selectedRange" (change)="refreshMusicSummary()">
+          <option value="today">Bugün</option>
+          <option value="week">Bu Hafta</option>
+          <option value="month">Bu Ay</option>
+          <option value="all">Tüm Zamanlar</option>
+        </select>
+      </div>
+
+      <!-- Müzik Özeti -->
+      <div class="music-summary-card" *ngIf="musicSummary">
+        <h3>🎧 Müzik Özeti</h3>
+        <ul>
+          <li>🕒 Bugün dinlediğin süre: <strong>{{ musicSummary.todayDurationInMinutes }} dk</strong></li>
+          <li *ngIf="musicSummary.mostPlayed">
+            🥇 En çok dinlediğin: <strong>{{ musicSummary.mostPlayed.title }}</strong> ({{ musicSummary.mostPlayed.playCount }} kez)
+          </li>
+          <li *ngIf="musicSummary.lastPlayed">
+            🔁 Son dinlediğin: <strong>{{ musicSummary.lastPlayed.title }}</strong>
+            ({{ musicSummary.lastPlayed.playedAt | date:'dd MMM HH:mm' }})
+          </li>
+        </ul>
+      </div>
+
+      <!-- Geri Bildirim Dağılımı -->
+      <div class="feedback-distribution" *ngIf="feedbackDistribution && totalFeedbackCount > 0">
+        <h3>🎧 Geri Bildirim Dağılımın</h3>
+        <div class="feedback-cards">
+          <div class="feedback-card" *ngFor="let type of [0, 1, 2]">
+            <div class="emoji">{{ type === 0 ? '😌' : type === 1 ? '😐' : '😣' }}</div>
+            <div class="label">
+              {{ type === 0 ? 'Rahatladım' : type === 1 ? 'Nötr' : 'Rahatsız Oldum' }}
+            </div>
+
+            <div class="bar-container">
+              <div class="bar" [style.width.%]="getFeedbackPercent(getCountByType(type))"></div>
+            </div>
+            <div class="value">
+              {{ getCountByType(type) }} kez (%{{ getFeedbackPercent(getCountByType(type)) }})
+            </div>
+
+            <button class="btn-sm" (click)="loadFeedbackDetails(type)">
+              Bu hissi yaşadığın içerikleri göster
+            </button>
+            <div class="feedback-details" *ngIf="openFeedbackType === type">
+              <ng-container *ngIf="isFeedbackLoaded[openFeedbackType!]; else loading">
+                <ng-container *ngIf="(feedbackDetailsMap[openFeedbackType!] || []).length > 0; else noFeedback">
+                  <ul>
+                    <li *ngFor="let item of feedbackDetailsMap[openFeedbackType!]">
+                      {{ item.title }} – {{ item.count }} kez
+                      <button (click)="playContentById(item.contentId)">▶️ Tekrar Dinle</button>
+                    </li>
+                  </ul>
+                </ng-container>
+                <ng-template #noFeedback>
+                  <div class="no-feedback-message">
+                    Henüz bu hissi yaşadığın bir içerik yok.
+                  </div>
+                </ng-template>
+              </ng-container>
+              <ng-template #loading>
+                <p>İçerikler yükleniyor...</p>
+              </ng-template>
+            </div>
+          </div>
+        </div>
+      </div>
+
     </div>
   </div>
 </div>

@@ -33,6 +33,7 @@ export class MusicListComponent implements OnInit {
   feedbackDuration: number = 0;
 
   feedbackDetailsMap: { [key: number]: MusicFeedbackDetail[] } = {};
+  isFeedbackLoaded: { [key: number]: boolean } = {};
 
   selectedRange: SummaryRange = 'week';
   feedbackDistribution: MusicFeedbackDistribution | null = null;
@@ -247,8 +248,12 @@ export class MusicListComponent implements OnInit {
       this.contentService.getFeedbackDetails(type).subscribe({
         next: (details: MusicFeedbackDetail[]) => {
           this.feedbackDetailsMap[type] = details;
+          this.isFeedbackLoaded[type] = true;
         },
-        error: (err: Error) => console.error('Feedback detayları alınamadı:', err)
+        error: (err) => {
+          console.error('Feedback detay alınamadı:', err);
+          this.isFeedbackLoaded[type] = true;
+        }
       });
     }
   }
@@ -273,5 +278,12 @@ export class MusicListComponent implements OnInit {
     return this.showOnlyFavorites
       ? this.musics.filter(m => m.isFavorite)
       : this.musics;
+  }
+
+  closeFeedbackDetails() {
+    this.openFeedbackType = null;
+    // İsteğe bağlı olarak, modal kapandığında yüklenmiş detayları temizleyebilirsiniz
+    // this.feedbackDetailsMap = {};
+    // this.isFeedbackLoaded = {};
   }
 }
