@@ -9,10 +9,11 @@ import { ContentCategory } from '../../models/goal.model';
 import { AchievementService, Achievement } from '../../core/services/AchievementService';
 import confetti from 'canvas-confetti';
 import {BadgeDetailModalComponent} from '../../custom-components/badge-detail-modal/badge-detail-modal.component';
+import { ChatWidgetComponent } from '../../custom-components/chat-widget/chat-widget.component';
 @Component({
   standalone: true,
   selector: 'app-stress-report',
-  imports: [CommonModule, FormsModule, ReactiveFormsModule, BadgeDetailModalComponent],
+  imports: [CommonModule, FormsModule, ReactiveFormsModule, BadgeDetailModalComponent, ChatWidgetComponent],
   templateUrl: './stress-report.component.html',
   styleUrls: ['./stress-report.component.css']
 })

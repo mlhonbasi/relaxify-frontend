@@ -1,9 +1,20 @@
 <div class="container" *ngIf="meditations">
   <h1>Meditasyonlar</h1>
+  <div class="purpose-filter">
+    <label for="purposeSelect">Meditasyon amacın nedir?</label>
+    <select id="purposeSelect" [ngModel]="selectedPurpose" (ngModelChange)="onPurposeChange($event)">
+      <option [ngValue]="null">Tümü</option>
+      <option [ngValue]="0">🎯 Odaklanmak</option>
+      <option [ngValue]="1">😌 Rahatlamak</option>
+      <option [ngValue]="2">🌙 Uykuya Geçmek</option>
+      <option [ngValue]="3">💖 Özbakım</option>
+    </select>
+
+  </div>
 
   <div class="meditation-grid">
     <div class="meditation-item"
-         *ngFor="let item of meditations"
+         *ngFor="let item of filteredMeditations"
          (click)="goToDetails(item.contentId)">
 
       <!-- Favori ikonu -->

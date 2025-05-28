@@ -151,6 +151,11 @@ h1 {
   animation: fadeIn 0.6s ease-in-out;
   text-align: center;
 }
+.content-container {
+  backdrop-filter: blur(2px);
+  background-color: rgba(0, 0, 0, 0.4); /* yazı okunurluğu */
+}
+
 .return-button {
   margin-top: 10px;
   background-color: #22c55e;

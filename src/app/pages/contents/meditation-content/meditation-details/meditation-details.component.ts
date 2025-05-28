@@ -84,6 +84,16 @@ export class MeditationDetailsComponent implements OnInit, OnDestroy {
   get progressPercentage(): number {
     return (this.currentStepIndex + 1) / this.totalSteps * 100;
   }
+  getBackgroundForPurpose(): string {
+    switch (this.meditation?.purpose) {
+      case 0: return 'url(assets/backgrounds/focus.jpg)';
+      case 1: return 'url(assets/backgrounds/relax.jpg)';
+      case 2: return 'url(assets/backgrounds/sleep.jpg)';
+      case 3: return 'url(assets/backgrounds/compassion.jpg)';
+      default: return 'url(assets/backgrounds/default.jpg)';
+    }
+  }
+
   playStepAudio(): void {
     const stepText = this.meditation.steps[this.currentStepIndex].description;
 

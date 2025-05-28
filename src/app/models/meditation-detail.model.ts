@@ -5,6 +5,7 @@ export interface MeditationDetailModel {
   imagePath: string;
   duration: number;
   steps: MeditationStep[];
+  purpose : number;
 }
 
 export interface MeditationStep {

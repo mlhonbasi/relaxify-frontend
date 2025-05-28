@@ -60,6 +60,21 @@ h1 {
   margin: 0;
   color: #fbbf24;
 }
+.purpose-filter {
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.purpose-filter label {
+  font-weight: bold;
+  margin-right: 10px;
+}
+
+.purpose-filter select {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
 
 .info span {
   font-size: 14px;

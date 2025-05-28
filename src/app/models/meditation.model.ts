@@ -5,6 +5,7 @@ export interface MeditationListModel {
   imagePath: string;
   duration: number;
   isFavorite: boolean;
+  purpose: MeditationPurpose;
 }
 export enum MeditationPurpose {
   Focus = 0,

@@ -2,11 +2,11 @@
   class="content-container"
   *ngIf="meditation"
   [ngStyle]="{
-    'background-image': 'url(' + meditation.imagePath + ')',
+   'background-image': getBackgroundForPurpose(),
     'background-size': 'cover',
     'background-position': 'center',
-    'background-attachment': 'fixed',
-    'background-repeat': 'no-repeat'
+    'background-repeat': 'no-repeat',
+    'background-attachment': 'fixed'
   }"
 >
   <audio #ambientAudio loop [hidden]="true">
