@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { API_CONFIG } from '../config/api.config';
 import { StressSummary } from '../../models/stress-summary.model';
 import { UsageStats } from '../../models/usage-stats.model';
 import { ProgressStats } from '../../models/progress-stats.model';
@@ -17,7 +18,7 @@ export class StressTestService {
   constructor(private http: HttpClient) {}
 
   getQuestions(): Observable<any[]> {
-    return this.http.get<any[]>(`${this.baseUrl}/questions`);
+    return this.http.get<any[]>(`${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.STRESS.QUESTIONS}`);
   }
   submitResult(score: number, stressLevel: string): Observable<any> {
     const body = { score, stressLevel };
@@ -38,11 +39,11 @@ export class StressTestService {
     return this.http.get(`${this.testResultUrl}/last`);
   }
   getCategoryUsage(filter: 'daily' | 'weekly' | 'monthly'): Observable<any[]> {
-    return this.http.get<any[]>(`https://localhost:44399/api/usercontentlog/getcategoryusage?filter=${filter}`);
+    return this.http.get<any[]>(`${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.USER.CONTENT_LOG}/getcategoryusage?filter=${filter}`);
   }
 
   getProgressStats(): Observable<ProgressStats[]> {
-    return this.http.get<ProgressStats[]>('https://localhost:44399/api/usercontentlog/progress');
+    return this.http.get<ProgressStats[]>(`${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.USER.CONTENT_LOG}/progress`);
   }
 
   // getCategoryUsage(): Observable<any[]> {
@@ -50,7 +51,7 @@ export class StressTestService {
   // }
 
   getSummary(filter: 'daily' | 'weekly' | 'monthly'): Observable<StressSummary> {
-    return this.http.get<StressSummary>(`${this.testResultUrl}/summary?filter=${filter}`);
+    return this.http.get<StressSummary>(`${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.STRESS.TEST_RESULT}/summary?filter=${filter}`);
   }
 
   setOrUpdateGoal(request: SetUserGoalRequest): Observable<any> {

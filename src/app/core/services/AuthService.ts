@@ -1,15 +1,14 @@
 import { Injectable, inject} from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { API_CONFIG } from '../config/api.config';
 
 @Injectable({
   providedIn: 'root',
 })
 
 export class AuthService {
-  private apiUrl = 'https://localhost:44399/api'; // 🔁 backend api base url
-
-    private http = inject(HttpClient);
+  private http = inject(HttpClient);
 
   login(email: string, password: string): Observable<any> {
     const body = {
@@ -17,7 +16,7 @@ export class AuthService {
       password: password
     };
 
-    return this.http.post(`${this.apiUrl}/Auth/Login`, body);
+    return this.http.post(`${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.AUTH.LOGIN}`, body);
   }
   logout(): void {
     localStorage.removeItem('accessToken');
@@ -35,19 +34,20 @@ export class AuthService {
       confirmPassword: confirmPassword
     };
 
-    return this.http.post(`${this.apiUrl}/Auth/Register`, body);
+    return this.http.post(`${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.AUTH.REGISTER}`, body);
   }
 
   isLoggedIn(): boolean {
     const token = localStorage.getItem('accessToken');
-    const expireAt = parseInt(localStorage.getItem('tokenExpire') || '0', 10);
+    // const expireAt = parseInt(localStorage.getItem('tokenExpire') || '0', 10);
+    //
+    // if (!token || Date.now() > expireAt) {
+    //   // Token süresi dolmuşsa temizle
+    //   localStorage.removeItem('accessToken');
+    //   localStorage.removeItem('tokenExpire');
+    //   return false;
+    // }
+    return token ? true : false;
 
-    if (!token || Date.now() > expireAt) {
-      // Token süresi dolmuşsa temizle
-      localStorage.removeItem('accessToken');
-      localStorage.removeItem('tokenExpire');
-      return false;
-    }
-    return true;
   }
 }

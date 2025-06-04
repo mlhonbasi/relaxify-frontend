@@ -6,7 +6,7 @@ import { Chart } from 'chart.js/auto';
 import { StressSummary } from '../../models/stress-summary.model';
 import { ProgressStats } from '../../models/progress-stats.model';
 import { ContentCategory } from '../../models/goal.model';
-import { AchievementService, Achievement } from '../../core/services/AchievementService';
+import { AchievementService, Achievement} from '../../core/services/AchievementService';
 import confetti from 'canvas-confetti';
 import {BadgeDetailModalComponent} from '../../custom-components/badge-detail-modal/badge-detail-modal.component';
 import { ChatWidgetComponent } from '../../custom-components/chat-widget/chat-widget.component';
