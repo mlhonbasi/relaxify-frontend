@@ -45,6 +45,9 @@ export const API_CONFIG = {
     },
     TTS: {
       SPEECH: '/tts/speech'
+    },
+    PROFILE:{
+      PROFILE: '/profile',
     }
   }
 };

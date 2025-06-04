@@ -11,9 +11,6 @@ import { SetUserGoalRequest } from '../../models/goal.model';
   providedIn: 'root'
 })
 export class StressTestService {
-  private readonly baseUrl = 'https://localhost:44399/api/stress';
-  private readonly testResultUrl = 'https://localhost:44399/api/stresstestresult';
-  private readonly goalUrl = 'https://localhost:44399/api/usergoal';
 
   constructor(private http: HttpClient) {}
 
@@ -22,13 +19,13 @@ export class StressTestService {
   }
   submitResult(score: number, stressLevel: string): Observable<any> {
     const body = { score, stressLevel };
-    return this.http.post(`${this.testResultUrl}/submit`, body);
+    return this.http.post(`${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.STRESS.TEST_RESULT}/submit`, body);
   }
   getUserResults(filter: 'daily' | 'weekly' | 'monthly'): Observable<any[]> {
-    return this.http.get<any[]>(`${this.testResultUrl}/user-results?filter=${filter}`);
+    return this.http.get<any[]>(`${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.STRESS.TEST_RESULT}/user-results?filter=${filter}`);
   }
   getUsageStats(filter: 'daily' | 'weekly' | 'monthly'): Observable<UsageStats> {
-    return this.http.get<UsageStats>(`${this.testResultUrl}/../usercontentlog/usagestats?filter=${filter}`);
+    return this.http.get<UsageStats>(`${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.USER.CONTENT_LOG}/usagestats?filter=${filter}`);
   }
 
   // getUserResults(): Observable<any[]> {
@@ -36,7 +33,7 @@ export class StressTestService {
   // }
 
   getLastResult(): Observable<any> {
-    return this.http.get(`${this.testResultUrl}/last`);
+    return this.http.get(`${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.STRESS.TEST_RESULT}/last`);
   }
   getCategoryUsage(filter: 'daily' | 'weekly' | 'monthly'): Observable<any[]> {
     return this.http.get<any[]>(`${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.USER.CONTENT_LOG}/getcategoryusage?filter=${filter}`);
@@ -55,6 +52,6 @@ export class StressTestService {
   }
 
   setOrUpdateGoal(request: SetUserGoalRequest): Observable<any> {
-    return this.http.post(`${this.goalUrl}`, request);
+    return this.http.post(`${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.STRESS.GOAL}`, request);
   }
 }

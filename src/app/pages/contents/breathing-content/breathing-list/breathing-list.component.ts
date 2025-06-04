@@ -4,6 +4,7 @@ import { BreathingModel } from '../../../../models/breathing.model';
 import { CommonModule } from '@angular/common';
 import {ContentService} from '../../../../core/services/ContentService';
 import {Router} from '@angular/router';
+import{API_CONFIG} from '../../../../core/config/api.config';
 
 @Component({
   selector: 'app-breathing-list',
@@ -21,7 +22,7 @@ export class BreathingListComponent implements OnInit {
     private router: Router) {}
 
   ngOnInit(): void {
-    this.http.get<BreathingModel[]>('https://localhost:44399/api/breathingcontent')
+    this.http.get<BreathingModel[]>(`${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.CONTENT.BREATHING}`)
       .subscribe(data => this.contents = data);
   }
   toggleFavorite(item: BreathingModel): void {

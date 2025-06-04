@@ -9,7 +9,7 @@ import {ContentCategory} from '../../../../models/content-category.model';
 import {MusicSummary, SummaryRange} from '../../../../models/music-summary.model';
 import {MusicFeedbackDistribution} from '../../../../models/music-feedback-distribution.model';
 import {MusicFeedbackDetail} from '../../../../models/music-feedback-detail.model';
-
+import {API_CONFIG} from '../../../../core/config/api.config';
 @Component({
   selector: 'app-music-list',
   standalone: true,
@@ -59,7 +59,7 @@ export class MusicListComponent implements OnInit {
   }
 
   loadMusic(): void {
-    this.http.get<MusicListModel[]>('https://localhost:44399/api/musiccontent')
+    this.http.get<MusicListModel[]>(`${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.CONTENT.MUSIC}`)
       .subscribe({
         next: data => {
           this.musics = data;

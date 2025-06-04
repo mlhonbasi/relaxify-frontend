@@ -5,6 +5,7 @@ import{BreathingDetailModel} from '../../models/breathing-detail.model';
 import{BreathingContentDto} from '../../models/breathing-content-dto.model';
 import{UpdateBreathingContentRequest} from '../../models/updatebreathingcontentreq-model';
 import{CreateBreathingContentRequest} from '../../models/createbreathingcontentreq-model';
+import {API_CONFIG} from '../config/api.config';
 
 @Injectable({
   providedIn: 'root'
@@ -12,24 +13,23 @@ import{CreateBreathingContentRequest} from '../../models/createbreathingcontentr
 
 
 export class BreathingService {
-  private adminApi = 'https://localhost:44399/api/admin/breathingcontents';
   constructor(private http: HttpClient) {}
   getById(contentId: string): Observable<BreathingDetailModel> {
-    return this.http.get<BreathingDetailModel>(`https://localhost:44399/api/breathingcontent/${contentId}`);
+    return this.http.get<BreathingDetailModel>(`${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.CONTENT.BREATHING}/${contentId}`);
   }
 
   getAdminById(contentId: string): Observable<BreathingContentDto> {
-    return this.http.get<BreathingContentDto>(`${this.adminApi}/${contentId}`);
+    return this.http.get<BreathingContentDto>(`${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.ADMIN.BREATHING}/${contentId}`);
   }
 
   // 🔁 Admin güncelleme
   update(contentId: string, request: UpdateBreathingContentRequest): Observable<void> {
-    return this.http.put<void>(`${this.adminApi}/${contentId}`, request);
+    return this.http.put<void>(`${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.ADMIN.BREATHING}/${contentId}`, request);
   }
 
   // ➕ Admin oluşturma
   create(request: CreateBreathingContentRequest): Observable<void> {
-    return this.http.post<void>(`${this.adminApi}`, request);
+    return this.http.post<void>(`${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.ADMIN.BREATHING}`, request);
   }
 }
 

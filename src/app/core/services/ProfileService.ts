@@ -1,13 +1,11 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-
+import {API_CONFIG} from '../config/api.config';
 @Injectable({
   providedIn: 'root'
 })
 export class ProfileService {
-  private apiUrl = 'https://localhost:44399/api/Profile'; // kendi backend adresine göre güncelle
-
   constructor(private http: HttpClient) {}
 
   /**
@@ -15,7 +13,7 @@ export class ProfileService {
    */
   changeFullName(name: string, surname: string): Observable<any> {
     const body = { name, surname };
-    return this.http.put(`${this.apiUrl}/ChangeName`, body);
+    return this.http.put(`${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.PROFILE}/ChangeName`, body);
   }
 
   /**
@@ -23,6 +21,6 @@ export class ProfileService {
    */
   changePassword(password: string): Observable<any> {
     const body = { password };
-    return this.http.put(`${this.apiUrl}/ChangePassword`, body);
+    return this.http.put(`${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.PROFILE}/ChangePassword`, body);
   }
 }

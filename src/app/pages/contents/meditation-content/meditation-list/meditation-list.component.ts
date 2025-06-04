@@ -5,6 +5,7 @@ import { Router } from '@angular/router';
 import { MeditationListModel, MeditationPurpose } from '../../../../models/meditation.model';
 import { ContentService } from '../../../../core/services/ContentService';
 import {FormsModule} from '@angular/forms';
+import {API_CONFIG} from '../../../../core/config/api.config';
 
 @Component({
   selector: 'app-meditation-list',
@@ -30,7 +31,7 @@ export class MeditationListComponent implements OnInit {
   }
 
   loadMeditations(): void {
-    this.http.get<MeditationListModel[]>('https://localhost:44399/api/MeditationContent')
+    this.http.get<MeditationListModel[]>(`${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.CONTENT.MEDITATION}`)
       .subscribe({
         next: data => {
           this.meditations = data;

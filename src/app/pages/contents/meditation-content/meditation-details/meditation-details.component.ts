@@ -8,6 +8,7 @@ import {ContentCategory} from '../../../../models/content-category.model';
 import {FeedbackModalComponent} from '../../../../custom-components/feedback-modal/feedback-modal.component';
 import {TtsService} from '../../../../core/services/TtsService';
 import confetti from 'canvas-confetti';
+import {API_CONFIG} from '../../../../core/config/api.config';
 
 @Component({
   selector: 'app-meditation-details',
@@ -52,7 +53,7 @@ export class MeditationDetailsComponent implements OnInit, OnDestroy {
   }
 
   loadMeditation(): void {
-    this.http.get<MeditationDetailModel>(`https://localhost:44399/api/MeditationContent/${this.contentId}`)
+    this.http.get<MeditationDetailModel>(`${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.CONTENT.MEDITATION}/${this.contentId}`)
       .subscribe({
         next: data => this.meditation = data,
         error: err => console.error('Detay yüklenemedi:', err)
