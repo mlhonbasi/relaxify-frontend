@@ -11,7 +11,7 @@
           [class.active]="item.isPlaying"
           (click)="playSound(item)"
         >
-          <img [src]="'https://localhost:44399' + item.imagePath" [alt]="item.title" />
+          <img [src]="'http://localhost:5097' + item.imagePath" [alt]="item.title" />
           <p>{{ item.title }}</p>
           <span class="favorite-icon" (click)="toggleFavorite(item, $event)">
             <i [class]="item.isFavorite ? 'fa-solid fa-heart' : 'fa-regular fa-heart'"></i>
