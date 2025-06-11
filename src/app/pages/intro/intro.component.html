@@ -1,9 +1,5 @@
 <button class="toggle-dark-mode" (click)="toggleDarkMode()">🌙</button>
 <!-- Sağ üst köşede Giriş ve Kayıt butonları -->
-<div class="auth-buttons">
-  <p-button label="Giriş Yap" icon="pi pi-sign-in" routerLink="/login"></p-button>
-  <p-button label="Kayıt Ol" icon="pi pi-user-plus" routerLink="/register"></p-button>
-</div>
 
 <div class="intro-page">
 
@@ -13,10 +9,15 @@
   <!-- Particles.js Arka Plan -->
   <div id="particles-js"></div>
 
-  <header>
-    <h1>Zihniniz İçin Huzur Bulun</h1>
-    <p>Meditasyon ve farkındalıkla yaşamınızı dönüştürün.</p>
-    <a routerLink="/login" class="cta">Hemen Başla</a>
+  <header class="intro-header">
+    <img src="assets/images/meditation.gif" class="looped-gif"
+         alt="Meditasyon Animasyonu"
+         style="width: 250px; height: auto; display: block; margin: 0 auto 30px; border-radius: 12px;"
+         data-aos="zoom-in" />
+
+    <h1 data-aos="fade-down">Sessizliğin Gücünü Keşfet</h1>
+    <p data-aos="fade-up">Zihnini dinlendir, nefesini izle, iç huzuruna odaklan.</p>
+    <a class="cta" routerLink="/home" data-aos="zoom-in">Hemen Başla</a>
   </header>
 
   <section>

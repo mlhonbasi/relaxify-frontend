@@ -1,78 +1,111 @@
-<div class="row justify-content-center min-vh-100 align-items-center" style="background: linear-gradient(45deg, rgba(255, 255, 255, 1),rgba(245,235,250,1));">
-  <div class="col-md-6 col-lg-6">
-    <div class="card border-0 rounded-5 shadow-3xl" style="background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(8px);">
-      <div class="card-body p-5">
-        <h2 class="text-center mb-4 text-dark fw-bold" style="font-family: 'Roboto', sans-serif;">Kayıt Ol</h2>
+<form #registerForm="ngForm" (ngSubmit)="onSubmit()" novalidate>
+  <div class="register-container">
+    <div class="overlay"></div>
 
-        <form (ngSubmit)="onSubmit()">
-          <!-- Name -->
-          <div class="form-group mb-4">
-            <label class="form-label text-dark fw-semibold">Ad</label>
-            <div class="input-group">
-              <span class="input-group-text bg-transparent border-0 text-dark"><i class="fa-solid fa-user"></i></span>
-              <input [(ngModel)]="name" name="name" class="form-control form-control-lg shadow-lg rounded-4 border-0 p-3"
-                     placeholder="Adınızı giriniz..." required
-                     style="background: linear-gradient(135deg, rgba(245, 161, 206, 0.4), rgba(141, 255, 250, 0.2)); color: #333; font-family: 'Poppins', sans-serif; border-radius: 12px; border: 2px solid transparent; transition: all 0.3s ease-in-out;" />
-            </div>
-          </div>
+    <div class="register-card">
+      <!-- Sol Form Alanı -->
+      <div class="form-section">
+        <h2 class="logo">SerenityFM</h2>
+        <div class="avatar"><i class="fas fa-user-plus"></i></div>
 
-          <!-- Surname -->
-          <div class="form-group mb-4">
-            <label class="form-label text-dark fw-semibold">Soyad</label>
-            <div class="input-group">
-              <span class="input-group-text bg-transparent border-0 text-dark"><i class="fa-solid fa-user"></i></span>
-              <input [(ngModel)]="surname" name="surname" class="form-control form-control-lg shadow-lg rounded-4 border-0 p-3"
-                     placeholder="Soyadınızı giriniz..." required
-                     style="background: linear-gradient(135deg, rgba(245, 161, 206, 0.4), rgba(141, 255, 250, 0.2)); color: #333; font-family: 'Poppins', sans-serif; border-radius: 12px; border: 2px solid transparent; transition: all 0.3s ease-in-out;" />
-            </div>
-          </div>
+        <!-- EMAIL -->
+        <div class="form-group">
+          <i class="fas fa-envelope"></i>
+          <input
+            type="email"
+            name="email"
+            [(ngModel)]="email"
+            #emailRef="ngModel"
+            placeholder="Email"
+            required
+            email />
+        </div>
+        <div *ngIf="emailRef.invalid && (emailRef.dirty || emailRef.touched)">
+          <small *ngIf="emailRef.errors?.['required']" style="color:red;">Email boş bırakılamaz.</small>
+          <small *ngIf="emailRef.errors?.['email']" style="color:red;">Geçerli bir email giriniz.</small>
+        </div>
 
-          <!-- Email -->
-          <div class="form-group mb-4">
-            <label class="form-label text-dark fw-semibold">E-Posta</label>
-            <div class="input-group">
-              <span class="input-group-text bg-transparent border-0 text-dark"><i class="fa-solid fa-envelope"></i></span>
-              <input [(ngModel)]="email" name="email" type="email" class="form-control form-control-lg shadow-lg rounded-4 border-0 p-3"
-                     placeholder="Email adresinizi giriniz..." required
-                     style="background: linear-gradient(135deg, rgba(245, 161, 206, 0.4), rgba(141, 255, 250, 0.2)); color: #333; font-family: 'Poppins', sans-serif; border-radius: 12px; border: 2px solid transparent; transition: all 0.3s ease-in-out;" />
-            </div>
-          </div>
+        <!-- NAME -->
+        <div class="form-group">
+          <i class="fas fa-user"></i>
+          <input
+            type="text"
+            name="name"
+            [(ngModel)]="name"
+            #nameRef="ngModel"
+            placeholder="Name"
+            required />
+        </div>
+        <div *ngIf="nameRef.invalid && (nameRef.dirty || nameRef.touched)">
+          <small style="color:red;">Ad boş bırakılamaz.</small>
+        </div>
 
-          <!-- Password -->
-          <div class="form-group mb-4">
-            <label class="form-label text-dark fw-semibold">Şifre</label>
-            <div class="input-group">
-              <span class="input-group-text bg-transparent border-0 text-dark"><i class="fa-solid fa-lock"></i></span>
-              <input [(ngModel)]="password" name="password" type="password" class="form-control form-control-lg shadow-lg rounded-4 border-0 p-3"
-                     placeholder="Şifrenizi giriniz..." required
-                     style="background: linear-gradient(135deg, rgba(245, 161, 206, 0.4), rgba(92, 172, 255, 0.2)); color: #333; font-family: 'Poppins', sans-serif; border-radius: 12px; border: 2px solid transparent; transition: all 0.3s ease-in-out;" />
-            </div>
-          </div>
+        <!-- SURNAME -->
+        <div class="form-group">
+          <i class="fas fa-user"></i>
+          <input
+            type="text"
+            name="surname"
+            [(ngModel)]="surname"
+            #surnameRef="ngModel"
+            placeholder="Surname"
+            required />
+        </div>
+        <div *ngIf="surnameRef.invalid && (surnameRef.dirty || surnameRef.touched)">
+          <small style="color:red;">Soyad boş bırakılamaz.</small>
+        </div>
 
-          <!-- RePassword -->
-          <div class="form-group mb-4">
-            <label class="form-label text-dark fw-semibold">Şifre Yeniden</label>
-            <div class="input-group">
-              <span class="input-group-text bg-transparent border-0 text-dark"><i class="fa-solid fa-lock"></i></span>
-              <input [(ngModel)]="rePassword" name="rePassword" type="password" class="form-control form-control-lg shadow-lg rounded-4 border-0 p-3"
-                     placeholder="Şifrenizi yeniden giriniz..." required
-                     style="background: linear-gradient(135deg, rgba(245, 161, 206, 0.4), rgba(92, 172, 255, 0.2)); color: #333; font-family: 'Poppins', sans-serif; border-radius: 12px; border: 2px solid transparent; transition: all 0.3s ease-in-out;" />
-            </div>
-          </div>
+        <!-- PASSWORD -->
+        <div class="form-group">
+          <i class="fas fa-lock"></i>
+          <input
+            type="password"
+            name="password"
+            [(ngModel)]="password"
+            #passwordRef="ngModel"
+            placeholder="Password"
+            required
+            minlength="6" />
+        </div>
+        <div *ngIf="passwordRef.invalid && (passwordRef.dirty || passwordRef.touched)">
+          <small *ngIf="passwordRef.errors?.['required']" style="color:red;">Şifre boş bırakılamaz.</small>
+          <small *ngIf="passwordRef.errors?.['minlength']" style="color:red;">En az 6 karakter olmalıdır.</small>
+        </div>
 
-          <!-- Submit Button -->
-          <div class="form-group mb-4">
-            <button type="submit" class="btn btn-primary btn-lg w-100 shadow-2xl rounded-5 py-3"
-                    style="background: linear-gradient(145deg, #9b57d4, #ff6fb2); font-size: 1.2rem; font-weight: bold; border: none; border-radius: 12px; position: relative; transition: all 0.3s ease-in-out; box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);">
-              <i class="fa-solid fa-paper-plane me-2"></i> Kayıt Ol
-            </button>
-          </div>
+        <!-- REPASSWORD -->
+        <div class="form-group">
+          <i class="fas fa-lock"></i>
+          <input
+            type="password"
+            name="rePassword"
+            [(ngModel)]="rePassword"
+            #rePasswordRef="ngModel"
+            placeholder="Reconfirm Password"
+            required />
+        </div>
+        <div *ngIf="rePasswordRef.invalid && (rePasswordRef.dirty || rePasswordRef.touched)">
+          <small style="color:red;">Şifre tekrar girilmelidir.</small>
+        </div>
+        <div *ngIf="password !== rePassword && registerForm.submitted" style="color: red;">
+          Şifreler uyuşmuyor.
+        </div>
 
-          <div class="text-center mt-3">
-            <a href="#" class="text-muted small text-decoration-none hover:text-primary transition-all">Şifrenizi mi unuttunuz?</a>
-          </div>
-        </form>
+        <button
+          type="submit"
+          class="register-btn"
+          [disabled]="registerForm.invalid || password !== rePassword">
+          Kayıt Ol
+        </button>
+
+
+      </div>
+
+      <!-- Sağ Bilgi Alanı -->
+      <div class="info-section">
+        <h1>Hoşgeldiniz</h1>
+        <p>Stresinizi Ortadan kaldırmak için Kayıt olun</p>
+        <p class="help-text">Zaten bir hesabım var. <a routerLink="/login">Giriş Yap</a></p>
       </div>
     </div>
   </div>
-</div>
+</form>
