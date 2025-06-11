@@ -18,12 +18,6 @@ export class AuthService {
 
     return this.http.post(`${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.AUTH.LOGIN}`, body);
   }
-  logout(): void {
-    localStorage.removeItem('accessToken');
-    localStorage.removeItem('tokenExpire');
-    localStorage.removeItem('earnedBadges'); // 🧼 Rozet kazanç bilgisi temizlenir
-  }
-
 
   register(email:string , name:string, surname:string, password:string, confirmPassword: string): Observable<any> {
     const body = {
@@ -36,6 +30,15 @@ export class AuthService {
 
     return this.http.post(`${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.AUTH.REGISTER}`, body);
   }
+
+
+  logout(): void {
+    localStorage.removeItem('accessToken');
+    localStorage.removeItem('tokenExpire');
+    localStorage.removeItem('earnedBadges'); // 🧼 Rozet kazanç bilgisi temizlenir
+  }
+
+
 
   isLoggedIn(): boolean {
     const token = localStorage.getItem('accessToken');

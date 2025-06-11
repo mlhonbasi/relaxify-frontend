@@ -1,16 +1,27 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@500&display=swap');
+
 .intro-page {
   margin: 0;
   font-family: 'Poppins', sans-serif;
-  color: #2C3E50;
+  color: #2c3e50;
   line-height: 1.6;
-  background: #FFFFFF;
+  background: linear-gradient(-45deg, #fdf4ff, #e0f2fe, #fce7f3, #f0fdfa);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
   overflow-x: hidden;
   position: relative;
   transition: background 0.3s, color 0.3s;
 }
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
 .intro-page > *:not(#particles-js) {
   position: relative;
-  z-index: 1; /* tüm diğer içerikler particles'ın üstünde */
+  z-index: 1;
 }
 
 .auth-buttons {
@@ -22,96 +33,29 @@
   z-index: 1000;
 }
 
-
 .auth-btn {
   background: transparent;
-  border: 2px solid #2C3E50;
+  border: 2px solid #64748b;
   padding: 8px 16px;
-  border-radius: 5px;
-  color: #2C3E50;
+  border-radius: 8px;
+  color: #475569;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
   text-decoration: none;
-  font-weight: 600;
-  transition: background 0.3s, color 0.3s;
+  transition: all 0.3s ease;
 }
 
 .auth-btn:hover {
-  background: #2C3E50;
+  background: #64748b;
   color: #fff;
+  box-shadow: 0 0 12px rgba(100, 116, 139, 0.4);
 }
 
-/* Dark mode için */
-.intro-page.dark-mode .auth-btn {
-  border-color: #FFD700;
-  color: #FFD700;
-}
-
-.intro-page.dark-mode .auth-btn:hover {
-  background: #FFD700;
-  color: #2C3E50;
-}
-
-
-.intro-page a {
-  text-decoration: none;
-  color: inherit;
-}
-
-/* Particles.js Arka Plan */
-#particles-js {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-  top: 0;
-  left: 0;
-}
-
-/* Dark Mode Stilleri */
-.intro-page.dark-mode {
-  background: #2C3E50;
-  color: #ECF0F1;
-}
-
-.intro-page.dark-mode header {
-  background: rgba(44, 62, 80, 0.85);
-  color: #FFD700;
-}
-
-.intro-page.dark-mode .feature {
-  background: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-.intro-page.dark-mode .testimonial {
-  background: rgba(44, 62, 80, 0.85);
-  color: #ECF0F1;
-}
-
-.intro-page.dark-mode footer {
-  background: #1E1E1E;
-  color: #ECF0F1;
-}
-
-.intro-page.dark-mode .cta {
-  background: #FFD700;
-  color: #2C3E50;
-}
-
-.intro-page.dark-mode .cta:hover {
-  background: #CDA434;
-  color: #FFFFFF;
-}
-
-.intro-page.dark-mode .gallery img {
-  box-shadow: 0 8px 15px rgba(255, 255, 255, 0.1);
-}
-
-/* Toggle Butonu */
 .toggle-dark-mode {
   position: fixed;
   top: 20px;
   right: 20px;
-  background: #ffffff;
+  background: #f8fafc;
   border: none;
   padding: 10px 15px;
   border-radius: 50%;
@@ -122,62 +66,53 @@
 }
 
 .toggle-dark-mode:hover {
-  background: #CDA434;
+  background: #cbd5e1;
 }
 
-.intro-page.dark-mode .toggle-dark-mode {
-  background: #2C3E50;
-  color: #FFD700;
-}
-
-/* Header */
 header {
-  background: rgba(44, 62, 80, 0.85);
-  color: #FFD700;
+  background: rgba(248, 250, 252, 0.8);
+  color: #1e293b;
   padding: 120px 20px;
   text-align: center;
   position: relative;
   z-index: 1;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  transition: background 0.3s, color 0.3s;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
 }
 
 header h1 {
-  font-size: 4rem;
+  font-size: 3.5rem;
   margin-bottom: 20px;
+  font-family: 'Playfair Display', serif;
   font-weight: 700;
   letter-spacing: 1px;
-  animation: fadeInDown 1s ease-out;
+  color: #334155;
 }
 
 header p {
-  font-size: 1.6rem;
-  margin-bottom: 50px;
+  font-size: 1.4rem;
+  margin-bottom: 40px;
   font-weight: 300;
-  color: #ECF0F1;
-  animation: fadeInUp 1s ease-out;
+  color: #475569;
 }
 
 header .cta {
   display: inline-block;
-  padding: 15px 50px;
-  background: #FFD700;
-  color: #2C3E50;
+  padding: 12px 40px;
+  background: #a5f3fc;
+  color: #0f172a;
   font-weight: 600;
-  border-radius: 50px;
-  transition: transform 0.3s, box-shadow 0.3s, background 0.3s, color 0.3s;
-  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
-  animation: fadeIn 1.5s ease-out;
+  border-radius: 40px;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.05);
 }
 
 header .cta:hover {
-  background: #CDA434;
-  color: #FFFFFF;
-  transform: translateY(-5px);
-  box-shadow: 0 15px 25px rgba(0, 0, 0, 0.2);
+  background: #22d3ee;
+  color: #fff;
+  transform: translateY(-4px);
+  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.1);
 }
 
-/* Bölüm */
 section {
   padding: 80px 20px;
   text-align: center;
@@ -186,47 +121,45 @@ section {
 }
 
 section h2 {
-  font-size: 2.8rem;
-  margin-bottom: 60px;
-  color: #FFD700;
+  font-size: 2.5rem;
+  margin-bottom: 50px;
+  color: #14b8a6;
   position: relative;
-  animation: fadeInUp 1s ease-out;
 }
 
 section h2::after {
   content: '';
-  width: 100px;
-  height: 4px;
-  background: #2C3E50;
+  width: 80px;
+  height: 3px;
+  background: #0f766e;
   display: block;
   margin: 20px auto 0;
   border-radius: 2px;
 }
 
-/* Özellikler */
 .features {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 40px;
+  gap: 30px;
 }
 
 .feature {
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(15px);
   border-radius: 20px;
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
-  padding: 40px 20px;
-  width: 350px;
-  transition: transform 0.3s, box-shadow 0.3s;
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  /*animation: fadeIn 1.5s ease-out;*/
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+  padding: 40px 25px;
+  width: 320px;
+  transition: all 0.05s ease;
+  border: 1px solid rgba(0, 0, 0, 0.05);
 }
 
 .feature:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 20px 30px rgba(0, 0, 0, 0.2);
+  transform: translateY(-12px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
 }
+
 
 .feature img {
   max-width: 100%;
@@ -236,50 +169,41 @@ section h2::after {
 }
 
 .feature h3 {
-  font-size: 1.8rem;
-  margin-bottom: 15px;
-  color: #2C3E50;
+  font-size: 1.6rem;
+  margin-bottom: 12px;
+  color: #0f172a;
 }
 
 .feature p {
-  font-size: 1.2rem;
-  color: #777;
+  font-size: 1.1rem;
+  color: #475569;
 }
 
-/* Testimonial */
 .testimonials {
-  background: rgba(255, 255, 255, 0.95);
+  background: rgba(255, 255, 255, 0.9);
   padding: 80px 20px;
   position: relative;
   z-index: 1;
-  border-top: 1px solid #e0e0e0;
-  border-bottom: 1px solid #e0e0e0;
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
 }
 
 .testimonial {
-  margin-bottom: 30px;
   font-style: italic;
-  color: #555;
+  color: #334155;
   position: relative;
   padding: 20px;
   max-width: 800px;
-  margin-left: auto;
-  margin-right: auto;
-  background: #f9f9f9;
+  margin: 30px auto;
+  background: #f1f5f9;
   border-radius: 15px;
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-  transition: transform 0.3s;
-  animation: slideIn 1s ease-out;
-}
-
-.testimonial:hover {
-  transform: translateY(-5px);
 }
 
 .testimonial::before {
   content: '“';
   font-size: 4rem;
-  color: #FFD700;
+  color: #7dd3fc;
   position: absolute;
   top: -20px;
   left: 20px;
@@ -289,10 +213,9 @@ section h2::after {
   display: block;
   margin-top: 15px;
   font-weight: 600;
-  color: #2C3E50;
+  color: #0f172a;
 }
 
-/* Galeri */
 .gallery {
   display: flex;
   justify-content: center;
@@ -307,18 +230,17 @@ section h2::after {
   height: 180px;
   object-fit: cover;
   box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
-  transition: transform 0.4s, box-shadow 0.4s;
+  transition: all 0.4s ease;
 }
 
 .gallery img:hover {
   transform: scale(1.05);
-  box-shadow: 0 15px 25px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 15px 25px rgba(0, 0, 0, 0.15);
 }
 
-/* Footer */
 footer {
-  background: #2C3E50;
-  color: #ECF0F1;
+  background: #f1f5f9;
+  color: #0f172a;
   padding: 50px 20px;
   text-align: center;
   position: relative;
@@ -326,37 +248,15 @@ footer {
 }
 
 footer a {
-  color: #FFD700;
+  color: #22d3ee;
   margin: 0 10px;
   transition: color 0.3s;
 }
 
 footer a:hover {
-  color: #FFFFFF;
+  color: #0e7490;
 }
 
-/* Animasyonlar */
-@keyframes fadeInDown {
-  from { opacity: 0; transform: translateY(-50px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(50px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes slideIn {
-  from { opacity: 0; transform: translateX(-50px); }
-  to { opacity: 1; transform: translateX(0); }
-}
-
-/* Responsive */
 @media (max-width: 768px) {
   header h1 {
     font-size: 2.5rem;
@@ -373,11 +273,136 @@ footer a:hover {
 
   .feature {
     width: 100%;
-    max-width: 350px;
+    max-width: 340px;
   }
 
   .gallery img {
     width: 100%;
     max-width: 300px;
   }
+}
+
+/* DARK MODE BAŞLANGICI */
+.intro-page.dark-mode {
+  background: linear-gradient(-45deg, #1e293b, #334155, #1f2937, #0f172a);
+  color: #f1f5f9;
+}
+
+.intro-page.dark-mode .auth-btn {
+  border-color: #94a3b8;
+  color: #cbd5e1;
+}
+
+.intro-page.dark-mode .auth-btn:hover {
+  background: #94a3b8;
+  color: #1e293b;
+  box-shadow: 0 0 10px rgba(148, 163, 184, 0.4);
+}
+
+.intro-page.dark-mode .toggle-dark-mode {
+  background: #1e293b;
+  color: #94a3b8;
+  border: 1px solid #475569;
+}
+
+header.dark-mode,
+.intro-page.dark-mode header {
+  background: rgba(15, 23, 42, 0.8);
+  color: #e0f2fe;
+}
+
+.intro-page.dark-mode header h1 {
+  color: #f8fafc;
+}
+
+.intro-page.dark-mode header p {
+  color: #cbd5e1;
+}
+
+.intro-page.dark-mode header .cta {
+  background: #38bdf8;
+  color: #0f172a;
+}
+
+.intro-page.dark-mode header .cta:hover {
+  background: #0284c7;
+  color: #ffffff;
+}
+
+.intro-page.dark-mode .feature {
+  background: rgba(30, 41, 59, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.intro-page.dark-mode .feature h3 {
+  color: #f1f5f9;
+}
+
+.intro-page.dark-mode .feature p {
+  color: #cbd5e1;
+}
+
+.intro-page.dark-mode .testimonial {
+  background: rgba(30, 41, 59, 0.8);
+  color: #e2e8f0;
+}
+
+.intro-page.dark-mode .testimonial::before {
+  color: #38bdf8;
+}
+
+.intro-page.dark-mode .testimonial span {
+  color: #f1f5f9;
+}
+
+.intro-page.dark-mode .gallery img {
+  box-shadow: 0 8px 20px rgba(255, 255, 255, 0.05);
+}
+
+.intro-page.dark-mode footer {
+  background: #0f172a;
+  color: #cbd5e1;
+}
+
+.intro-page.dark-mode footer a {
+  color: #7dd3fc;
+}
+
+.intro-page.dark-mode footer a:hover {
+  color: #ffffff;
+}
+/* DARK MODE BİTİŞİ */
+
+#particles-js {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.intro-header {
+  padding: 100px 20px 50px;
+  text-align: center;
+  position: relative;
+  background: rgba(248, 250, 252, 0.8);
+  z-index: 1;
+}
+
+.intro-header h1 {
+  font-size: 3.2rem;
+  margin-bottom: 20px;
+  color: #334155;
+  font-family: 'Playfair Display', serif;
+}
+
+.intro-header p {
+  font-size: 1.2rem;
+  color: #475569;
+  margin-bottom: 30px;
+}
+.looped-gif {
+  animation: fadeLoop 8s infinite;
 }
