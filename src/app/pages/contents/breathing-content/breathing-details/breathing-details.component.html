@@ -6,6 +6,7 @@
   <!-- Daire Animasyonu -->
   <div class="circle-container">
     <div id="circle" class="circle">
+      <p id="step-timer" class="step-timer">0</p>
       <div class="step-info">
         <h2 id="step-title">Başlangıç</h2>
         <p id="step-description">Egzersize başlamak için başlat butonuna basın.</p>
@@ -48,3 +49,15 @@
     </button>
   </div>
 </div>
+<div class="chart-container"
+     *ngIf="breathingData && stepDurations.length === breathingData.steps.length * breathingData.stepCount">
+  <h3>Adım Süresi Analizi</h3>
+  <canvas #stepChart id="stepAnalysisChart" width="400" height="200"></canvas>
+</div>
+
+
+
+<!--<div class="chart-container" *ngIf="stepDurations.length === breathingData.steps.length">-->
+<!--  <h3>Adım Süresi Analizi</h3>-->
+<!--  <canvas id="stepAnalysisChart" width="400" height="200"></canvas>-->
+<!--</div>-->
