@@ -82,4 +82,14 @@ export class ContentService {
   getFeedbackDetails(type: number): Observable<MusicFeedbackDetail[]> {
     return this.http.get<MusicFeedbackDetail[]>(`${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.FEEDBACK.MUSIC_DETAILS}?type=${type}`);
   }
+  logMeditationSteps(request: {
+    contentId: string;
+    stepDurations: { stepIndex: number; durationInSeconds: number }[];
+  }): Observable<{ success: boolean }> {
+    return this.http.post<{ success: boolean }>(
+      `${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.USER.CONTENT_LOG}/log-steps`,
+      request
+    );
+  }
+
 }

@@ -9,11 +9,14 @@ import {FeedbackModalComponent} from '../../../../custom-components/feedback-mod
 import {TtsService} from '../../../../core/services/TtsService';
 import confetti from 'canvas-confetti';
 import {API_CONFIG} from '../../../../core/config/api.config';
+import {
+  StepDurationChartComponent
+} from '../../../../custom-components/step-duration-chart/step-duration-chart.component';
 
 @Component({
   selector: 'app-meditation-details',
   standalone: true,
-  imports: [CommonModule, FeedbackModalComponent],
+  imports: [CommonModule, FeedbackModalComponent, StepDurationChartComponent],
   templateUrl: './meditation-details.component.html',
   styleUrls: ['./meditation-details.component.css']
 })
@@ -29,6 +32,9 @@ export class MeditationDetailsComponent implements OnInit, OnDestroy {
   focusLossStart = 0;
   totalFocusLoss = 0;
 
+  stepDurations: { stepIndex: number; durationInSeconds: number }[] = [];
+  private stepStartTime: number = 0;
+
   currentStepIndex = 0;
   feedbackVisible = false;
   constructor(
@@ -41,16 +47,38 @@ export class MeditationDetailsComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.contentId = this.route.snapshot.paramMap.get('id')!;
     this.loadMeditation();
-
+    this.stepStartTime = Date.now(); // ilk adım başlangıç süresi
     this.startTime = new Date().getTime();
+    console.log('Meditation steps:', this.meditation?.steps);
+    console.log('Step durations:', this.stepDurations);
 
     document.addEventListener('visibilitychange', this.trackVisibilityTime);
   }
 
   ngOnDestroy(): void {
+    this.recordStepDuration();
     this.logDuration(); // sayfa kapatılırken log gönder
     document.removeEventListener('visibilitychange', this.trackVisibilityTime);
   }
+
+  recordStepDuration(): void {
+    const now = Date.now();
+    const duration = Math.round((now - this.stepStartTime) / 1000);
+
+    const existing = this.stepDurations.find(d => d.stepIndex === this.currentStepIndex);
+    if (existing) {
+      existing.durationInSeconds += duration;
+    } else {
+      this.stepDurations.push({
+        stepIndex: this.currentStepIndex,
+        durationInSeconds: duration
+      });
+    }
+
+    // ✅ Her zaman yeniden başlat
+    this.stepStartTime = now;
+  }
+
 
   loadMeditation(): void {
     this.http.get<MeditationDetailModel>(`${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.CONTENT.MEDITATION}/${this.contentId}`)
@@ -67,6 +95,7 @@ export class MeditationDetailsComponent implements OnInit, OnDestroy {
   }
 
   nextStep(): void {
+    this.recordStepDuration();
     if (this.currentStepIndex < this.totalSteps - 1) {
       this.currentStepIndex++;
     }
@@ -76,6 +105,7 @@ export class MeditationDetailsComponent implements OnInit, OnDestroy {
   }
 
   prevStep(): void {
+    this.recordStepDuration();
     if (this.currentStepIndex > 0) {
       this.currentStepIndex--;
     }
@@ -129,6 +159,10 @@ export class MeditationDetailsComponent implements OnInit, OnDestroy {
       audio.play();
     }
     this.ambientPlaying = !this.ambientPlaying;
+  }
+  get isMeditationFinished(): boolean {
+    return this.meditation?.steps?.length > 0 &&
+      this.stepDurations.length === this.meditation.steps.length;
   }
 
   trackVisibilityTime = () => {
@@ -207,7 +241,7 @@ export class MeditationDetailsComponent implements OnInit, OnDestroy {
     });
 
     this.showThankYouMessage = true;
-
+    this.recordStepDuration();
   }
   private logDuration(): void {
     const now = new Date().getTime();
@@ -228,5 +262,15 @@ export class MeditationDetailsComponent implements OnInit, OnDestroy {
       next: () => console.log(`Meditation log kaydedildi: ${total}s`),
       error: err => console.error('Log gönderilemedi:', err)
     });
+    if (this.stepDurations.length > 0) {
+      this.contentService.logMeditationSteps({
+        contentId: this.contentId,
+        stepDurations: this.stepDurations
+      }).subscribe({
+        next: () => console.log('✅ Adım süreleri loglandı'),
+        error: err => console.error('❌ Adım log hatası:', err)
+      });
+    }
+
   }
 }
