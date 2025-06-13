@@ -1,15 +1,23 @@
 /* breathing-details.component.css */
 
+.container {
+  padding: 10px 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
 /* Başlık */
 h1 {
-  margin-top: 20px;
+  margin-top: 5px;
   font-size: 2.5rem;
   color: #fbbf24;
 }
 
 /* Açıklama */
 .description {
-  margin-bottom: 20px;
+  margin-bottom: 5px;
   font-size: 1rem;
 }
 
@@ -17,10 +25,22 @@ h1 {
 .circle-container {
   width: 200px;
   height: 200px;
-  margin: 20px auto;
+  margin: 5px auto;
   display: flex;
   justify-content: center;
   align-items: center;
+}
+.step-timer {
+  font-size: 3rem;
+  color: white;
+  font-weight: bold;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 2;
+  text-shadow: 0 0 10px rgba(0,0,0,0.6);
 }
 
 /* Daire Animasyonu */
@@ -76,7 +96,7 @@ h1 {
 
 /* Butonlar */
 .controls {
-  margin-top: 20px;
+  margin-top: 5px;
 }
 
 .btn-primary, .btn-secondary, .btn-danger {
@@ -114,4 +134,89 @@ h1 {
 
 .btn-danger:hover {
   background: #dc2626;
+}
+
+/* Chart Styles */
+.chart-container {
+  margin-top: 10px;
+  background: linear-gradient(145deg, #1e293b, #334155);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.chart-wrapper {
+  max-width: 800px;
+  margin: 0 auto;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.chart-title {
+  color: #fbbf24;
+  font-size: 1.8rem;
+  text-align: center;
+  margin-bottom: 10px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.chart-content {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#stepAnalysisChart {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.chart-legend {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 10px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legend-color {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+}
+
+.legend-text {
+  color: #e2e8f0;
+  font-size: 0.9rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .chart-container {
+    padding: 15px;
+  }
+  
+  .chart-title {
+    font-size: 1.5rem;
+  }
+  
+  .chart-legend {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
 }

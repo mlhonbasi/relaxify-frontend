@@ -1,0 +1,31 @@
+html, body {
+  height: 100%;
+  margin: 0;
+  background-color: lightblue; /* DIAGNOSTIC */
+  /* overflow: hidden; Removed */
+}
+
+app-root {
+  display: flex;
+  flex-direction: column;
+  height: 100vh; /* Explicitly set to full viewport height */
+  background-color: lightgreen; /* DIAGNOSTIC */
+}
+
+router-outlet + * {
+  flex: 1; /* Allow the content rendered by router-outlet to take available space */
+  overflow-y: auto; /* Allow scrolling within the content area if necessary */
+  padding-bottom: 20px; /* Add some padding at the bottom for better UX */
+  background-color: rgba(255, 0, 0, 0.2); /* DIAGNOSTIC: Distinct tint */
+  border: 2px dashed purple; /* DIAGNOSTIC: Distinct border */
+  /* Removed diagnostic background-color and border */
+  /* height: calc(100vh - 60px); Removed */
+}
+
+/* Ensure the main container inside router-outlet takes full height if needed */
+.container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0; /* Important for flex items */
+}

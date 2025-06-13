@@ -77,6 +77,7 @@ export class BreathingCreateComponent {
     this.isUploading = true;
     this.fileUploadService.uploadFile(this.selectedFile).subscribe({
       next: (response) => {
+        const flattenedSteps = this.cycles.flat();
         const createRequest: CreateBreathingContentRequest = {
           contentRequest: {
             title: this.model.title,
@@ -84,9 +85,9 @@ export class BreathingCreateComponent {
             imagePath: response.filePath,
             isActive: this.model.isActive
           },
-          stepCount: this.cycles.length,
+          stepCount: flattenedSteps.length,
           duration: this.totalDuration,
-          steps: JSON.stringify(this.cycles)
+          steps: JSON.stringify(flattenedSteps)
         };
         this.breathingService.create(createRequest).subscribe({
           next: () => {
@@ -105,4 +106,4 @@ export class BreathingCreateComponent {
       }
     });
   }
-} 
+}

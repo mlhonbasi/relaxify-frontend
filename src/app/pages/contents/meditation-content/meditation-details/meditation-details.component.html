@@ -50,3 +50,12 @@
   🎉 Harika! Kendinle ilgilendiğin için teşekkür ederiz.
   <button class="return-button" (click)="goBack()">Ana Sayfaya Dön</button>
 </div>
+<app-step-duration-chart
+  *ngIf="isMeditationFinished"
+  [stepDurations]="stepDurations"
+  [steps]="meditation.steps">
+</app-step-duration-chart>
+
+
+
+
