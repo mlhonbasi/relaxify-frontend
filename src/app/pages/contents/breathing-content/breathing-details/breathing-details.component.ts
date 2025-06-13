@@ -293,21 +293,82 @@ export class BreathingDetailsComponent implements OnInit, AfterViewChecked {
           {
             label: 'Planlanan Süre (sn)',
             data: planned,
-            backgroundColor: 'rgba(99, 102, 241, 0.6)'
+            backgroundColor: 'rgba(99, 102, 241, 0.6)',
+            borderColor: 'rgba(99, 102, 241, 1)',
+            borderWidth: 2,
+            borderRadius: 6,
+            barThickness: 30
           },
           {
             label: 'Gerçek Süre (sn)',
             data: actual,
-            backgroundColor: 'rgba(34, 197, 94, 0.6)'
+            backgroundColor: 'rgba(34, 197, 94, 0.6)',
+            borderColor: 'rgba(34, 197, 94, 1)',
+            borderWidth: 2,
+            borderRadius: 6,
+            barThickness: 30
           }
         ]
       },
       options: {
         responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            display: false
+          },
+          tooltip: {
+            backgroundColor: 'rgba(30, 41, 59, 0.9)',
+            titleColor: '#fbbf24',
+            bodyColor: '#e2e8f0',
+            borderColor: '#fbbf24',
+            borderWidth: 1,
+            padding: 12,
+            cornerRadius: 8,
+            displayColors: false,
+            callbacks: {
+              label: function(context) {
+                return `${context.dataset.label}: ${context.raw} saniye`;
+              }
+            }
+          }
+        },
         scales: {
           y: {
             beginAtZero: true,
-            title: { display: true, text: 'Süre (saniye)' }
+            grid: {
+              color: 'rgba(255, 255, 255, 0.1)'
+            },
+            ticks: {
+              color: '#e2e8f0',
+              font: {
+                size: 12
+              },
+              callback: function(value) {
+                return value + ' sn';
+              }
+            },
+            title: {
+              display: true,
+              text: 'Süre (saniye)',
+              color: '#fbbf24',
+              font: {
+                size: 14,
+                weight: 'bold'
+              },
+              padding: { top: 10, bottom: 10 }
+            }
+          },
+          x: {
+            grid: {
+              display: false
+            },
+            ticks: {
+              color: '#e2e8f0',
+              font: {
+                size: 12
+              }
+            }
           }
         }
       }

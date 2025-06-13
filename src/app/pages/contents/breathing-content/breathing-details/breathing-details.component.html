@@ -50,8 +50,22 @@
   </div>
 </div>
 <div class="chart-container" *ngIf="isExerciseCompleted">
-  <h3>Adım Süresi Analizi</h3>
-  <canvas #stepChart id="stepAnalysisChart" width="400" height="200"></canvas>
+  <div class="chart-wrapper">
+    <h3 class="chart-title">Adım Süresi Analizi</h3>
+    <div class="chart-content">
+      <canvas #stepChart id="stepAnalysisChart"></canvas>
+    </div>
+    <div class="chart-legend">
+      <div class="legend-item">
+        <span class="legend-color" style="background-color: rgba(99, 102, 241, 0.6)"></span>
+        <span class="legend-text">Planlanan Süre</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-color" style="background-color: rgba(34, 197, 94, 0.6)"></span>
+        <span class="legend-text">Gerçek Süre</span>
+      </div>
+    </div>
+  </div>
 </div>
 
 
