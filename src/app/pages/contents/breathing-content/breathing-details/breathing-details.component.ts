@@ -11,6 +11,8 @@ import { ContentService } from '../../../../core/services/ContentService';
 import { BreathingDetailModel } from '../../../../models/breathing-detail.model';
 import { CommonModule } from '@angular/common';
 import { Chart } from 'chart.js/auto';
+import { ChangeDetectorRef } from '@angular/core';
+
 
 @Component({
   selector: 'app-breathing-details',
@@ -38,11 +40,13 @@ export class BreathingDetailsComponent implements OnInit, AfterViewChecked {
   chartDrawn = false;
   chartInstance: Chart | null = null;
 
+  isExerciseCompleted = false;
 
   constructor(
     private route: ActivatedRoute,
     private breathingService: BreathingService,
-    private contentService: ContentService
+    private contentService: ContentService,
+    private cdr : ChangeDetectorRef
   ) {}
 
   ngOnInit(): void {
@@ -74,6 +78,12 @@ export class BreathingDetailsComponent implements OnInit, AfterViewChecked {
 
   startStep(): void {
     if (!this.isStarted) {
+      this.isExerciseCompleted = false;
+
+      if (this.chartInstance) {
+        this.chartInstance.destroy();
+        this.chartInstance = null;
+      }
       this.isStarted = true;
       this.currentCycle = 1;
       this.currentStepIndex = 0;
@@ -158,15 +168,25 @@ export class BreathingDetailsComponent implements OnInit, AfterViewChecked {
       this.currentCycle++;
       if (this.currentCycle > this.breathingData.stepCount) {
         this.sendLog();
+
         setTimeout(() => {
-          this.chartDrawn = false; // garanti
-          this.drawStepAnalysisChart();
-          alert('Egzersiz tamamlandı!');
-          this.resetAnimation(); // grafik çizildikten sonra temizle
+          this.isExerciseCompleted = true;
+          this.chartDrawn = false;
+
+          // 🔄 DOM hemen güncellensin ki ViewChild erişebilsin
+          this.cdr.detectChanges();
+
+          // 🎯 DOM güncellendikten hemen sonra çizimi yap
+          setTimeout(() => {
+            this.drawStepAnalysisChart();
+            alert('Egzersiz tamamlandı!');
+            this.resetAnimation(); // alert sonrası sıfırla
+          }, 0);
         }, 0);
 
         return;
       }
+
 
       this.currentStepIndex = 0;
       const cycleText = document.getElementById('current-cycle');
@@ -214,10 +234,7 @@ export class BreathingDetailsComponent implements OnInit, AfterViewChecked {
     if (stepDescription) stepDescription.innerText = '';
     if (cycleText) cycleText.innerText = `Döngü: 1 / ${this.breathingData.stepCount}`;
     if (timerEl) timerEl.textContent = '';
-    if (this.chartInstance) {
-      this.chartInstance.destroy();
-      this.chartInstance = null;
-    }
+
 
   }
 

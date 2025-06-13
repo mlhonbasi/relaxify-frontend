@@ -49,11 +49,11 @@
     </button>
   </div>
 </div>
-<div class="chart-container"
-     *ngIf="breathingData && stepDurations.length === breathingData.steps.length * breathingData.stepCount">
+<div class="chart-container" *ngIf="isExerciseCompleted">
   <h3>Adım Süresi Analizi</h3>
   <canvas #stepChart id="stepAnalysisChart" width="400" height="200"></canvas>
 </div>
+
 
 
 
