@@ -1,33 +1,75 @@
-<!-- HERO Bölümü -->
-<section class="hero">
-  <h1>Merhaba, {{ userName }}!</h1>
-  <p>Stresinizi yönetmek için buradayız.</p>
-</section>
-
-<!-- KART Bölümü -->
-<div class="card-section">
-
-  <!-- 1. Kart -->
-  <div class="ultra-card">
-    <h3>Stres Takibi</h3>
-    <p>Stres seviyenizi takip edin ve analiz edin.</p>
-    <a routerLink="/stress/chart">Takip Et</a>
+<div class="home-container">
+  <!-- Enhanced Hero Section -->
+  <div class="hero-section">
+    <img src="/assets/images/arkaplan4.png" class="hero-bg" alt="Hero Background" />
+    <div class="hero-text">
+      <h1>Find Your Inner Peace</h1>
+      <p>Your journey to mindfulness and tranquility starts here</p>
+      <button class="start-btn" routerLink="/meditation">Start Your Journey</button>
+    </div>
   </div>
 
-  <!-- 2. Kart -->
-  <div class="ultra-card">
-    <h3>Rahatlatıcı Müzik</h3>
-    <p>Sakinleşmek için rahatlatıcı müzik dinleyin.</p>
-    <a routerLink="/content/music-list">Dinle</a>
+  <!-- Enhanced Card Section -->
+  <div class="card-section">
+    <div class="info-card">
+      <img src="/assets/images/meditasyonkadin.png" alt="Meditation">
+      <h3>Guided Meditation</h3>
+      <p>Experience deep relaxation with our expert-led meditation sessions</p>
+    </div>
+
+    <div class="info-card">
+      <img src="/assets/images/breathing.png" alt="Breathing">
+      <h3>Breathing Exercises</h3>
+      <p>Master stress-relief techniques through controlled breathing</p>
+    </div>
+
+    <div class="info-card">
+      <img src="/assets/images/sleep.png" alt="Sleep">
+      <h3>Better Sleep</h3>
+      <p>Discover the secrets to restful and rejuvenating sleep</p>
+    </div>
   </div>
 
-  <!-- 3. Kart -->
-  <div class="ultra-card">
-    <h3>Odaklanma Oyunu</h3>
-    <p>Odaklanmanızı artırmak için oyun oynayın.</p>
-    <a routerLink="/game">Başlat</a>
+
+  <!-- Features Section -->
+  <div class="features-section">
+    <h2 class="section-title">Why Choose Relaxify</h2>
+    <div class="features-grid">
+      <div class="feature-item">
+        <i class="feature-icon fas fa-brain"></i>
+        <h3 class="feature-title">Stress Management</h3>
+        <p class="feature-description">Learn effective techniques to manage daily stress and anxiety</p>
+      </div>
+      <div class="feature-item">
+        <i class="feature-icon fas fa-heart"></i>
+        <h3 class="feature-title">Mental Wellness</h3>
+        <p class="feature-description">Improve your mental health with guided practices</p>
+      </div>
+      <div class="feature-item">
+        <i class="feature-icon fas fa-clock"></i>
+        <h3 class="feature-title">Quick Sessions</h3>
+        <p class="feature-description">Find peace in just 5-10 minutes a day</p>
+      </div>
+      <div class="feature-item">
+        <i class="feature-icon fas fa-users"></i>
+        <h3 class="feature-title">Community Support</h3>
+        <p class="feature-description">Join a community of mindful individuals</p>
+      </div>
+    </div>
   </div>
 
+  <!-- Enhanced About Section -->
+  <div class="about-section">
+    <div class="about-left">
+      <h2>Huzura Giden Yolunu</h2>
+      <p>
+        Relaxify'da, hayatları dönüştürmek için farkındalığın ve rahatlamanın gücüne inanıyoruz. Özenle hazırlanmış programlarımız, zihinsel berraklığa, duygusal dengeye ve iç huzura ulaşmanıza yardımcı olmak için antik bilgeliği modern bilimle birleştirir.
+        <br><br>
+        İster meditasyona yeni başlamış olun, ister deneyimli bir uygulayıcı olun, platformumuz sağlık yolculuğunuzu desteklemek için kişiselleştirilmiş rehberlik sunar.
+      </p>
+    </div>
+    <div class="about-right">
+      <img src="/assets/images/meditasyonkadin.png" alt="Yoga Girl" />
+    </div>
+  </div>
 </div>
-
-<app-chat-widget></app-chat-widget>
