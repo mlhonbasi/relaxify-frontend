@@ -1,6 +1,9 @@
 <div class="admin-container">
   <div class="admin-header">
     <h2>İçerik Listesi</h2>
+    <button class="admin-btn admin-btn-primary" (click)="openAddContentModal()">
+      <i class="bi bi-plus-lg"></i> İçerik Ekle
+    </button>
   </div>
 
   <div class="admin-tabs">
@@ -34,7 +37,7 @@
   <div class="admin-list" [ngClass]="getTabPaneClass()">
     <div *ngFor="let item of filteredContents" class="admin-list-row">
       <div class="admin-list-img">
-        <img [src]="'https://localhost:44399' +item.imageUrl || 'https://via.placeholder.com/56x56?text=+'" [alt]="item.title" />
+        <img [src]="'http://localhost:5097' +item.imageUrl || 'https://via.placeholder.com/56x56?text=+'" [alt]="item.title" />
       </div>
       <div class="admin-list-info">
         <div class="admin-list-title-row">
@@ -50,3 +53,9 @@
     </div>
   </div>
 </div>
+
+<app-content-type-modal
+  *ngIf="showModal"
+  (close)="closeModal()"
+  (select)="onContentTypeSelect($event)">
+</app-content-type-modal>

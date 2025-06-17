@@ -5,11 +5,12 @@ import { ContentDto } from '../../../models/contentdto-model'; // Model yolları
 import{ ContentCategory } from '../../../models/content-category.model';
 import { ContentService } from '../../../core/services/ContentService'; // Servis yolunu uyarlarsın
 import { FormsModule } from '@angular/forms';
+import { ContentTypeModalComponent } from '../../../custom-components/content-type-modal/content-type-modal.component';
 
 @Component({
   selector: 'app-content-list',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, ContentTypeModalComponent],
   templateUrl: './content-list.component.html',
   styleUrls: ['./content-list.component.css']
 })
@@ -17,6 +18,7 @@ export class ContentListComponent implements OnInit {
   contents: ContentDto[] = [];
   filteredContents: ContentDto[] = [];
   selectedCategory: ContentCategory | 'All' = 'All';
+  showModal = false;
 
   constructor(private contentService: ContentService, private router: Router) {}
 
@@ -64,18 +66,27 @@ export class ContentListComponent implements OnInit {
   }
 
   getCategoryName(category: ContentCategory | number | string): string {
-    switch (Number(category)) {
-      case ContentCategory.Breathing:
-        return 'Nefes';
-      case ContentCategory.Music:
-        return 'Müzik';
-      case ContentCategory.Meditation:
-        return 'Meditasyon';
-      case ContentCategory.Game:
-        return 'Oyun';
-      default:
-        return '-';
-    }
+    const categoryMap = {
+      [ContentCategory.Breathing]: 'Nefes',
+      [ContentCategory.Music]: 'Müzik',
+      [ContentCategory.Meditation]: 'Meditasyon',
+      [ContentCategory.Game]: 'Oyun'
+    };
+    return categoryMap[category as ContentCategory] || 'Bilinmeyen';
+  }
+
+  getCategoryBadgeClass(category: ContentCategory | number): string {
+    const categoryClassMap = {
+      [ContentCategory.Breathing]: 'badge-breathing',
+      [ContentCategory.Music]: 'badge-music',
+      [ContentCategory.Meditation]: 'badge-meditation',
+      [ContentCategory.Game]: 'badge-game'
+    };
+    return categoryClassMap[category as ContentCategory] || '';
+  }
+
+  getTabPaneClass(): string {
+    return `tab-pane-${this.selectedCategory === 'All' ? 'all' : this.getCategoryName(this.selectedCategory).toLowerCase()}`;
   }
 
   selectCategory(category: ContentCategory | 'All') {
@@ -83,34 +94,24 @@ export class ContentListComponent implements OnInit {
     this.applyFilter();
   }
 
-  getTabPaneClass(): string {
-    switch (this.selectedCategory) {
-      case ContentCategory.Breathing:
-        return 'tab-pane-breathing';
-      case ContentCategory.Music:
-        return 'tab-pane-music';
-      case ContentCategory.Meditation:
-        return 'tab-pane-meditation';
-      case ContentCategory.Game:
-        return 'tab-pane-game';
-      default:
-        return 'tab-pane-all';
-    }
+  openAddContentModal() {
+    this.showModal = true;
   }
 
-  getCategoryBadgeClass(category: ContentCategory | number | string): string {
-    switch (Number(category)) {
-      case ContentCategory.Breathing:
-        return 'badge-breathing';
-      case ContentCategory.Music:
-        return 'badge-music';
-      case ContentCategory.Meditation:
-        return 'badge-meditation';
-      case ContentCategory.Game:
-        return 'badge-game';
-      default:
-        return 'badge-all';
-    }
+  closeModal() {
+    this.showModal = false;
+  }
+
+  onContentTypeSelect(category: ContentCategory) {
+    const routeMap = {
+      [ContentCategory.Breathing]: 'breathing',
+      [ContentCategory.Music]: 'music',
+      [ContentCategory.Meditation]: 'meditation',
+      [ContentCategory.Game]: 'game'
+    };
+    const route = routeMap[category];
+    this.router.navigate([`/admin/contents/${route}/create`]);
+    this.closeModal();
   }
 
   protected readonly ContentCategory = ContentCategory;
