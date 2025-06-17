@@ -1,6 +1,6 @@
 import { Injectable, inject} from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { Observable, BehaviorSubject } from 'rxjs';
 import { API_CONFIG } from '../config/api.config';
 
 @Injectable({
@@ -9,6 +9,8 @@ import { API_CONFIG } from '../config/api.config';
 
 export class AuthService {
   private http = inject(HttpClient);
+  private isLoggedInSubject = new BehaviorSubject<boolean>(this.isLoggedIn());
+  isLoggedIn$ = this.isLoggedInSubject.asObservable();
 
   login(email: string, password: string): Observable<any> {
     const body = {
@@ -17,6 +19,10 @@ export class AuthService {
     };
 
     return this.http.post(`${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.AUTH.LOGIN}`, body);
+  }
+
+  setLoginState(isLoggedIn: boolean): void {
+    this.isLoggedInSubject.next(isLoggedIn);
   }
 
   register(email:string , name:string, surname:string, password:string, confirmPassword: string): Observable<any> {
@@ -31,14 +37,12 @@ export class AuthService {
     return this.http.post(`${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.AUTH.REGISTER}`, body);
   }
 
-
   logout(): void {
     localStorage.removeItem('accessToken');
     localStorage.removeItem('tokenExpire');
     localStorage.removeItem('earnedBadges'); // 🧼 Rozet kazanç bilgisi temizlenir
+    this.setLoginState(false);
   }
-
-
 
   isLoggedIn(): boolean {
     const token = localStorage.getItem('accessToken');
@@ -51,6 +55,5 @@ export class AuthService {
     //   return false;
     // }
     return token ? true : false;
-
   }
 }

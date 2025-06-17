@@ -15,9 +15,8 @@
     <!-- Menü İçeriği -->
     <div class="collapse navbar-collapse" id="navbarContent">
       <ul class="navbar-nav flex-grow-1 d-flex align-items-center">
-
         <!-- Giriş yapılmışsa -->
-        <ng-container >
+        <ng-container *ngIf="isLoggedIn">
           <li class="nav-item"><a class="nav-link" routerLink="/music-modules">Sesler</a></li>
           <li class="nav-item"><a class="nav-link" routerLink="/meditation-modules">Meditasyon</a></li>
           <li class="nav-item"><a class="nav-link" routerLink="/breathing-modules">Nefes Egzersizi</a></li>
@@ -26,7 +25,7 @@
           <li class="nav-item"><a class="nav-link" routerLink="/stress-test">Stres Testi</a></li>
 
           <!-- Admin rolü varsa -->
-          <li class="nav-item">
+          <li class="nav-item" *ngIf="isAdmin">
             <a class="nav-link" routerLink="/admin/contents">Admin</a>
           </li>
 
@@ -35,14 +34,14 @@
             <a class="nav-link d-flex align-items-center" routerLink="/profile">
               <i class="fa-solid fa-user me-2"></i> Profil
             </a>
-            <a class="nav-link d-flex align-items-center" (click)="logout()">
+            <a class="nav-link d-flex align-items-center" (click)="logout()" style="cursor: pointer;">
               <i class="fa-solid fa-right-from-bracket me-2"></i>Çıkış Yap
             </a>
           </li>
         </ng-container>
 
         <!-- Giriş yapılmamışsa -->
-        <ng-container>
+        <ng-container *ngIf="!isLoggedIn">
           <li class="nav-item ms-auto d-flex align-items-center gap-3">
             <a class="nav-link d-flex align-items-center" routerLink="/login">
               <i class="fa-solid fa-right-to-bracket me-2"></i> Giriş Yap
@@ -52,7 +51,6 @@
             </a>
           </li>
         </ng-container>
-
       </ul>
     </div>
   </div>

@@ -27,6 +27,9 @@ export class LoginComponent {
         const expireTimestamp = new Date(response.expireDate).getTime();
         localStorage.setItem('tokenExpire', expireTimestamp.toString());
 
+        // Login state'ini güncelle
+        this.authService.setLoginState(true);
+
         this.router.navigate(['/home']); //anasayfaya yönlendirme
       },
       error: (err) => {
