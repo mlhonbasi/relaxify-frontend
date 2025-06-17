@@ -137,59 +137,29 @@ export class MusicListComponent implements OnInit {
       item.isPlaying = true;
     }
   }
+  onRangeChange(range: SummaryRange): void {
+    console.log('Time range changed to:', range);
+    this.selectedRange = range;
+    this.refreshMusicSummary();
+  }
+
   refreshMusicSummary() {
+    console.log('Refreshing music summary for range:', this.selectedRange);
     this.contentService.getMusicSummary(this.selectedRange).subscribe({
       next: summary => {
-        this.musicSummary = summary;
+        console.log('Received summary:', summary);
+        if (summary) {
+          this.musicSummary = summary;
+          console.log('Updated music summary:', this.musicSummary);
+        }
       },
-      error: err => console.error('Özet alınamadı:', err)
+      error: err => {
+        console.error('Özet alınamadı:', err);
+        this.musicSummary = null;
+      }
     });
   }
 
-  // playSound(item: MusicListModel): void {
-  //   const id = item.contentId;
-  //   const src = 'https://localhost:44399' + item.filePath;
-  //
-  //   if (!this.audioElements[id]) {
-  //     this.audioElements[id] = new Audio(src);
-  //     this.audioElements[id].loop = true;
-  //   }
-  //
-  //   const audio = this.audioElements[id];
-  //
-  //   if (!audio.paused) {
-  //     // Durdurma zamanı
-  //     const end = new Date().getTime();
-  //     const elapsed = Math.floor((end - this.playStartTime[id]) / 1000);
-  //
-  //     audio.pause();
-  //     audio.currentTime = 0;
-  //     item.isPlaying = false;
-  //
-  //     // 🔥 Log gönder (yalnızca bu çalma süresi)
-  //     this.contentService.logContentUsage({
-  //       contentId: id,
-  //       category: 1, // Music kategorisi
-  //       durationInSeconds: elapsed
-  //     }).subscribe({
-  //       next: () => console.log(`Log kaydedildi: ${elapsed}s`),
-  //       error: err => console.error('Log gönderilemedi:', err)
-  //     });
-  //     if (this.canShowFeedback(id)) {
-  //       this.selectedContentId = id;
-  //       this.showFeedbackModal = true;
-  //       this.markFeedbackShown(id);
-  //     }
-  //     // Süreyi sıfırla
-  //     this.playStartTime[id] = 0;
-  //
-  //   } else {
-  //     // Başlama zamanı
-  //     this.playStartTime[id] = new Date().getTime();
-  //     audio.play();
-  //     item.isPlaying = true;
-  //   }
-  // }
   getElapsedTime(contentId: string): string {
     const startTime = this.playStartTime[contentId];
     if (!startTime) return '00:00';

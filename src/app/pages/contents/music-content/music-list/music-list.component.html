@@ -41,7 +41,7 @@
       <!-- Zaman Aralığı Seçici -->
       <div class="summary-controls">
         <label for="rangeSelect">Zaman Aralığı:</label>
-        <select id="rangeSelect" [(ngModel)]="selectedRange" (change)="refreshMusicSummary()">
+        <select id="rangeSelect" [(ngModel)]="selectedRange" (change)="onRangeChange(selectedRange)">
           <option value="today">Bugün</option>
           <option value="week">Bu Hafta</option>
           <option value="month">Bu Ay</option>
@@ -55,7 +55,8 @@
         <ul>
           <li>🕒 Bugün dinlediğin süre: <strong>{{ musicSummary.todayDurationInMinutes }} dk</strong></li>
           <li *ngIf="musicSummary.mostPlayed">
-            🥇 En çok dinlediğin: <strong>{{ musicSummary.mostPlayed.title }}</strong> ({{ musicSummary.mostPlayed.playCount }} kez)
+            🥇 {{ selectedRange === 'today' ? 'Bugün' : selectedRange === 'week' ? 'Bu hafta' : selectedRange === 'month' ? 'Bu ay' : 'Tüm zamanlar' }} en çok dinlediğin: 
+            <strong>{{ musicSummary.mostPlayed.title }}</strong> ({{ musicSummary.mostPlayed.playCount }} kez)
           </li>
           <li *ngIf="musicSummary.lastPlayed">
             🔁 Son dinlediğin: <strong>{{ musicSummary.lastPlayed.title }}</strong>

@@ -6,12 +6,7 @@ import {BreathingService} from '../../../core/services/BreathingService';
 import{BreathingContentDto} from '../../../models/breathing-content-dto.model';
 import{UpdateBreathingContentRequest} from '../../../models/updatebreathingcontentreq-model';
 import { FileUploadService } from '../../../core/services/FileUploadService';
-
-interface BreathingStep {
-  title: string;
-  description: string;
-  duration: number;
-}
+import {BreathingStep} from '../../../models/breathing-step.model';
 
 @Component({
   selector: 'app-breathing-edit',
@@ -40,6 +35,7 @@ export class BreathingEditComponent implements OnInit {
     this.contentId = this.route.snapshot.paramMap.get('id')!;
     this.breathingService.getAdminById(this.contentId).subscribe({
       next: (data: any) => {
+        console.log('Gelen veri:', data);
         this.model = {
           contentId: data.contentId ?? data.ContentId ?? data.id,
           title: data.title ?? data.Title ?? '',
@@ -50,11 +46,15 @@ export class BreathingEditComponent implements OnInit {
           duration: data.duration ?? data.Duration ?? 0,
           steps: data.steps
         };
+        console.log('Model steps:', this.model.steps);
         try {
-          const rawCycles = JSON.parse(this.model.steps || '[]');
-          if (Array.isArray(rawCycles[0])) {
+          // Eğer steps zaten bir string ise, parse et
+          const stepsData = typeof this.model.steps === 'string' ? JSON.parse(this.model.steps) : this.model.steps;
+          console.log('Parsed steps data:', stepsData);
+
+          if (Array.isArray(stepsData[0])) {
             // Doğru format (dizi dizisi)
-            this.cycles = rawCycles.map((cycle: any[]) =>
+            this.cycles = stepsData.map((cycle: any[]) =>
               cycle.map((step: any) => ({
                 title: step.title ?? step.Title ?? '',
                 description: step.description ?? step.Description ?? '',
@@ -64,19 +64,24 @@ export class BreathingEditComponent implements OnInit {
           } else {
             // Düz dizi, stepCount kadar döngü oluştur
             this.cycles = Array(this.model.stepCount).fill(0).map(() =>
-              rawCycles.map((step: any) => ({
+              stepsData.map((step: any) => ({
                 title: step.title ?? step.Title ?? '',
                 description: step.description ?? step.Description ?? '',
                 duration: step.duration ?? step.Duration ?? 0
               }))
             );
           }
-        } catch {
+          console.log('Final cycles:', this.cycles);
+        } catch (error) {
+          console.error('Steps parsing error:', error);
           this.cycles = [];
         }
         this.calculateTotalDuration();
       },
-      error: () => alert('İçerik bulunamadı.')
+      error: (error) => {
+        console.error('API Error:', error);
+        alert('İçerik bulunamadı.');
+      }
     });
   }
 
@@ -127,6 +132,7 @@ export class BreathingEditComponent implements OnInit {
   }
 
   finalizeSubmit(): void {
+    const flattenedSteps = this.cycles.flat();
     const updateRequest: UpdateBreathingContentRequest = {
       contentRequest: {
         title: this.model.title!,
@@ -136,15 +142,17 @@ export class BreathingEditComponent implements OnInit {
       },
       stepCount: this.cycles.length,
       duration: this.totalDuration,
-      steps: JSON.stringify(this.cycles)
+      steps: flattenedSteps
     };
+    console.log('Gönderilecek request:', updateRequest);
 
     this.breathingService.update(this.contentId, updateRequest).subscribe({
       next: () => {
         alert('✅ Güncellendi');
         this.isUploading = false;
       },
-      error: () => {
+      error: (error) => {
+        console.error('Update Error:', error);
         alert('❌ Güncelleme başarısız');
         this.isUploading = false;
       }

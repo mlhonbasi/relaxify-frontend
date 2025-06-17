@@ -85,7 +85,7 @@ export class BreathingCreateComponent {
             imagePath: response.filePath,
             isActive: this.model.isActive
           },
-          stepCount: flattenedSteps.length,
+          stepCount: this.cycles.length,
           duration: this.totalDuration,
           steps: JSON.stringify(flattenedSteps)
         };
