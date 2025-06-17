@@ -82,6 +82,16 @@
 }
 
 /* Enhanced Card Section */
+
+.card-section {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center; /* istersen space-between de olabilir */
+  gap: 1rem;
+  padding: 2rem 10%;
+}
+
+
 .info-card {
   background: #ffffff;
   border-radius: 28px;
