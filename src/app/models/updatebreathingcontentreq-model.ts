@@ -4,7 +4,7 @@ export interface UpdateBreathingContentRequest {
   contentRequest: UpdateContentRequest;
   stepCount: number;
   duration: number;
-  steps: BreathingStep[];
+  steps: string;
 }
 
 export interface UpdateContentRequest {

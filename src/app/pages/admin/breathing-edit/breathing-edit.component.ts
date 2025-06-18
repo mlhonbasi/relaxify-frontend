@@ -142,7 +142,7 @@ export class BreathingEditComponent implements OnInit {
       },
       stepCount: this.cycles.length,
       duration: this.totalDuration,
-      steps: flattenedSteps
+      steps: JSON.stringify(flattenedSteps)
     };
     console.log('Gönderilecek request:', updateRequest);
 
