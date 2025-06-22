@@ -5,6 +5,7 @@ import { trigger, state, style, animate, transition } from '@angular/animations'
 import { getUserNameFromToken } from '../../core/utils/JwtHelper';
 import { ChatWidgetComponent } from '../../custom-components/chat-widget/chat-widget.component';
 import {RecommendationCardComponent} from '../../custom-components/recommendation-card/recommendation-card.component';
+import { NotificationContainerComponent } from '../../custom-components/notification-container/notification-container.component';
 import {
   StressPredictionCardComponent
 } from '../../custom-components/stress-prediction-card/stress-prediction-card.component';
@@ -12,7 +13,7 @@ import {
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, RouterModule, RecommendationCardComponent, StressPredictionCardComponent],
+  imports: [CommonModule, RouterModule, RecommendationCardComponent, StressPredictionCardComponent, NotificationContainerComponent],
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.css'],
   animations: [
@@ -72,6 +73,16 @@ export class HomeComponent implements OnInit {
       author: 'Emma Davis'
     }
   ];
+
+  showRecommendation = true;
+  showStressPrediction = true;
+
+  onCloseRecommendation() {
+    this.showRecommendation = false;
+  }
+  onCloseStressPrediction() {
+    this.showStressPrediction = false;
+  }
 
   ngOnInit() {
     // Add any initialization logic here

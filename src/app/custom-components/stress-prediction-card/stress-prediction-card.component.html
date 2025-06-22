@@ -1,9 +1,45 @@
-<div *ngIf="stressScore !== null" class="card">
-  <h3>🧠 Bugünkü Tahmini Stres Skorun</h3>
-  <div class="score">{{ stressScore }}</div>
-  <p class="message">{{ message }}</p>
+<div *ngIf="isVisible && stressScore !== null" class="notification-card">
+  <div class="notification-header">
+    <div class="notification-icon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="12" cy="12" r="10" fill="#ffb347"/>
+        <text x="12" y="16" text-anchor="middle" font-size="14" fill="#fff">🧠</text>
+      </svg>
+    </div>
+    <button class="close-button" (click)="onClose()" aria-label="Bildirimi kapat">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </div>
+  <div class="notification-content">
+    <div class="notification-text">
+      <h3 class="notification-title">🧠 Bugünkü Tahmini Stres Skorun</h3>
+      <div class="score">{{ stressScore }}</div>
+      <p class="notification-description">{{ message }}</p>
+    </div>
+  </div>
 </div>
 
-<div *ngIf="stressScore === null && message">
-  <p class="error">{{ message }}</p>
+<div *ngIf="isVisible && stressScore === null && message">
+  <div class="notification-card">
+    <div class="notification-header">
+      <div class="notification-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="12" r="10" fill="#ffb347"/>
+          <text x="12" y="16" text-anchor="middle" font-size="14" fill="#fff">🧠</text>
+        </svg>
+      </div>
+      <button class="close-button" (click)="onClose()" aria-label="Bildirimi kapat">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+    <div class="notification-content">
+      <div class="notification-text">
+        <p class="notification-description error">{{ message }}</p>
+      </div>
+    </div>
+  </div>
 </div>

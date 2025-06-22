@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { StressPredictionService } from '../../core/services/StressPredictionService';
 
@@ -12,6 +12,9 @@ import { StressPredictionService } from '../../core/services/StressPredictionSer
 export class StressPredictionCardComponent implements OnInit {
   stressScore: number | null = null;
   message = '';
+  isVisible: boolean = true;
+
+  @Output() closeNotification = new EventEmitter<void>();
 
   constructor(private stressService: StressPredictionService) {}
 
@@ -31,5 +34,10 @@ export class StressPredictionCardComponent implements OnInit {
     if (score < 4) return '🌿 Gayet rahatsın, bu ruh halini koru!';
     if (score < 7) return '💡 Bugün biraz dalgalı görünüyorsun.';
     return '⚠️ Stres seviyen yüksek, rahatlamayı ihmal etme!';
+  }
+
+  onClose(): void {
+    this.isVisible = false;
+    this.closeNotification.emit();
   }
 }

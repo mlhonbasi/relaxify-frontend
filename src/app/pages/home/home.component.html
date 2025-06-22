@@ -1,3 +1,8 @@
+<app-notification-container>
+  <app-recommendation-card *ngIf="showRecommendation" (closeNotification)="onCloseRecommendation()"></app-recommendation-card>
+  <app-stress-prediction-card *ngIf="showStressPrediction" (closeNotification)="onCloseStressPrediction()"></app-stress-prediction-card>
+</app-notification-container>
+
 <div class="home-container">
   <!-- Enhanced Hero Section -->
   <div class="hero-section">
@@ -29,7 +34,6 @@
       <p>Discover the secrets to restful and rejuvenating sleep</p>
     </div>
   </div>
-
 
   <!-- Features Section -->
   <div class="features-section">
@@ -73,5 +77,3 @@
     </div>
   </div>
 </div>
-<app-recommendation-card />
-<app-stress-prediction-card />
