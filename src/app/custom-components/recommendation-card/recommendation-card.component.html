@@ -1,0 +1,5 @@
+<div *ngIf="content" class="card">
+  <img [src]="'http://localhost:5097' + content.imagePath" alt="Önerilen İçerik" />
+  <h3>{{ content.title }}</h3>
+  <p>{{ content.description }}</p>
+</div>

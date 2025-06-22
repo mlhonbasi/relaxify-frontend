@@ -4,11 +4,12 @@ import { RouterModule } from '@angular/router';
 import { trigger, state, style, animate, transition } from '@angular/animations';
 import { getUserNameFromToken } from '../../core/utils/JwtHelper';
 import { ChatWidgetComponent } from '../../custom-components/chat-widget/chat-widget.component';
+import {RecommendationCardComponent} from '../../custom-components/recommendation-card/recommendation-card.component';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [CommonModule, RouterModule, RecommendationCardComponent],
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.css'],
   animations: [

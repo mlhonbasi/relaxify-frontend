@@ -1,5 +1,6 @@
 export const API_CONFIG = {
   BASE_URL: 'http://localhost:5097/api',
+  BASE_FLASK_URL: 'http://localhost:5000/predict',
   ENDPOINTS: {
     AUTH: {
       LOGIN: '/Auth/Login',
@@ -11,7 +12,8 @@ export const API_CONFIG = {
       MEDITATION: '/meditationcontent',
       MUSIC: '/musiccontent',
       GAME: '/gamecontent',
-      ADMIN: '/admin/contents'
+      ADMIN: '/admin/contents',
+      CONTENTS: '/contents',
     },
     ADMIN: {
       MEDITATION: '/admin/meditationcontents',
@@ -48,6 +50,9 @@ export const API_CONFIG = {
     },
     PROFILE:{
       PROFILE: '/profile',
+    },
+    RECOMMENDATION:{
+      RECOMMENDATION: '/recommendation',
     }
   }
 };
