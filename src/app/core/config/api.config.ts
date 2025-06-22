@@ -25,7 +25,8 @@ export const API_CONFIG = {
       BASE: '/stress',
       QUESTIONS: '/stress/questions',
       TEST_RESULT: '/stresstestresult',
-      GOAL: '/usergoal'
+      GOAL: '/usergoal',
+      PREDICT: '/stress/predict'
     },
     USER: {
       CONTENT_LOG: '/usercontentlog',

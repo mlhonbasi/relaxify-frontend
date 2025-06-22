@@ -1,0 +1,9 @@
+<div *ngIf="stressScore !== null" class="card">
+  <h3>🧠 Bugünkü Tahmini Stres Skorun</h3>
+  <div class="score">{{ stressScore }}</div>
+  <p class="message">{{ message }}</p>
+</div>
+
+<div *ngIf="stressScore === null && message">
+  <p class="error">{{ message }}</p>
+</div>
