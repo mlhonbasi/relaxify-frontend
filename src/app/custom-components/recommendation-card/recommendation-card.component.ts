@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Output, EventEmitter } from '@angular/core';
 import { RecommendationService } from '../../core/services/RecommendationService';
 import {CommonModule} from '@angular/common';
 @Component({
@@ -9,6 +9,9 @@ import {CommonModule} from '@angular/common';
 })
 export class RecommendationCardComponent implements OnInit {
   content: any = null;
+  isVisible: boolean = true;
+
+  @Output() closeNotification = new EventEmitter<void>();
 
   constructor(private recommendationService: RecommendationService) {}
 
@@ -17,5 +20,10 @@ export class RecommendationCardComponent implements OnInit {
       next: (res) => this.content = res,
       error: (err) => console.error('Öneri alınamadı', err)
     });
+  }
+
+  onClose(): void {
+    this.isVisible = false;
+    this.closeNotification.emit();
   }
 }
