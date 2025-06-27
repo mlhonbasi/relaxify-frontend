@@ -1,68 +1,71 @@
-<div class="container" *ngIf="breathingData">
-  <!-- Başlık -->
-  <h1>{{ breathingData.title }}</h1>
-  <p class="description">{{ breathingData.description }}</p>
+<div class="liquid-bg"></div>
+<div class="breathing-card-glass">
+  <div class="container" *ngIf="breathingData">
+    <!-- Başlık -->
+    <h1>{{ breathingData.title }}</h1>
+    <p class="description">{{ breathingData.description }}</p>
 
-  <!-- Daire Animasyonu -->
-  <div class="circle-container">
-    <div id="circle" class="circle">
-      <p id="step-timer" class="step-timer">0</p>
-      <div class="step-info">
-        <h2 id="step-title">Başlangıç</h2>
-        <p id="step-description">Egzersize başlamak için başlat butonuna basın.</p>
+    <!-- Daire Animasyonu -->
+    <div class="circle-container">
+      <div id="circle" class="circle">
+        <p id="step-timer" class="step-timer">0</p>
       </div>
     </div>
-  </div>
-
-  <!-- Döngü Bilgisi -->
-  <div class="cycle-info">
-    <p id="current-cycle">Döngü: {{ currentCycle }} / {{ breathingData.stepCount }}</p>
-  </div>
-
-  <!-- Kontrol Butonları -->
-  <div class="controls">
-    <button
-      id="startButton"
-      class="btn-primary"
-      (click)="startStep()"
-      [disabled]="isStarted"
-    >
-      Başlat
-    </button>
-
-    <button
-      id="pauseButton"
-      class="btn-secondary"
-      (click)="pause()"
-      [disabled]="!canPause()"
-    >
-      {{ isPaused ? 'Devam Et' : 'Duraklat' }}
-    </button>
-
-    <button
-      id="resetButton"
-      class="btn-danger"
-      (click)="resetAnimation()"
-      [disabled]="!canReset()"
-    >
-      Sıfırla
-    </button>
-  </div>
-</div>
-<div class="chart-container" *ngIf="isExerciseCompleted">
-  <div class="chart-wrapper">
-    <h3 class="chart-title">Adım Süresi Analizi</h3>
-    <div class="chart-content">
-      <canvas #stepChart id="stepAnalysisChart"></canvas>
+    <div class="step-info-glass">
+      <h2 id="step-title">Başlangıç</h2>
+      <p id="step-description">Egzersize başlamak için başlat butonuna basın.</p>
     </div>
-    <div class="chart-legend">
-      <div class="legend-item">
-        <span class="legend-color" style="background-color: rgba(99, 102, 241, 0.6)"></span>
-        <span class="legend-text">Planlanan Süre</span>
+
+    <!-- Döngü Bilgisi -->
+    <div class="cycle-info">
+      <p id="current-cycle">Döngü: {{ currentCycle }} / {{ breathingData.stepCount }}</p>
+    </div>
+
+    <!-- Kontrol Butonları -->
+    <div class="controls">
+      <button
+        id="startButton"
+        class="btn-primary"
+        (click)="startStep()"
+        [disabled]="isStarted"
+      >
+        Başlat
+      </button>
+
+      <button
+        id="pauseButton"
+        class="btn-secondary"
+        (click)="pause()"
+        [disabled]="!canPause()"
+      >
+        {{ isPaused ? 'Devam Et' : 'Duraklat' }}
+      </button>
+
+      <button
+        id="resetButton"
+        class="btn-danger"
+        (click)="resetAnimation()"
+        [disabled]="!canReset()"
+      >
+        Sıfırla
+      </button>
+    </div>
+  </div>
+  <div class="chart-container" *ngIf="isExerciseCompleted">
+    <div class="chart-wrapper">
+      <h3 class="chart-title">Adım Süresi Analizi</h3>
+      <div class="chart-content">
+        <canvas #stepChart id="stepAnalysisChart"></canvas>
       </div>
-      <div class="legend-item">
-        <span class="legend-color" style="background-color: rgba(34, 197, 94, 0.6)"></span>
-        <span class="legend-text">Gerçek Süre</span>
+      <div class="chart-legend">
+        <div class="legend-item">
+          <span class="legend-color" style="background-color: rgba(99, 102, 241, 0.6)"></span>
+          <span class="legend-text">Planlanan Süre</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-color" style="background-color: rgba(34, 197, 94, 0.6)"></span>
+          <span class="legend-text">Gerçek Süre</span>
+        </div>
       </div>
     </div>
   </div>

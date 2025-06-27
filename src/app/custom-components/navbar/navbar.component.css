@@ -1,43 +1,47 @@
-/* Navbar genel stil */
+/* Glassmorphism Navbar */
 .navbar {
-  background: linear-gradient(90deg, #ffffff 0%, #f0f0f0 100%);
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  background: var(--card-bg);
+  backdrop-filter: blur(var(--card-blur));
+  -webkit-backdrop-filter: blur(var(--card-blur));
+  box-shadow: 0 4px 24px rgba(0,0,0,0.10);
   padding: 0.75rem 1.5rem;
-  border-radius: 0 0 16px 16px;
-  transition: background 0.3s ease;
+  border-radius: 0 0 var(--border-radius) var(--border-radius);
+  border: 1px solid rgba(255,255,255,0.18);
+  transition: var(--transition);
 }
 
 /* Marka adı */
 .navbar-brand {
   font-weight: 700;
   font-size: 1.5rem;
-  color: #2c3e50 !important;
+  color: var(--color-text) !important;
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  transition: var(--transition);
 }
 
 /* Menü öğeleri */
 .nav-link {
   font-weight: 500;
   font-size: 1rem;
-  color: #34495e !important;
+  color: var(--color-text) !important;
   padding: 0.5rem 1rem;
   border-radius: 8px;
-  transition: all 0.3s ease;
+  transition: var(--transition);
 }
 
 /* Hover efekti */
 .nav-link:hover {
-  background-color: rgba(52, 152, 219, 0.1);
-  color: #2980b9 !important;
+  background-color: var(--button-bg-hover);
+  color: var(--color-accent) !important;
   transform: translateY(-2px);
 }
 
 /* Aktif link efekti */
 .nav-link.router-link-active {
-  background-color: #3498db;
-  color: white !important;
+  background-color: var(--color-accent);
+  color: #fff !important;
 }
 
 /* Icon ve metni hizala */
@@ -53,13 +57,82 @@ li.nav-item.ms-auto {
 /* Responsive hamburger menü ikonuna dokunuş */
 .navbar-toggler {
   border: none;
-  background-color: #e0e0e0;
+  background-color: var(--button-bg);
   padding: 6px 10px;
   border-radius: 6px;
+  transition: var(--transition);
 }
 
 .navbar-toggler-icon {
-  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='%233498db' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%2852, 152, 219, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='%23cccccc' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%2888, 88, 88, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+.theme-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.theme-toggle {
+  font-size: 1.2rem;
+  padding: 0.4rem 0.7rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--button-bg);
+  color: var(--color-text);
+  border: none;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  transition: var(--transition), transform 0.2s;
+}
+
+.theme-toggle:hover {
+  background: var(--button-bg-hover);
+  color: var(--color-accent);
+  transform: scale(1.08);
+}
+
+.theme-list {
+  position: absolute;
+  right: 0;
+  top: 120%;
+  min-width: 160px;
+  background: var(--card-bg);
+  backdrop-filter: blur(var(--card-blur));
+  -webkit-backdrop-filter: blur(var(--card-blur));
+  border-radius: var(--border-radius);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+  border: 1px solid rgba(255,255,255,0.18);
+  z-index: 1000;
+  padding: 0.5rem 0;
+  margin: 0;
+  list-style: none;
+  transition: var(--transition);
+}
+
+.theme-list li {
+  padding: 0.5rem 1.2rem;
+  cursor: pointer;
+  color: var(--color-text);
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 1rem;
+  transition: var(--transition), background 0.2s;
+}
+
+.theme-list li:hover, .theme-list li .active {
+  background: var(--button-bg-hover);
+  color: var(--color-accent);
+}
+
+.theme-list li .active {
+  font-weight: bold;
+}
+
+.theme-list i {
+  min-width: 1.2em;
+  text-align: center;
 }
 
 /* Mobil görünüm için boşluk ayarları */

@@ -17,6 +17,18 @@ export class NavbarComponent implements OnInit, OnDestroy {
   username: string = '';
   private loginSubscription: Subscription;
 
+  // Tema seçici için
+  themes = [
+    { value: 'light', label: 'Açık', icon: 'fa-sun' },
+    { value: 'dark', label: 'Koyu', icon: 'fa-moon' },
+    { value: 'forest', label: 'Orman', icon: 'fa-tree' },
+    { value: 'ocean', label: 'Okyanus', icon: 'fa-water' },
+    { value: 'sunset', label: 'Günbatımı', icon: 'fa-cloud-sun' },
+    { value: 'vaporwave', label: 'Vaporwave', icon: 'fa-magic' },
+  ];
+  currentTheme: string = 'light';
+  themeDropdownOpen: boolean = false;
+
   constructor(private authService: AuthService, private router: Router) {
     // Constructor'da ilk kontrol
     this.checkAuthStatus();
@@ -25,6 +37,9 @@ export class NavbarComponent implements OnInit, OnDestroy {
         this.isLoggedIn = isLoggedIn;
       }
     );
+    // Tema durumu yükle
+    this.currentTheme = localStorage.getItem('theme') || 'light';
+    this.applyTheme();
   }
 
   ngOnInit(): void {
@@ -35,6 +50,10 @@ export class NavbarComponent implements OnInit, OnDestroy {
     window.addEventListener('storage', (event) => {
       if (event.key === 'accessToken') {
         this.checkAuthStatus();
+      }
+      if (event.key === 'theme') {
+        this.currentTheme = event.newValue || 'light';
+        this.applyTheme();
       }
     });
   }
@@ -53,5 +72,23 @@ export class NavbarComponent implements OnInit, OnDestroy {
     this.authService.logout();
     this.isLoggedIn = false;
     this.router.navigate(['/login']);
+  }
+
+  // Tema dropdown aç/kapa
+  toggleThemeDropdown(): void {
+    this.themeDropdownOpen = !this.themeDropdownOpen;
+  }
+
+  // Tema seç
+  setTheme(theme: string): void {
+    this.currentTheme = theme;
+    localStorage.setItem('theme', theme);
+    this.applyTheme();
+    this.themeDropdownOpen = false;
+  }
+
+  // Temayı uygula
+  applyTheme(): void {
+    document.body.setAttribute('data-theme', this.currentTheme);
   }
 }

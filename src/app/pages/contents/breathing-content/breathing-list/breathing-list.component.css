@@ -1,14 +1,22 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
 
 /* Konteyner */
 .container {
   padding: 40px 20px;
+  color: var(--color-text);
+  transition: var(--transition);
 }
 
 /* Başlık */
 h1 {
   margin-bottom: 20px;
   font-size: 3rem;
-  color: #fbbf24;
+  color: var(--color-text);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+  transition: var(--transition);
 }
 
 /* Izgara Sistemi */
@@ -16,51 +24,29 @@ h1 {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   gap: 20px;
-  padding: 20px;
+  padding: 0;
 }
 
-/* Kart */
+/* Glassmorphism Kart */
 .card {
-  background: linear-gradient(145deg, #1e293b, #334155);
-  border-radius: 12px;
+  background: var(--card-bg);
+  backdrop-filter: blur(var(--card-blur));
+  -webkit-backdrop-filter: blur(var(--card-blur));
+  border-radius: var(--border-radius);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
   padding: 20px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
   cursor: pointer;
-  transition: all 0.3s ease-in-out;
+  transition: var(--transition), transform 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
 /* Kart Hover */
 .card:hover {
-  transform: scale(1.05);
-  box-shadow: 0 8px 20px rgba(255, 255, 255, 0.2);
-}
-
-/* Favori Butonu */
-.favorite-btn {
-  border: none;
-  background: transparent;
-  color: #fbbf24;
-  font-size: 1.5rem;
-  cursor: pointer;
-  transition: all 0.3s;
-}
-
-.favorite-btn.active {
-  color: #ff6b6b; /* Aktif durum için kırmızı */
-}
-
-.btn-primary {
-  margin-top: 10px;
-  background: #fbbf24;
-  color: #111827;
-  padding: 10px 20px;
-  border-radius: 8px;
-  text-decoration: none;
-  font-weight: bold;
-}
-
-.btn-primary:hover {
-  background: #d97706;
+  transform: translateY(-5px) scale(1.03);
+  background: var(--button-bg-hover);
 }
 
 .card-header {
@@ -69,7 +55,28 @@ h1 {
   align-items: center;
 }
 
+.card-body h2 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-top: 15px;
+  margin-bottom: 10px;
+  color: var(--color-text);
+}
+
+.card-body p {
+  font-size: 0.9rem;
+  opacity: 0.8;
+  color: var(--color-text);
+}
+
+/* Favori Butonu */
 .favorite-btn {
+  border: none;
+  background: var(--button-bg);
+  color: var(--color-text);
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: var(--transition), transform 0.2s;
   padding: 5px;
   border-radius: 50%;
   width: 40px;
@@ -77,9 +84,148 @@ h1 {
   display: flex;
   justify-content: center;
   align-items: center;
-  z-index: 3;
 }
-
+.favorite-btn:hover {
+  transform: scale(1.1);
+  background: var(--button-bg-hover);
+  color: var(--color-accent);
+}
+.favorite-btn.active {
+  color: #e53e3e; /* Kırmızı */
+  background: var(--button-bg-hover);
+}
 .favorite-btn i {
   font-size: 1.2rem;
+}
+
+
+/* Detay Butonu */
+.btn-primary {
+  margin-top: 15px;
+  background: var(--button-bg);
+  color: var(--color-text);
+  padding: 10px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: var(--transition), transform 0.2s;
+  align-self: flex-start; /* Butonu sola yasla */
+}
+.btn-primary:hover {
+  background: var(--button-bg-hover);
+  color: var(--color-accent);
+  transform: translateY(-2px);
+}
+
+/* Mobil Uyumluluk */
+@media (max-width: 768px) {
+  .container {
+    padding: 20px 10px;
+  }
+
+  h1 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    padding: 0 5px;
+  }
+
+  .card {
+    padding: 15px;
+    margin-bottom: 10px;
+  }
+
+  .card-header h3 {
+    font-size: 1.1rem;
+    margin-right: 10px;
+  }
+
+  .favorite-btn {
+    width: 35px;
+    height: 35px;
+    font-size: 1.2rem;
+  }
+
+  .favorite-btn i {
+    font-size: 1rem;
+  }
+
+  .btn-primary {
+    padding: 12px 18px;
+    font-size: 0.9rem;
+    width: 100%;
+    text-align: center;
+    margin-top: 10px;
+  }
+
+  .card p {
+    font-size: 0.85rem;
+    margin: 8px 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 15px 5px;
+  }
+
+  h1 {
+    font-size: 1.8rem;
+    text-align: center;
+  }
+
+  .grid {
+    gap: 12px;
+  }
+
+  .card {
+    padding: 12px;
+  }
+
+  .card-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .card-header h3 {
+    font-size: 1rem;
+    margin: 0;
+  }
+
+  .favorite-btn {
+    align-self: flex-end;
+    width: 32px;
+    height: 32px;
+  }
+
+  .btn-primary {
+    padding: 10px 16px;
+    font-size: 0.85rem;
+  }
+}
+
+/* Tablet Uyumluluğu */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 18px;
+  }
+
+  .card {
+    padding: 18px;
+  }
+
+  .card-header h3 {
+    font-size: 1.1rem;
+  }
+
+  .btn-primary {
+    padding: 12px 20px;
+    font-size: 0.95rem;
+  }
 }

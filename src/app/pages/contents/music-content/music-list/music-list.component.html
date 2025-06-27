@@ -6,15 +6,15 @@
     <div class="left-column">
       <div class="sound-grid">
         <div
-          class="sound-item"
+          class="sound-item glass"
           *ngFor="let item of filteredMusics"
           [class.active]="item.isPlaying"
           (click)="playSound(item)"
         >
-          <img [src]="'http://localhost:5097' + item.imagePath" [alt]="item.title" />
+          <img [src]="'http://192.168.1.104:5097' + item.imagePath" [alt]="item.title" />
           <p>{{ item.title }}</p>
           <span class="favorite-icon" (click)="toggleFavorite(item, $event)">
-            <i [class]="item.isFavorite ? 'fa-solid fa-heart' : 'fa-regular fa-heart'"></i>
+            <i [class]="item.isFavorite ? 'fa-solid fa-heart' : 'fa-regular fa-heart'" [style.color]="item.isFavorite ? '#e53e3e' : 'var(--color-text-subtle)'"></i>
           </span>
           <div *ngIf="item.isPlaying" class="mini-panel" (click)="$event.stopPropagation()">
             <button class="circle-button" (click)="playSound(item); $event.stopPropagation()" title="Durdur">
@@ -30,16 +30,16 @@
     <!-- Sağ Sütun: Özet ve Geri Bildirim -->
     <div class="right-column">
       <!-- Favori Toggle -->
-      <div class="toggle-container">
-        <label class="switch">
-          <input type="checkbox" [(ngModel)]="showOnlyFavorites">
+      <div class="toggle-container glass">
+        <label class="toggle-label" for="favorite-toggle">Sadece Favoriler</label>
+        <div class="switch">
+          <input type="checkbox" id="favorite-toggle" [(ngModel)]="showOnlyFavorites" (change)="filteredMusics">
           <span class="slider round"></span>
-        </label>
-        <span class="toggle-label">Sadece Favoriler</span>
+        </div>
       </div>
 
       <!-- Zaman Aralığı Seçici -->
-      <div class="summary-controls">
+      <div class="summary-controls glass">
         <label for="rangeSelect">Zaman Aralığı:</label>
         <select id="rangeSelect" [(ngModel)]="selectedRange" (change)="onRangeChange(selectedRange)">
           <option value="today">Bugün</option>
@@ -50,12 +50,12 @@
       </div>
 
       <!-- Müzik Özeti -->
-      <div class="music-summary-card" *ngIf="musicSummary">
+      <div class="music-summary-card glass" *ngIf="musicSummary">
         <h3>🎧 Müzik Özeti</h3>
         <ul>
           <li>🕒 Bugün dinlediğin süre: <strong>{{ musicSummary.todayDurationInMinutes }} dk</strong></li>
           <li *ngIf="musicSummary.mostPlayed">
-            🥇 {{ selectedRange === 'today' ? 'Bugün' : selectedRange === 'week' ? 'Bu hafta' : selectedRange === 'month' ? 'Bu ay' : 'Tüm zamanlar' }} en çok dinlediğin: 
+            🥇 {{ selectedRange === 'today' ? 'Bugün' : selectedRange === 'week' ? 'Bu hafta' : selectedRange === 'month' ? 'Bu ay' : 'Tüm zamanlar' }} en çok dinlediğin:
             <strong>{{ musicSummary.mostPlayed.title }}</strong> ({{ musicSummary.mostPlayed.playCount }} kez)
           </li>
           <li *ngIf="musicSummary.lastPlayed">
@@ -66,7 +66,7 @@
       </div>
 
       <!-- Geri Bildirim Dağılımı -->
-      <div class="feedback-distribution" *ngIf="feedbackDistribution && totalFeedbackCount > 0">
+      <div class="feedback-distribution glass" *ngIf="feedbackDistribution && totalFeedbackCount > 0">
         <h3>🎧 Geri Bildirim Dağılımın</h3>
         <div class="feedback-cards">
           <div class="feedback-card" *ngFor="let type of [0, 1, 2]">

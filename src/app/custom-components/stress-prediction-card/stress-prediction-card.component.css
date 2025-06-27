@@ -4,20 +4,17 @@
   min-width: 100% !important;
   max-width: 100% !important;
   box-sizing: border-box !important;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
-  opacity: 1 !important;
-  /* position: fixed; */
-  /* top: 20px; */
-  /* right: 20px; */
-  /* z-index: 1000; */
-  border-radius: 16px;
+  background: var(--card-bg) !important;
+  color: var(--color-text);
+  border-radius: var(--border-radius);
   padding: 20px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.10);
+  backdrop-filter: blur(var(--card-blur));
+  -webkit-backdrop-filter: blur(var(--card-blur));
+  border: 1px solid rgba(255, 255, 255, 0.18);
   animation: slideIn 0.3s ease-out;
-  color: white;
   overflow: hidden;
+  transition: var(--transition);
 }
 
 .notification-card::before {
@@ -27,8 +24,8 @@
   left: 0;
   right: 0;
   height: 4px;
-  background: linear-gradient(90deg, #ffb347, #4ecdc4, #45b7d1);
-  border-radius: 16px 16px 0 0;
+  background: linear-gradient(90deg, var(--color-accent-2), var(--color-accent), var(--color-accent-2));
+  border-radius: var(--border-radius) var(--border-radius) 0 0;
 }
 
 .notification-header {
@@ -41,7 +38,7 @@
 .notification-icon {
   display: flex;
   align-items: center;
-  color: rgba(255, 255, 255, 0.9);
+  color: var(--color-accent);
 }
 
 .notification-icon svg {
@@ -49,7 +46,7 @@
 }
 
 .close-button {
-  background: rgba(255, 255, 255, 0.2);
+  background: var(--button-bg);
   border: none;
   border-radius: 50%;
   width: 32px;
@@ -58,12 +55,13 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 0.2s ease;
-  color: white;
+  transition: var(--transition), transform 0.2s;
+  color: var(--color-text);
 }
 
 .close-button:hover {
-  background: rgba(255, 255, 255, 0.3);
+  background: var(--button-bg-hover);
+  color: var(--color-accent);
   transform: scale(1.1);
 }
 
@@ -87,24 +85,27 @@
   font-size: 18px;
   font-weight: 600;
   line-height: 1.3;
-  color: white;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  color: var(--color-text);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+  transition: var(--transition);
 }
 
 .notification-description {
   margin: 0;
   font-size: 14px;
   line-height: 1.4;
-  color: rgba(255, 255, 255, 0.9);
+  color: var(--color-text);
   opacity: 0.9;
+  transition: var(--transition);
 }
 
 .score {
   font-size: 2.5rem;
   font-weight: bold;
   margin: 0.5rem 0 1rem 0;
-  color: #ffe066;
+  color: var(--color-accent-2);
   text-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  transition: var(--transition);
 }
 
 .error {
@@ -140,9 +141,6 @@
 /* Responsive design */
 @media (max-width: 480px) {
   .notification-card {
-    /* top: 10px; */
-    /* right: 10px; */
-    /* left: 10px; */
     max-width: none;
     padding: 16px;
   }

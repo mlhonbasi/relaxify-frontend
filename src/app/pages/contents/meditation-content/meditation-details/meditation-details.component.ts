@@ -83,10 +83,13 @@ export class MeditationDetailsComponent implements OnInit, OnDestroy {
   loadMeditation(): void {
     this.http.get<MeditationDetailModel>(`${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.CONTENT.MEDITATION}/${this.contentId}`)
       .subscribe({
-        next: data => this.meditation = data,
+        next: data => {
+          this.meditation = data;
+          console.log('🎯 Gelen adımlar:', data.steps);},
         error: err => console.error('Detay yüklenemedi:', err)
       });
   }
+
   goBack(): void {
     window.history.back(); // veya yönlendirme kullanmak istersen Router ile başka sayfaya
   }

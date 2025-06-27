@@ -4,7 +4,7 @@
     <a class="navbar-brand" routerLink="/home">
       <img src="/assets/images/logo1.png" width="50" height="50" alt="">
     </a>
-    <a class="navbar-brand" routerLink="/home">SerenityFM</a>
+    <a class="navbar-brand" routerLink="/home">Relaxify</a>
 
     <!-- Hamburger Menü -->
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent"
@@ -37,6 +37,19 @@
             <a class="nav-link d-flex align-items-center" (click)="logout()" style="cursor: pointer;">
               <i class="fa-solid fa-right-from-bracket me-2"></i>Çıkış Yap
             </a>
+            <!-- Tema değiştirici dropdown -->
+            <div class="theme-dropdown ms-3">
+              <button class="glass-btn theme-toggle" (click)="toggleThemeDropdown()" aria-label="Tema seçici">
+                <i class="fa-solid fa-palette"></i>
+              </button>
+              <ul class="theme-list" *ngIf="themeDropdownOpen">
+                <li *ngFor="let t of themes" (click)="setTheme(t.value)">
+                  <span [ngClass]="{'active': currentTheme === t.value}">
+                    <i class="fa-solid" [ngClass]="t.icon"></i> {{ t.label }}
+                  </span>
+                </li>
+              </ul>
+            </div>
           </li>
         </ng-container>
 
@@ -49,6 +62,19 @@
             <a class="nav-link d-flex align-items-center" routerLink="/register2">
               <i class="fa-solid fa-user me-2"></i> Kayıt Ol
             </a>
+            <!-- Tema değiştirici dropdown (girişsiz) -->
+            <div class="theme-dropdown ms-3">
+              <button class="glass-btn theme-toggle" (click)="toggleThemeDropdown()" aria-label="Tema seçici">
+                <i class="fa-solid fa-palette"></i>
+              </button>
+              <ul class="theme-list" *ngIf="themeDropdownOpen">
+                <li *ngFor="let t of themes" (click)="setTheme(t.value)">
+                  <span [ngClass]="{'active': currentTheme === t.value}">
+                    <i class="fa-solid" [ngClass]="t.icon"></i> {{ t.label }}
+                  </span>
+                </li>
+              </ul>
+            </div>
           </li>
         </ng-container>
       </ul>
