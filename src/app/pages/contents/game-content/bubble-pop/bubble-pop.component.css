@@ -1,0 +1,41 @@
+:root {
+  --navbar-height: 86px;
+}
+
+.bubble-pop-fullscreen {
+  position: fixed;
+  left: 0;
+  top: var(--navbar-height);
+  width: 100vw;
+  height: calc(100vh - var(--navbar-height));
+  z-index: 99;
+  background: transparent;
+  overflow: hidden;
+}
+
+canvas#bubble-canvas {
+  width: 100vw;
+  height: calc(100vh - var(--navbar-height));
+  border: none;
+  border-radius: 0;
+  background: linear-gradient(180deg, #f9fdff 68%, #e1fff7 100%);
+  box-shadow: none;
+  display: block;
+  margin: 0;
+  padding: 0;
+}
+
+.bubble-pop-header-overlay {
+  position: absolute;
+  left: 32px;
+  top: 24px;
+  z-index: 102;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  background: rgba(255,255,255,0.13);
+  border-radius: 16px;
+  padding: 10px 22px 10px 18px;
+  box-shadow: 0 2px 16px #aeefff12;
+  font-family: inherit;
+}
