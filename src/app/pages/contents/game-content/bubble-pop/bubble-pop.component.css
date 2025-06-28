@@ -17,9 +17,12 @@ canvas#bubble-canvas {
   width: 100vw;
   height: calc(100vh - var(--navbar-height));
   border: none;
-  border-radius: 0;
-  background: linear-gradient(180deg, #f9fdff 68%, #e1fff7 100%);
-  box-shadow: none;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   display: block;
   margin: 0;
   padding: 0;
