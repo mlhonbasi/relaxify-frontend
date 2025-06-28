@@ -1,5 +1,7 @@
 /* Glassmorphism Navbar */
 .navbar {
+  position: relative;
+  z-index: 2000;
   background: var(--card-bg);
   backdrop-filter: blur(var(--card-blur));
   -webkit-backdrop-filter: blur(var(--card-blur));
@@ -70,7 +72,6 @@ li.nav-item.ms-auto {
 .theme-dropdown {
   position: relative;
   display: inline-block;
-  z-index: 3000;
 }
 
 .theme-toggle {
@@ -104,7 +105,7 @@ li.nav-item.ms-auto {
   border-radius: var(--border-radius);
   box-shadow: 0 8px 32px rgba(0,0,0,0.18);
   border: 1px solid rgba(255,255,255,0.18);
-  z-index: 3100;
+  z-index: 1000;
   padding: 0.5rem 0;
   margin: 0;
   list-style: none;
