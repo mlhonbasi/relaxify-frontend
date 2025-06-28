@@ -80,4 +80,6 @@ export class GameCreateComponent {
       }
     });
   }
-} 
+
+  protected readonly GameCategory = GameCategory;
+}

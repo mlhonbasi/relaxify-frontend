@@ -1,19 +1,19 @@
 <div class="container" *ngIf="games">
   <h1>Oyunlar</h1>
 
-  <div class="meditation-grid">
-    <div class="meditation-item"
+  <div class="game-grid">
+    <div class="game-item"
          *ngFor="let item of games"
          (click)="goToDetails(item.contentId)">
 
       <!-- Favori ikonu -->
-      <div class="favorite-icon" (click)="toggleFavorite(item)">
+      <div class="favorite-icon" (click)="toggleFavorite(item); $event.stopPropagation()">
         <i [class]="item.isFavorite ? 'fas fa-heart active' : 'far fa-heart'"></i>
       </div>
 
       <!-- Resim -->
       <div class="image-container">
-        <img [src]="item.imagePath" [alt]="item.title" />
+        <img [src]="API_CONFIG.BASE_NET_URL + item.imagePath" [alt]="item.title" />
       </div>
 
       <!-- Bilgi -->

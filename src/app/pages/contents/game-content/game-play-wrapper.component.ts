@@ -4,15 +4,18 @@ import { CommonModule } from '@angular/common';
 import { GameService } from '../../../core/services/GameService';
 import { GameContentDto } from '../../../models/game-list.model';
 import { SandGameComponent } from './sand-game/sand-game.component'; // yol senin yapına göre
+import { BubblePopComponent } from './bubble-pop/bubble-pop.component';
+
 // ileride diğer oyunlar da buraya eklenecek
 
 @Component({
   selector: 'app-game-play-wrapper',
   standalone: true,
-  imports: [CommonModule, SandGameComponent],
+  imports: [CommonModule, SandGameComponent, BubblePopComponent],
   template: `
     <ng-container *ngIf="game">
       <app-sandgame *ngIf="game.title === 'Kum Simülasyonu'" [gameData]="game"></app-sandgame>
+      <app-bubblepop *ngIf="game.title === 'Baloncuk Patlatma'" [gameData]="game"></app-bubblepop>
       <!-- İleride diğer oyunlar için şunlar eklenecek -->
       <!-- <app-balancegame *ngIf="game.title === 'Denge Oyunu'" [gameData]="game"></app-balancegame> -->
     </ng-container>

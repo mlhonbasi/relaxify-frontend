@@ -17,7 +17,7 @@
 
       <div class="admin-form-group">
         <label for="imagePath" class="admin-form-label">Görsel</label>
-        <input type="file" class="admin-form-control" id="imagePath" name="imagePath" 
+        <input type="file" class="admin-form-control" id="imagePath" name="imagePath"
                accept="image/*" (change)="onFileSelected($event)" required>
         <small class="form-text text-muted">Desteklenen formatlar: JPG, PNG, GIF</small>
       </div>
@@ -30,11 +30,9 @@
       <div class="admin-form-group">
         <label for="gameCategory" class="admin-form-label">Oyun Kategorisi</label>
         <select class="admin-form-control" id="gameCategory" name="gameCategory" [(ngModel)]="model.gameCategory" required>
-          <option value="">Kategori Seçin</option>
-          <option value="Puzzle">Puzzle</option>
-          <option value="Reflex">Reflex</option>
-          <option value="Memory">Memory</option>
-          <option value="Strategy">Strategy</option>
+          <option [ngValue]="null">Kategori Seçin</option>
+          <option [ngValue]=GameCategory.Visual>Görsel</option>
+          <option [ngValue]=GameCategory.HandInteraction>El Etkileşimi</option>
         </select>
       </div>
 
@@ -48,4 +46,4 @@
       </button>
     </div>
   </form>
-</div> 
+</div>

@@ -71,4 +71,5 @@ export class MeditationListComponent implements OnInit {
     }
   }
 
+  protected readonly API_CONFIG = API_CONFIG;
 }

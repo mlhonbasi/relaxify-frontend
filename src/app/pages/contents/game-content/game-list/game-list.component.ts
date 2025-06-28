@@ -4,6 +4,7 @@ import { GameService } from '../../../../core/services/GameService';
 import { GameContentDto } from '../../../../models/game-list.model';
 import {ContentService} from '../../../../core/services/ContentService';
 import {CommonModule} from '@angular/common';
+import { API_CONFIG } from '../../../../core/config/api.config';
 
 @Component({
   selector: 'app-game-list',
@@ -43,4 +44,6 @@ export class GameListComponent implements OnInit {
         }
     });
   }
+
+  protected readonly API_CONFIG = API_CONFIG;
 }
