@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <title>Untitled</title>
   <base href="/">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
   <link
@@ -14,7 +14,17 @@
     crossorigin="anonymous"
   />
 
-
+  <style>
+    /* Mobil için genel touch-action ayarları */
+    * {
+      touch-action: manipulation;
+    }
+    
+    /* Sand game için özel ayarlar */
+    #game-container {
+      touch-action: none !important;
+    }
+  </style>
 
 </head>
 <body>

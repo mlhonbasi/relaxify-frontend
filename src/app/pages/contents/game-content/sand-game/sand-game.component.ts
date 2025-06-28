@@ -38,6 +38,12 @@ export class SandGameComponent implements AfterViewInit, OnDestroy {
     }
 
     document.addEventListener('visibilitychange', this.trackVisibilityTime);
+    
+    // Mobil için touch olaylarını engelle
+    this.preventTouchScrolling();
+    
+    // Color picker ve save button için touch olayları
+    this.setupTouchEvents();
   }
 
   ngOnDestroy(): void {
@@ -65,6 +71,78 @@ export class SandGameComponent implements AfterViewInit, OnDestroy {
   @HostListener('window:beforeunload', ['$event'])
   onBeforeUnload(event: Event) {
     this.logUsage();
+  }
+
+  @HostListener('window:resize', ['$event'])
+  onResize(event: Event) {
+    // Mobil cihazlarda orientation değişikliği için
+    setTimeout(() => {
+      this.preventTouchScrolling();
+      this.setupTouchEvents();
+    }, 100);
+  }
+
+  private preventTouchScrolling(): void {
+    const gameContainer = document.getElementById('game-container');
+    if (gameContainer) {
+      // Touch olaylarını engelle
+      gameContainer.addEventListener('touchstart', (e) => {
+        e.preventDefault();
+      }, { passive: false });
+      
+      gameContainer.addEventListener('touchmove', (e) => {
+        e.preventDefault();
+      }, { passive: false });
+      
+      gameContainer.addEventListener('touchend', (e) => {
+        e.preventDefault();
+      }, { passive: false });
+    }
+  }
+
+  private setupTouchEvents(): void {
+    // Color picker için touch olayları
+    const colorPicker = document.getElementById('colorPicker');
+    if (colorPicker) {
+      colorPicker.addEventListener('touchstart', (e) => {
+        e.stopPropagation();
+        // Color picker'ı aç
+        colorPicker.click();
+      }, { passive: false });
+      
+      colorPicker.addEventListener('touchend', (e) => {
+        e.stopPropagation();
+      }, { passive: false });
+    }
+
+    // Save button için touch olayları
+    const saveButton = document.getElementById('save-button');
+    if (saveButton) {
+      saveButton.addEventListener('touchstart', (e) => {
+        e.stopPropagation();
+        this.saveCanvasImage();
+      }, { passive: false });
+      
+      saveButton.addEventListener('touchend', (e) => {
+        e.stopPropagation();
+      }, { passive: false });
+    }
+
+    // Color picker panel için touch olayları
+    const colorPickerPanel = document.getElementById('color-picker-panel');
+    if (colorPickerPanel) {
+      colorPickerPanel.addEventListener('touchstart', (e) => {
+        e.stopPropagation();
+      }, { passive: false });
+      
+      colorPickerPanel.addEventListener('touchmove', (e) => {
+        e.stopPropagation();
+      }, { passive: false });
+      
+      colorPickerPanel.addEventListener('touchend', (e) => {
+        e.stopPropagation();
+      }, { passive: false });
+    }
   }
 
   trackVisibilityTime = () => {

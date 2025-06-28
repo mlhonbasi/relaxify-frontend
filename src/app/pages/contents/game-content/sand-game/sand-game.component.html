@@ -6,9 +6,15 @@
     <label for="colorPicker">Kum Rengi:</label>
     <input id="colorPicker" type="color"
            [(ngModel)]="selectedColor"
-           (change)="updateHueFromHex()" />
+           (change)="updateHueFromHex()"
+           (click)="$event.stopPropagation()"
+           (touchstart)="$event.stopPropagation()" />
 
     <!-- Kaydet Butonu -->
-    <button id="save-button" (click)="saveCanvasImage()">Kaydet</button>
+    <button id="save-button" 
+            (click)="saveCanvasImage(); $event.stopPropagation()"
+            (touchstart)="saveCanvasImage(); $event.stopPropagation()">
+      Kaydet
+    </button>
   </div>
 </div>

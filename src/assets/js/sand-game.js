@@ -8,6 +8,9 @@ if (!window.sketch) {
     let cols, rows;
     let hueValue = 200;
     let gravity = 0.1;
+    let isDrawing = false;
+    let lastMouseX = 0;
+    let lastMouseY = 0;
 
     function make2DArray(cols, rows) {
       let arr = new Array(cols);
@@ -25,6 +28,30 @@ if (!window.sketch) {
       return j >= 0 && j < rows;
     }
 
+    function addSand(x, y) {
+      let mouseCol = p.floor(x / w);
+      let mouseRow = p.floor(y / w);
+      let matrix = 5;
+      let extent = p.floor(matrix / 2);
+
+      for (let i = -extent; i <= extent; i++) {
+        for (let j = -extent; j <= extent; j++) {
+          if (p.random(1) < 0.75) {
+            let col = mouseCol + i;
+            let row = mouseRow + j;
+            if (withinCols(col) && withinRows(row)) {
+              let hueToUse = window.sandHue ?? hueValue;
+              grid[col][row] = hueToUse;
+              velocityGrid[col][row] = 1;
+            }
+          }
+        }
+      }
+
+      hueValue += 0.5;
+      if (hueValue > 360) hueValue = 1;
+    }
+
     p.setup = function () {
       console.log("🚀 setup() çalıştı");
       let canvas = p.createCanvas(p.windowWidth, p.windowHeight);
@@ -37,33 +64,34 @@ if (!window.sketch) {
       rows = p.floor(p.height / w);
       grid = make2DArray(cols, rows);
       velocityGrid = make2DArray(cols, rows);
+
+      // Touch olaylarını engelle
+      canvas.elt.addEventListener('touchstart', function(e) {
+        e.preventDefault();
+      }, { passive: false });
+      
+      canvas.elt.addEventListener('touchmove', function(e) {
+        e.preventDefault();
+      }, { passive: false });
+      
+      canvas.elt.addEventListener('touchend', function(e) {
+        e.preventDefault();
+      }, { passive: false });
     };
 
     p.draw = function () {
       p.background(0);
 
-      if (p.mouseIsPressed) {
-        let mouseCol = p.floor(p.mouseX / w);
-        let mouseRow = p.floor(p.mouseY / w);
-        let matrix = 5;
-        let extent = p.floor(matrix / 2);
+      // Mouse veya touch ile çizim
+      if (p.mouseIsPressed || isDrawing) {
+        addSand(p.mouseX, p.mouseY);
+      }
 
-        for (let i = -extent; i <= extent; i++) {
-          for (let j = -extent; j <= extent; j++) {
-            if (p.random(1) < 0.75) {
-              let col = mouseCol + i;
-              let row = mouseRow + j;
-              if (withinCols(col) && withinRows(row)) {
-                let hueToUse = window.sandHue ?? hueValue;
-                grid[col][row] = hueToUse;
-                velocityGrid[col][row] = 1;
-              }
-            }
-          }
-        }
-
-        hueValue += 0.5;
-        if (hueValue > 360) hueValue = 1;
+      // Touch olayları için sürekli çizim (mobil için)
+      if (isDrawing && (p.mouseX !== lastMouseX || p.mouseY !== lastMouseY)) {
+        addSand(p.mouseX, p.mouseY);
+        lastMouseX = p.mouseX;
+        lastMouseY = p.mouseY;
       }
 
       for (let i = 0; i < cols; i++) {
@@ -124,6 +152,24 @@ if (!window.sketch) {
 
       grid = nextGrid;
       velocityGrid = nextVelocityGrid;
+    };
+
+    // Touch olayları için
+    p.touchStarted = function() {
+      isDrawing = true;
+      lastMouseX = p.mouseX;
+      lastMouseY = p.mouseY;
+      return false; // Varsayılan davranışı engelle
+    };
+
+    p.touchMoved = function() {
+      isDrawing = true;
+      return false; // Varsayılan davranışı engelle
+    };
+
+    p.touchEnded = function() {
+      isDrawing = false;
+      return false; // Varsayılan davranışı engelle
     };
 
     p.windowResized = function () {

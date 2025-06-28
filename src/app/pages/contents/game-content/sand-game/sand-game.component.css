@@ -3,6 +3,15 @@ body, html {
   padding: 0;
   height: 100%;
   overflow: hidden;
+  height: 100vh;
+  height: -webkit-fill-available;
+  touch-action: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -khtml-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
 }
 
 #game-container {
@@ -11,35 +20,52 @@ body, html {
   left: 0;
   width: 100vw;
   height: 100vh;
+  height: 100vh;
+  height: -webkit-fill-available;
   background-color: #f5f5f5;
+  touch-action: none;
+  overflow: hidden;
 }
 
 h1 {
   position: absolute;
-  top: 10px;
-  left: 10px;
+  top: 80px;
+  left: 15px;
   font-size: 20px;
   color: #fbf1f1;
+  font-size: clamp(16px, 4vw, 20px);
+  z-index: 2500;
 }
 
 #color-picker-panel {
   position: absolute;
-  top: 15px;
+  top: 80px;
   right: 15px;
   background-color: rgba(255, 255, 255, 0.85);
   padding: 8px 12px;
   border-radius: 10px;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-  z-index: 10;
+  z-index: 2500;
   font-size: 14px;
   display: flex;
   align-items: center;
   gap: 10px;
+  flex-wrap: wrap;
+  max-width: calc(100vw - 30px);
+  touch-action: manipulation;
 }
 
 #colorPicker {
   margin-left: 8px;
   vertical-align: middle;
+  width: 40px;
+  height: 30px;
+  touch-action: manipulation;
+  cursor: pointer;
+  min-width: 44px;
+  min-height: 44px;
+  border: none;
+  border-radius: 4px;
 }
 
 #save-button {
@@ -49,8 +75,68 @@ h1 {
   color: white;
   border-radius: 6px;
   cursor: pointer;
+  min-height: 30px;
+  min-width: 60px;
+  touch-action: manipulation;
+  min-width: 44px;
+  min-height: 44px;
 }
 
 #save-button:hover {
   background-color: #000;
+}
+
+@media (max-width: 768px) {
+  #color-picker-panel {
+    top: 70px;
+    right: 10px;
+    padding: 6px 10px;
+    font-size: 12px;
+    gap: 8px;
+  }
+  
+  h1 {
+    top: 70px;
+    left: 10px;
+    font-size: 16px;
+  }
+  
+  #colorPicker {
+    width: 35px;
+    height: 25px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+  
+  #save-button {
+    padding: 4px 8px;
+    font-size: 12px;
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+@media (max-width: 480px) {
+  #color-picker-panel {
+    top: 65px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    padding: 8px;
+  }
+  
+  h1 {
+    top: 65px;
+    font-size: 14px;
+  }
+  
+  #colorPicker {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  
+  #save-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
 }
