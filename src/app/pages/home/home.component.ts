@@ -13,7 +13,7 @@ import {
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, RouterModule, RecommendationCardComponent, StressPredictionCardComponent, NotificationContainerComponent],
+  imports: [CommonModule, RouterModule, RecommendationCardComponent, StressPredictionCardComponent, NotificationContainerComponent, ChatWidgetComponent],
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.css'],
   animations: [

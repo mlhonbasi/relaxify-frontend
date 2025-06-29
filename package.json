@@ -25,6 +25,7 @@
     "canvas-confetti": "^1.9.3",
     "chart.js": "^4.4.9",
     "ng2-charts": "^4.0.1",
+    "ngx-color": "^10.0.0",
     "p5": "^2.0.2",
     "particles.js": "^2.0.0",
     "primeicons": "^7.0.0",

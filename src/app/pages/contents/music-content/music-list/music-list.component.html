@@ -11,7 +11,7 @@
           [class.active]="item.isPlaying"
           (click)="playSound(item)"
         >
-          <img [src]="'http://192.168.1.104:5097' + item.imagePath" [alt]="item.title" />
+          <img [src]="API_CONFIG.BASE_NET_URL + item.imagePath" [alt]="item.title" />
           <p>{{ item.title }}</p>
           <span class="favorite-icon" (click)="toggleFavorite(item, $event)">
             <i [class]="item.isFavorite ? 'fa-solid fa-heart' : 'fa-regular fa-heart'" [style.color]="item.isFavorite ? '#e53e3e' : 'var(--color-text-subtle)'"></i>

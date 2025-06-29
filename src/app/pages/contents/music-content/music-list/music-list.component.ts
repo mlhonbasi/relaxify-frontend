@@ -256,4 +256,6 @@ export class MusicListComponent implements OnInit {
     // this.feedbackDetailsMap = {};
     // this.isFeedbackLoaded = {};
   }
+
+  protected readonly API_CONFIG = API_CONFIG;
 }

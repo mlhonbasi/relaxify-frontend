@@ -7,13 +7,16 @@ import {
 } from '@angular/core';
 import { GameContentDto } from '../../../../models/game-list.model';
 import { ContentService } from '../../../../core/services/ContentService';
+import {ColorChromeModule} from 'ngx-color/chrome';
 
 @Component({
   selector: 'app-sandgame',
   standalone: true,
   templateUrl: './sand-game.component.html',
   styleUrls: ['./sand-game.component.css'],
-  imports: []
+  imports: [
+    ColorChromeModule
+  ]
 })
 export class SandGameComponent implements AfterViewInit, OnDestroy {
   @Input() gameData!: GameContentDto;
@@ -37,7 +40,7 @@ export class SandGameComponent implements AfterViewInit, OnDestroy {
     }
 
     document.addEventListener('visibilitychange', this.trackVisibilityTime);
-    
+
     // Mobil için touch olaylarını engelle
     this.preventTouchScrolling();
   }
@@ -84,11 +87,11 @@ export class SandGameComponent implements AfterViewInit, OnDestroy {
       gameContainer.addEventListener('touchstart', (e) => {
         e.preventDefault();
       }, { passive: false });
-      
+
       gameContainer.addEventListener('touchmove', (e) => {
         e.preventDefault();
       }, { passive: false });
-      
+
       gameContainer.addEventListener('touchend', (e) => {
         e.preventDefault();
       }, { passive: false });

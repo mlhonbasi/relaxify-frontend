@@ -1,10 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+import {Component, Input, OnInit} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { GeminiChatService } from '../../core/services/GeminiService';
 import { StressTestService } from '../../core/services/StressTestService';
 import { AchievementService } from '../../core/services/AchievementService';
-import { forkJoin } from 'rxjs';
+import {forkJoin, of} from 'rxjs';
 
 @Component({
   selector: 'app-chat-widget',
@@ -23,20 +23,31 @@ export class ChatWidgetComponent implements OnInit {
     private stressService: StressTestService,
     private achievementService: AchievementService,
     ) {}
+  @Input() page: string = 'Home';
+
 
   ngOnInit(): void {}
   getPageContext() {
+    if (this.page === 'Home') {
+      return of({
+        info: 'User is on the home page. No content data is available.'
+      });
+    }
     const filter = 'weekly'; // veya seçilen filtreye göre parametre alınabilir
 
-    return forkJoin({
-      lastResult: this.stressService.getLastResult(),
-      summary: this.stressService.getSummary(filter),
-      progressStats: this.stressService.getProgressStats(),
-      userResults: this.stressService.getUserResults(filter),
-      usageStats: this.stressService.getUsageStats(filter),
-      categoryUsage: this.stressService.getCategoryUsage(filter),
-      badges: this.achievementService.getAchievements()
-    });
+    if (this.page === 'StressReport') {
+      return forkJoin({
+        lastResult: this.stressService.getLastResult(),
+        summary: this.stressService.getSummary(filter),
+        progressStats: this.stressService.getProgressStats(),
+        userResults: this.stressService.getUserResults(filter),
+        usageStats: this.stressService.getUsageStats(filter),
+        categoryUsage: this.stressService.getCategoryUsage(filter),
+        badges: this.achievementService.getAchievements()
+      });
+    }
+
+    return of({});
   }
 
   toggleChat() {
@@ -44,6 +55,8 @@ export class ChatWidgetComponent implements OnInit {
   }
 
   sendMessage() {
+    console.log("Aktif sayfa:", this.page);
+
     if (!this.newMessage.trim()) return;
 
     // Add user message
@@ -54,7 +67,7 @@ export class ChatWidgetComponent implements OnInit {
     // Toplu sayfa verisini toplayıp Gemini'ye gönder
     this.getPageContext().subscribe(context => {
       const fullPrompt = {
-        page: 'StressReport',
+        page: this.page,
         context: context,
         userMessage: userMessage
       };
