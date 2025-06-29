@@ -5,7 +5,6 @@ import {
   OnDestroy,
   HostListener
 } from '@angular/core';
-import { FormsModule } from '@angular/forms';
 import { GameContentDto } from '../../../../models/game-list.model';
 import { ContentService } from '../../../../core/services/ContentService';
 
@@ -14,7 +13,7 @@ import { ContentService } from '../../../../core/services/ContentService';
   standalone: true,
   templateUrl: './sand-game.component.html',
   styleUrls: ['./sand-game.component.css'],
-  imports: [FormsModule]
+  imports: []
 })
 export class SandGameComponent implements AfterViewInit, OnDestroy {
   @Input() gameData!: GameContentDto;
@@ -41,9 +40,6 @@ export class SandGameComponent implements AfterViewInit, OnDestroy {
     
     // Mobil için touch olaylarını engelle
     this.preventTouchScrolling();
-    
-    // Color picker ve save button için touch olayları
-    this.setupTouchEvents();
   }
 
   ngOnDestroy(): void {
@@ -78,7 +74,6 @@ export class SandGameComponent implements AfterViewInit, OnDestroy {
     // Mobil cihazlarda orientation değişikliği için
     setTimeout(() => {
       this.preventTouchScrolling();
-      this.setupTouchEvents();
     }, 100);
   }
 
@@ -96,51 +91,6 @@ export class SandGameComponent implements AfterViewInit, OnDestroy {
       
       gameContainer.addEventListener('touchend', (e) => {
         e.preventDefault();
-      }, { passive: false });
-    }
-  }
-
-  private setupTouchEvents(): void {
-    // Color picker için touch olayları
-    const colorPicker = document.getElementById('colorPicker');
-    if (colorPicker) {
-      colorPicker.addEventListener('touchstart', (e) => {
-        e.stopPropagation();
-        // Color picker'ı aç
-        colorPicker.click();
-      }, { passive: false });
-      
-      colorPicker.addEventListener('touchend', (e) => {
-        e.stopPropagation();
-      }, { passive: false });
-    }
-
-    // Save button için touch olayları
-    const saveButton = document.getElementById('save-button');
-    if (saveButton) {
-      saveButton.addEventListener('touchstart', (e) => {
-        e.stopPropagation();
-        this.saveCanvasImage();
-      }, { passive: false });
-      
-      saveButton.addEventListener('touchend', (e) => {
-        e.stopPropagation();
-      }, { passive: false });
-    }
-
-    // Color picker panel için touch olayları
-    const colorPickerPanel = document.getElementById('color-picker-panel');
-    if (colorPickerPanel) {
-      colorPickerPanel.addEventListener('touchstart', (e) => {
-        e.stopPropagation();
-      }, { passive: false });
-      
-      colorPickerPanel.addEventListener('touchmove', (e) => {
-        e.stopPropagation();
-      }, { passive: false });
-      
-      colorPickerPanel.addEventListener('touchend', (e) => {
-        e.stopPropagation();
       }, { passive: false });
     }
   }

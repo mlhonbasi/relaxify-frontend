@@ -4,11 +4,13 @@
   <!-- Kontrol Paneli -->
   <div id="color-picker-panel">
     <label for="colorPicker">Kum Rengi:</label>
-    <input id="colorPicker" type="color"
-           [(ngModel)]="selectedColor"
-           (change)="updateHueFromHex()"
-           (click)="$event.stopPropagation()"
-           (touchstart)="$event.stopPropagation()" />
+    <color-chrome
+      [(color)]="selectedColor"
+      (onChangeComplete)="updateHueFromHex()"
+      [disableAlpha]="true"
+      class="my-color-picker"
+      id="colorPicker"
+    ></color-chrome>
 
     <!-- Kaydet Butonu -->
     <button id="save-button" 
