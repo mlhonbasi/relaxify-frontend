@@ -12,12 +12,13 @@ import { BreathingDetailModel } from '../../../../models/breathing-detail.model'
 import { CommonModule } from '@angular/common';
 import { Chart } from 'chart.js/auto';
 import { ChangeDetectorRef } from '@angular/core';
+import {ChatWidgetComponent} from '../../../../custom-components/chat-widget/chat-widget.component';
 
 
 @Component({
   selector: 'app-breathing-details',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, ChatWidgetComponent],
   templateUrl: './breathing-details.component.html',
   styleUrls: ['./breathing-details.component.css']
 })
@@ -263,6 +264,21 @@ export class BreathingDetailsComponent implements OnInit, AfterViewChecked {
         next: () => console.log(`Breathing log gönderildi: ${totalDuration}s`),
         error: err => console.error('Log gönderilemedi:', err)
       });
+  }
+  get breathingDetailContextForChat() {
+    if (!this.breathingData) return null;
+
+    return {
+      title: this.breathingData.title,
+      description: this.breathingData.description,
+      stepCount: this.breathingData.stepCount,
+      steps: this.breathingData.steps.map(s => ({
+        title: s.title,
+        description: s.description,
+        duration: s.duration
+      })),
+      completedDurations: this.stepDurations
+    };
   }
 
   drawStepAnalysisChart(): void {

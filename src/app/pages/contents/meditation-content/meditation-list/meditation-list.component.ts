@@ -6,11 +6,12 @@ import { MeditationListModel, MeditationPurpose } from '../../../../models/medit
 import { ContentService } from '../../../../core/services/ContentService';
 import {FormsModule} from '@angular/forms';
 import {API_CONFIG} from '../../../../core/config/api.config';
+import {ChatWidgetComponent} from '../../../../custom-components/chat-widget/chat-widget.component';
 
 @Component({
   selector: 'app-meditation-list',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, ChatWidgetComponent],
   templateUrl: './meditation-list.component.html',
   styleUrls: ['./meditation-list.component.css']
 })
@@ -69,6 +70,18 @@ export class MeditationListComponent implements OnInit {
         x => x.purpose === this.selectedPurpose
       );
     }
+  }
+  get meditationContextForChat() {
+    return {
+      selectedPurpose: this.selectedPurpose,
+      meditations: this.filteredMeditations.map(m => ({
+        title: m.title,
+        description: m.description,
+        duration: m.duration,
+        purpose: m.purpose,
+        isFavorite: m.isFavorite
+      }))
+    };
   }
 
   protected readonly API_CONFIG = API_CONFIG;

@@ -12,11 +12,12 @@ import {API_CONFIG} from '../../../../core/config/api.config';
 import {
   StepDurationChartComponent
 } from '../../../../custom-components/step-duration-chart/step-duration-chart.component';
+import {ChatWidgetComponent} from '../../../../custom-components/chat-widget/chat-widget.component';
 
 @Component({
   selector: 'app-meditation-details',
   standalone: true,
-  imports: [CommonModule, FeedbackModalComponent, StepDurationChartComponent],
+  imports: [CommonModule, FeedbackModalComponent, StepDurationChartComponent, ChatWidgetComponent],
   templateUrl: './meditation-details.component.html',
   styleUrls: ['./meditation-details.component.css']
 })
@@ -150,6 +151,16 @@ export class MeditationDetailsComponent implements OnInit, OnDestroy {
       void stepEl.offsetWidth; // DOM'u yeniden işleme zorlar
       stepEl.classList.add('fade-step');
     }
+  }
+  get meditationDetailContextForChat() {
+    if (!this.meditation) return null;
+    return {
+      title: this.meditation.title,
+      description: this.meditation.description,
+      duration: this.meditation.duration,
+      purpose: this.meditation.purpose,
+      steps: this.meditation.steps
+    };
   }
 
   toggleAmbientSound() {

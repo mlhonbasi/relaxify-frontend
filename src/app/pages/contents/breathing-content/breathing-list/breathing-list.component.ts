@@ -5,11 +5,12 @@ import { CommonModule } from '@angular/common';
 import {ContentService} from '../../../../core/services/ContentService';
 import {Router} from '@angular/router';
 import{API_CONFIG} from '../../../../core/config/api.config';
+import {ChatWidgetComponent} from '../../../../custom-components/chat-widget/chat-widget.component';
 
 @Component({
   selector: 'app-breathing-list',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, ChatWidgetComponent],
   templateUrl: './breathing-list.component.html',
   styleUrls: ['./breathing-list.component.css']
 })
@@ -41,4 +42,16 @@ export class BreathingListComponent implements OnInit {
   goToDetails(id: string): void {
     this.router.navigate(['/breathing-details', id]);
   }
+  get breathingContextForChat() {
+    return {
+      contents: this.contents.map(c => ({
+        title: c.title,
+        description: c.description,
+        stepCount: c.stepCount,
+        durationInSeconds: c.durationInSeconds,
+        isFavorite: c.isFavorite
+      }))
+    };
+  }
+
 }

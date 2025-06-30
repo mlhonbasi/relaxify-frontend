@@ -10,10 +10,11 @@ import {MusicSummary, SummaryRange} from '../../../../models/music-summary.model
 import {MusicFeedbackDistribution} from '../../../../models/music-feedback-distribution.model';
 import {MusicFeedbackDetail} from '../../../../models/music-feedback-detail.model';
 import {API_CONFIG} from '../../../../core/config/api.config';
+import {ChatWidgetComponent} from '../../../../custom-components/chat-widget/chat-widget.component';
 @Component({
   selector: 'app-music-list',
   standalone: true,
-  imports: [CommonModule, FormsModule, FeedbackModalComponent],
+  imports: [CommonModule, FormsModule, FeedbackModalComponent, ChatWidgetComponent],
   templateUrl: './music-list.component.html',
   styleUrls: ['./music-list.component.css']
 })

@@ -5,11 +5,12 @@ import { GameContentDto } from '../../../../models/game-list.model';
 import {ContentService} from '../../../../core/services/ContentService';
 import {CommonModule} from '@angular/common';
 import { API_CONFIG } from '../../../../core/config/api.config';
+import {ChatWidgetComponent} from '../../../../custom-components/chat-widget/chat-widget.component';
 
 @Component({
   selector: 'app-game-list',
   templateUrl: './game-list.component.html',
-  imports: [CommonModule],
+  imports: [CommonModule, ChatWidgetComponent],
   styleUrls: ['./game-list.component.css']
 })
 export class GameListComponent implements OnInit {
@@ -30,6 +31,17 @@ export class GameListComponent implements OnInit {
   goToDetails(id: string) {
     this.router.navigate(['/games', id]);
   }
+  get gameContextForChat() {
+    return {
+      games: this.games.map(g => ({
+        title: g.title,
+        description: g.description,
+        isFavorite: g.isFavorite,
+        keyName: g.keyName
+      }))
+    };
+  }
+
 
   toggleFavorite(item: GameContentDto): void {
     this.contentService.toggleFavoriteGame(item.contentId)
