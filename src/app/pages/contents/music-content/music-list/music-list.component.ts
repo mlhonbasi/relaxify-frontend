@@ -92,7 +92,7 @@ export class MusicListComponent implements OnInit {
   }
   playSound(item: MusicListModel): void {
     const id = item.contentId;
-    const src = 'http://localhost:5097' + item.filePath;
+    const src = API_CONFIG.BASE_NET_URL + item.filePath;
 
     if (!this.audioElements[id]) {
       this.audioElements[id] = new Audio(src);
