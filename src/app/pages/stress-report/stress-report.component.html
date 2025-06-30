@@ -5,7 +5,33 @@
     <p class="subtitle">Stres seviyenizi ve aktivite kullanımınızı takip edin</p>
   </div>
 
-  <!-- Filtre Seçimi (Tüm sayfa için geçerli) -->
+  <!-- Last Result Card -->
+  <div class="card last-result-card" *ngIf="lastResult">
+    <div class="card-header">
+      <h2>Son Test Sonucu</h2>
+      <span class="date">{{ lastResult.createdAt | date:'dd MMM HH:mm' }}</span>
+    </div>
+    <div class="result-content">
+      <div class="score-circle" [style.background-color]="getColorForLevel(lastResult.stressLevel)">
+        <span class="score">{{ lastResult.score }}</span>
+        <span class="label">Puan</span>
+      </div>
+      <div class="level-info">
+        <h3>Stres Seviyesi</h3>
+        <p class="level" [style.color]="getColorForLevel(lastResult.stressLevel)">{{ lastResult.stressLevel }}</p>
+        <div class="stress-tips">
+          <h4>Öneriler</h4>
+          <ul>
+            <li>Günlük 15 dakika meditasyon yapın</li>
+            <li>Düzenli nefes egzersizleri uygulayın</li>
+            <li>Yeterli uyku alın (7-8 saat)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filtre Seçimi (Son test sonucunun hemen altında, grafiklerin üstünde) -->
   <div class="time-filter">
     <button
       *ngFor="let f of filterOptions"
@@ -17,32 +43,6 @@
 
   <!-- Main Content Grid -->
   <div class="main-grid">
-
-    <!-- Last Result Card -->
-    <div class="card last-result-card" *ngIf="lastResult">
-      <div class="card-header">
-        <h2>Son Test Sonucu</h2>
-        <span class="date">{{ lastResult.createdAt | date:'dd MMM HH:mm' }}</span>
-      </div>
-      <div class="result-content">
-        <div class="score-circle" [style.background-color]="getColorForLevel(lastResult.stressLevel)">
-          <span class="score">{{ lastResult.score }}</span>
-          <span class="label">Puan</span>
-        </div>
-        <div class="level-info">
-          <h3>Stres Seviyesi</h3>
-          <p class="level" [style.color]="getColorForLevel(lastResult.stressLevel)">{{ lastResult.stressLevel }}</p>
-          <div class="stress-tips">
-            <h4>Öneriler</h4>
-            <ul>
-              <li>Günlük 15 dakika meditasyon yapın</li>
-              <li>Düzenli nefes egzersizleri uygulayın</li>
-              <li>Yeterli uyku alın (7-8 saat)</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
 
     <!-- Stress History Chart -->
     <div class="card chart-card stress-history" *ngIf="summary">
@@ -109,10 +109,6 @@
     <div class="card progress-card" *ngIf="progressStats !== null">
       <div class="card-header d-flex justify-content-between align-items-center">
         <h2>İlerleme Durumu</h2>
-        <button class="btn btn-primary" (click)="toggleGoalForm()">
-          <i class="bi" [class.bi-plus-circle]="!showGoalForm" [class.bi-x-circle]="showGoalForm"></i>
-          {{ showGoalForm ? 'İptal' : 'Yeni Hedef Ekle' }}
-        </button>
       </div>
       <div class="highlight-badge" *ngIf="latestBadge">
         <h4>🎉 Tebrikler!</h4>
@@ -153,6 +149,13 @@
         </div>
       </div>
 
+      <!-- Yeni Hedef Ekle butonu (rozetlerin hemen altında) -->
+      <div class="text-end" style="margin: 1.5rem 0;">
+        <button class="btn btn-primary" (click)="toggleGoalForm()">
+          <i class="bi" [class.bi-plus-circle]="!showGoalForm" [class.bi-x-circle]="showGoalForm"></i>
+          {{ showGoalForm ? 'İptal' : 'Yeni Hedef Ekle' }}
+        </button>
+      </div>
 
       <!-- Hedef Ekleme Formu -->
       <div class="card-body" *ngIf="showGoalForm">
