@@ -31,6 +31,8 @@ export class BreathingDetailsComponent implements OnInit, AfterViewChecked {
   timer: any = null;
   isPaused = false;
   isStarted = false;
+  wasPausedDuringStep: boolean = false;
+
 
   currentCycle = 1;
   currentStepIndex = 0;
@@ -88,9 +90,10 @@ export class BreathingDetailsComponent implements OnInit, AfterViewChecked {
       this.isStarted = true;
       this.currentCycle = 1;
       this.currentStepIndex = 0;
-      this.stepStartTime = Date.now();
-    }
 
+    }
+    this.stepStartTime = Date.now();
+    this.wasPausedDuringStep = false;
     const step = this.breathingData.steps[this.currentStepIndex];
     if (!step) return;
 
@@ -153,15 +156,16 @@ export class BreathingDetailsComponent implements OnInit, AfterViewChecked {
   }
 
   nextStep(): void {
-    const stepEndTime = Date.now();
-    const durationInSeconds = (stepEndTime - this.stepStartTime) / 1000;
-    this.stepDurations.push(durationInSeconds);
+    const step = this.breathingData.steps[this.currentStepIndex];
 
-    console.log(
-      `✅ ${this.breathingData.steps[this.currentStepIndex]?.title} süresi:`,
-      durationInSeconds.toFixed(2),
-      'saniye'
-    );
+    let durationInSeconds: number;
+    if (this.wasPausedDuringStep) {
+      durationInSeconds = (Date.now() - this.stepStartTime) / 1000; // gerçek süre
+    } else {
+      durationInSeconds = step.duration; // planlanan süre
+    }
+
+    this.stepDurations.push(durationInSeconds);
 
     this.currentStepIndex++;
 
@@ -173,21 +177,17 @@ export class BreathingDetailsComponent implements OnInit, AfterViewChecked {
         setTimeout(() => {
           this.isExerciseCompleted = true;
           this.chartDrawn = false;
-
-          // 🔄 DOM hemen güncellensin ki ViewChild erişebilsin
           this.cdr.detectChanges();
 
-          // 🎯 DOM güncellendikten hemen sonra çizimi yap
           setTimeout(() => {
             this.drawStepAnalysisChart();
             alert('Egzersiz tamamlandı!');
-            this.resetAnimation(); // alert sonrası sıfırla
+            this.resetAnimation();
           }, 0);
         }, 0);
 
         return;
       }
-
 
       this.currentStepIndex = 0;
       const cycleText = document.getElementById('current-cycle');
@@ -199,8 +199,13 @@ export class BreathingDetailsComponent implements OnInit, AfterViewChecked {
     this.startStep();
   }
 
+
+
   pause(): void {
     this.isPaused = !this.isPaused;
+    if (this.isPaused) {
+      this.wasPausedDuringStep = true; // ✅ sadece duraklatıldığında işaretle
+    }
     const pauseBtn = document.getElementById('pauseButton');
     if (pauseBtn) {
       pauseBtn.innerText = this.isPaused ? 'Devam Et' : 'Duraklat';
