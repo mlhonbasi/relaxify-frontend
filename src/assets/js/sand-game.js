@@ -80,6 +80,7 @@ if (!window.sketch) {
     };
 
     p.draw = function () {
+      if (window.sandGameModalOpen || window.justClosedModal) return;
       p.background(0);
 
       // Mouse veya touch ile çizim
@@ -156,6 +157,7 @@ if (!window.sketch) {
 
     // Touch olayları için
     p.touchStarted = function() {
+      if (window.sandGameModalOpen || window.justClosedModal) return false;
       isDrawing = true;
       lastMouseX = p.mouseX;
       lastMouseY = p.mouseY;
@@ -163,11 +165,13 @@ if (!window.sketch) {
     };
 
     p.touchMoved = function() {
+      if (window.sandGameModalOpen || window.justClosedModal) return false;
       isDrawing = true;
       return false; // Varsayılan davranışı engelle
     };
 
     p.touchEnded = function() {
+      if (window.sandGameModalOpen || window.justClosedModal) return false;
       isDrawing = false;
       return false; // Varsayılan davranışı engelle
     };

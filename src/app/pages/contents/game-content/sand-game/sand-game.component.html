@@ -1,22 +1,27 @@
 <div id="game-container">
   <h1>Kum Simülasyonu</h1>
 
-  <!-- Kontrol Paneli -->
-  <div id="color-picker-panel">
-    <label for="colorPicker">Kum Rengi:</label>
-    <color-chrome
-      [(color)]="selectedColor"
-      (onChangeComplete)="updateHueFromHex()"
-      [disableAlpha]="true"
-      class="my-color-picker"
-      id="colorPicker"
-    ></color-chrome>
-
-    <!-- Kaydet Butonu -->
-    <button id="save-button" 
-            (click)="saveCanvasImage(); $event.stopPropagation()"
-            (touchstart)="saveCanvasImage(); $event.stopPropagation()">
-      Kaydet
-    </button>
+  <!-- Sağ üstte renk seçici buton -->
+  <div id="color-picker-fab" (click)="openColorModal()">
+    <div [style.background]="selectedColor" class="color-circle"></div>
   </div>
+
+  <!-- Modal -->
+  <div class="color-modal" *ngIf="colorModalOpen" (click)="closeColorModal()" (touchstart)="$event.stopPropagation()">
+    <div class="color-modal-content" (click)="$event.stopPropagation()" (touchstart)="$event.stopPropagation()">
+      <color-sketch
+        [(color)]="selectedColor"
+        (onChangeComplete)="updateHueFromHex()"
+        [disableAlpha]="true"
+        class="big-color-picker"
+      ></color-sketch>
+    </div>
+  </div>
+
+  <!-- Kaydet Butonu -->
+  <button id="save-button" 
+          (click)="saveCanvasImage(); $event.stopPropagation()"
+          (touchstart)="saveCanvasImage(); $event.stopPropagation()">
+    Kaydet
+  </button>
 </div>

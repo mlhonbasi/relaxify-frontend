@@ -6,6 +6,7 @@ import{ ContentCategory } from '../../../models/content-category.model';
 import { ContentService } from '../../../core/services/ContentService'; // Servis yolunu uyarlarsın
 import { FormsModule } from '@angular/forms';
 import { ContentTypeModalComponent } from '../../../custom-components/content-type-modal/content-type-modal.component';
+import { API_CONFIG } from '../../../core/config/api.config';
 
 @Component({
   selector: 'app-content-list',
@@ -83,6 +84,12 @@ export class ContentListComponent implements OnInit {
       [ContentCategory.Game]: 'badge-game'
     };
     return categoryClassMap[category as ContentCategory] || '';
+  }
+
+  getImageUrl(item: ContentDto): string {
+    return item.imageUrl
+      ? API_CONFIG.BASE_NET_URL + item.imageUrl
+      : 'https://via.placeholder.com/56x56?text=+';
   }
 
   getTabPaneClass(): string {

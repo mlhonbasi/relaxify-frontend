@@ -10,7 +10,6 @@ import {NavbarComponent} from './custom-components/navbar/navbar.component';
   styleUrl: './app.component.css'
 })
 export class AppComponent implements OnInit {
-  title = 'untitled';
   debugToken: string | null = null;
 
   constructor(private router: Router) {}

@@ -28,10 +28,6 @@ export class StressTestService {
     return this.http.get<UsageStats>(`${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.USER.CONTENT_LOG}/usagestats?filter=${filter}`);
   }
 
-  // getUserResults(): Observable<any[]> {
-  //   return this.http.get<any[]>(`${this.testResultUrl}/user-results`);
-  // }
-
   getLastResult(): Observable<any> {
     return this.http.get(`${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.STRESS.TEST_RESULT}/last`);
   }
@@ -42,10 +38,6 @@ export class StressTestService {
   getProgressStats(): Observable<ProgressStats[]> {
     return this.http.get<ProgressStats[]>(`${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.USER.CONTENT_LOG}/progress`);
   }
-
-  // getCategoryUsage(): Observable<any[]> {
-  //   return this.http.get<any[]>('https://localhost:44399/api/usercontentlog/getcategoryusage');
-  // }
 
   getSummary(filter: 'daily' | 'weekly' | 'monthly'): Observable<StressSummary> {
     return this.http.get<StressSummary>(`${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.STRESS.TEST_RESULT}/summary?filter=${filter}`);

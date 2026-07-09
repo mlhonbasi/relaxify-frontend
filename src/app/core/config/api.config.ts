@@ -1,6 +1,8 @@
+import { environment } from '../../../environments/environment';
+
 export const API_CONFIG = {
-  BASE_URL: 'http://localhost:5097/api',
-  BASE_FLASK_URL: 'http://localhost:5000/predict',
+  BASE_URL: environment.apiUrl,
+  BASE_NET_URL: environment.apiNetUrl,
   ENDPOINTS: {
     AUTH: {
       LOGIN: '/Auth/Login',

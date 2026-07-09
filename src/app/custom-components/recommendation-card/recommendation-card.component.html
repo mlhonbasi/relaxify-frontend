@@ -11,10 +11,10 @@
       </svg>
     </button>
   </div>
-  
+
   <div class="notification-content">
     <div class="notification-image">
-      <img [src]="'http://localhost:5097' + content.imagePath" alt="Önerilen İçerik" />
+      <img [src]="API_CONFIG.BASE_NET_URL + content.imagePath" alt="Önerilen İçerik" />
     </div>
     <div class="notification-text">
       <h3 class="notification-title">{{ content.title }}</h3>

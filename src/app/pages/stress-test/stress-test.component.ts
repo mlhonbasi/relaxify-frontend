@@ -1,7 +1,8 @@
-import {Component, OnInit} from '@angular/core';
-import {StressTestService} from '../../core/services/StressTestService';
-import {CommonModule} from '@angular/common';
-import {FormsModule} from '@angular/forms';
+import { Component, OnInit } from '@angular/core';
+import { StressTestService } from '../../core/services/StressTestService';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+
 @Component({
   selector: 'app-stress-test',
   imports: [CommonModule, FormsModule],
@@ -12,6 +13,10 @@ import {FormsModule} from '@angular/forms';
 export class StressTestComponent implements OnInit {
   questions: any[] = [];
   selectedAnswers: number[] = [];
+
+  totalScore: number = 0;
+  stressLevel: string = '';
+  currentQuestionIndex = 0;
 
   constructor(private stressService: StressTestService) {}
 
@@ -27,8 +32,28 @@ export class StressTestComponent implements OnInit {
       }
     });
   }
-  totalScore: number = 0;
-  stressLevel: string = '';
+
+  get currentQuestion() {
+    return this.questions[this.currentQuestionIndex];
+  }
+
+  nextQuestion(): void {
+    if (this.selectedAnswers[this.currentQuestionIndex] != null) {
+      this.currentQuestionIndex++;
+    } else {
+      alert("Lütfen bir cevap seçin.");
+    }
+  }
+
+  previousQuestion(): void {
+    if (this.currentQuestionIndex > 0) {
+      this.currentQuestionIndex--;
+    }
+  }
+
+  get progressPercent(): number {
+    return ((this.currentQuestionIndex + 1) / this.questions.length) * 100;
+  }
 
   calculateScore(): void {
     this.totalScore = 0;
@@ -50,6 +75,7 @@ export class StressTestComponent implements OnInit {
     } else {
       this.stressLevel = 'Yüksek Stres 😟';
     }
+
     this.stressService.submitResult(this.totalScore, this.stressLevel).subscribe({
       next: (res) => {
         console.log('Sonuç başarıyla kaydedildi:', res);
@@ -59,5 +85,4 @@ export class StressTestComponent implements OnInit {
       }
     });
   }
-
 }

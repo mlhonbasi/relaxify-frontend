@@ -8,6 +8,8 @@ import {
 import { GameContentDto } from '../../../../models/game-list.model';
 import { ContentService } from '../../../../core/services/ContentService';
 import {ColorChromeModule} from 'ngx-color/chrome';
+import {ColorSketchModule} from 'ngx-color/sketch';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-sandgame',
@@ -15,7 +17,9 @@ import {ColorChromeModule} from 'ngx-color/chrome';
   templateUrl: './sand-game.component.html',
   styleUrls: ['./sand-game.component.css'],
   imports: [
-    ColorChromeModule
+    CommonModule,
+    ColorChromeModule,
+    ColorSketchModule
   ]
 })
 export class SandGameComponent implements AfterViewInit, OnDestroy {
@@ -24,6 +28,9 @@ export class SandGameComponent implements AfterViewInit, OnDestroy {
   selectedColor: string = '#ffcc00';
   startTime = 0;
   totalDuration = 0;
+
+  colorModalOpen = false;
+  private justClosedModal = false;
 
   constructor(private contentService: ContentService) {}
 
@@ -163,6 +170,40 @@ export class SandGameComponent implements AfterViewInit, OnDestroy {
       p5SaveCanvas(filename, 'png');
     } else {
       console.warn('❗ saveCanvas fonksiyonu tanımlı değil');
+    }
+  }
+
+  openColorModal() {
+    this.colorModalOpen = true;
+    (window as any).sandGameModalOpen = true;
+    this.updateCanvasPointerEvents();
+  }
+
+  closeColorModal() {
+    this.colorModalOpen = false;
+    (window as any).sandGameModalOpen = false;
+    this.justClosedModal = true;
+    this.updateCanvasPointerEvents();
+    setTimeout(() => this.justClosedModal = false, 250);
+  }
+
+  ngOnInit(): void {
+    (window as any).sandGameModalOpen = false;
+    this.updateCanvasPointerEvents();
+  }
+
+  ngAfterViewChecked(): void {
+    this.updateCanvasPointerEvents();
+  }
+
+  updateCanvasPointerEvents() {
+    const canvas = document.querySelector('canvas');
+    if (canvas) {
+      if (this.colorModalOpen) {
+        canvas.style.pointerEvents = 'none';
+      } else {
+        canvas.style.pointerEvents = 'auto';
+      }
     }
   }
 }

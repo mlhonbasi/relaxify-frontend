@@ -1,27 +1,41 @@
-<form>
-  <div class="question" *ngFor="let question of questions; let i = index">
-    <h4>{{ i + 1 }}. {{ question.text }}</h4>
-
-    <div class="answers">
-      <label *ngFor="let answer of question.answers">
-        <input
-          type="radio"
-          [name]="'q' + i"
-          [value]="answer.value"
-          [(ngModel)]="selectedAnswers[i]"
-        />
-        {{ answer.text }}
-      </label>
-    </div>
+<div class="container">
+  <div class="progress-container">
+    <div class="progress-bar" [style.width.%]="progressPercent"></div>
   </div>
-</form>
 
-<div class="text-center mt-4">
-  <button type="button" (click)="calculateScore()">Stres Seviyemi Hesapla</button>
+
+  <form *ngIf="currentQuestion">
+    <div class="question fade-slide">
+      <h4>{{ currentQuestionIndex + 1 }}. {{ currentQuestion.text }}</h4>
+
+      <div class="answers">
+        <label *ngFor="let answer of currentQuestion.answers">
+          <input
+            type="radio"
+            [name]="'q' + currentQuestionIndex"
+            [value]="answer.value"
+            [(ngModel)]="selectedAnswers[currentQuestionIndex]"
+          />
+          {{ answer.text }}
+        </label>
+      </div>
+    </div>
+  </form>
+</div>
+<div class="button-group">
+  <button type="button" (click)="previousQuestion()" [disabled]="currentQuestionIndex === 0">
+    Geri
+  </button>
+  <button type="button" (click)="nextQuestion()" *ngIf="currentQuestionIndex < questions.length - 1">
+    İleri
+  </button>
+  <button type="button" (click)="calculateScore()" *ngIf="currentQuestionIndex === questions.length - 1">
+    Testi Bitir
+  </button>
 </div>
 
+<!-- SONUÇ -->
 <div *ngIf="stressLevel" class="result mt-3">
   <h3>Sonuç: {{ stressLevel }}</h3>
   <p>Puan: {{ totalScore }}</p>
 </div>
-

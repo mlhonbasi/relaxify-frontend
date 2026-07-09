@@ -229,3 +229,23 @@ h1 {
     font-size: 0.95rem;
   }
 }
+
+/* Koyu ve görsel temalarda kart arka planını daha opak yap */
+[data-theme="dark"] .card,
+[data-theme="forest"] .card,
+[data-theme="ocean"] .card,
+[data-theme="sunset"] .card,
+[data-theme="vaporwave"] .card {
+  background: rgba(30, 41, 59, 0.85); /* Daha opak koyu arka plan */
+  color: #fff;
+}
+
+/* Kart başlıklarına ve önemli metinlere ekstra gölge */
+.card-header h3, .card-body h2, .card-body p, .card p, .card strong {
+  text-shadow: 0 2px 8px rgba(0,0,0,0.35);
+}
+
+/* Kart içindeki tüm yazıların kontrastını artır */
+.card, .card * {
+  color: var(--color-text) !important;
+}

@@ -1,6 +1,7 @@
 import { Component, OnInit, Output, EventEmitter } from '@angular/core';
 import { RecommendationService } from '../../core/services/RecommendationService';
 import {CommonModule} from '@angular/common';
+import {API_CONFIG} from '../../core/config/api.config';
 @Component({
   selector: 'app-recommendation-card',
   imports: [CommonModule],
@@ -26,4 +27,6 @@ export class RecommendationCardComponent implements OnInit {
     this.isVisible = false;
     this.closeNotification.emit();
   }
+
+  protected readonly API_CONFIG = API_CONFIG;
 }

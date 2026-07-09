@@ -37,7 +37,7 @@
   <div class="admin-list" [ngClass]="getTabPaneClass()">
     <div *ngFor="let item of filteredContents" class="admin-list-row">
       <div class="admin-list-img">
-        <img [src]="'http://localhost:5097' +item.imageUrl || 'https://via.placeholder.com/56x56?text=+'" [alt]="item.title" />
+        <img [src]="getImageUrl(item)" [alt]="item.title" />
       </div>
       <div class="admin-list-info">
         <div class="admin-list-title-row">

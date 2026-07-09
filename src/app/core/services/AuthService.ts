@@ -46,14 +46,17 @@ export class AuthService {
 
   isLoggedIn(): boolean {
     const token = localStorage.getItem('accessToken');
-    // const expireAt = parseInt(localStorage.getItem('tokenExpire') || '0', 10);
-    //
-    // if (!token || Date.now() > expireAt) {
-    //   // Token süresi dolmuşsa temizle
-    //   localStorage.removeItem('accessToken');
-    //   localStorage.removeItem('tokenExpire');
-    //   return false;
-    // }
-    return token ? true : false;
+    if (!token) return false;
+
+    // tokenExpire yoksa (ör. mobil webview köprüsüyle girilen oturumlar
+    // 'expireDate' anahtarını kullanıyor) süre kontrolü atlanır, token varlığı yeterli sayılır.
+    const expireAt = parseInt(localStorage.getItem('tokenExpire') || '', 10);
+    if (!isNaN(expireAt) && Date.now() > expireAt) {
+      localStorage.removeItem('accessToken');
+      localStorage.removeItem('tokenExpire');
+      return false;
+    }
+
+    return true;
   }
 }
