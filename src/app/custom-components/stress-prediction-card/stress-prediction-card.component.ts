@@ -24,15 +24,17 @@ export class StressPredictionCardComponent implements OnInit {
         this.stressScore = score;
         this.message = this.getMessage(score);
       },
-      error: () => {
-        this.message = 'Tahmin alınamadı.';
+      error: (err) => {
+        // 422: kullanıcının henüz stres testi yok; backend açıklayıcı bir mesaj döner.
+        this.message = err?.error?.message ?? 'Tahmin alınamadı.';
       }
     });
   }
 
+  // Skor PSS-10 ölçeğinde (0–40); eşikler stres testindekiyle aynı: 0–13 düşük, 14–26 orta, 27–40 yüksek.
   getMessage(score: number): string {
-    if (score < 4) return '🌿 Gayet rahatsın, bu ruh halini koru!';
-    if (score < 7) return '💡 Bugün biraz dalgalı görünüyorsun.';
+    if (score <= 13) return '🌿 Gayet rahatsın, bu ruh halini koru!';
+    if (score <= 26) return '💡 Bugün biraz dalgalı görünüyorsun.';
     return '⚠️ Stres seviyen yüksek, rahatlamayı ihmal etme!';
   }
 

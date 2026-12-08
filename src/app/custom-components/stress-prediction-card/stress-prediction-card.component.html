@@ -14,8 +14,8 @@
   </div>
   <div class="notification-content">
     <div class="notification-text">
-      <h3 class="notification-title">🧠 Bugünkü Tahmini Stres Skorun</h3>
-      <div class="score">{{ stressScore }}</div>
+      <h3 class="notification-title">🧠 Tahmini Stres Skorun</h3>
+      <div class="score">{{ stressScore | number:'1.0-0' }} <small>/ 40</small></div>
       <p class="notification-description">{{ message }}</p>
     </div>
   </div>
