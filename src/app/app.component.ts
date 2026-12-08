@@ -15,7 +15,11 @@ export class AppComponent implements OnInit {
   constructor(private router: Router) {}
 
   ngOnInit(): void {
+    // Mobil uygulama (WebView) giriş token'ını bu köprüyle iletiyor. WebView'in enjekte ettiği
+    // mesajlar ya sayfanın kendi origin'inden ya da origin'siz (sayfa içinde üretilmiş) gelir.
+    // Başka bir siteden (açan pencere, iframe) gelen mesajla token yazılmasına izin verme.
     window.addEventListener('message', (event: MessageEvent) => {
+      if (event.origin !== '' && event.origin !== window.location.origin) return;
       try {
         let data: any;
 
@@ -31,8 +35,6 @@ export class AppComponent implements OnInit {
           this.debugToken = data.accessToken;
 
           localStorage.setItem('accessToken', data.accessToken);
-          const check = localStorage.getItem('accessToken');
-          console.log('✅ accessToken set edildi:', check);
           localStorage.setItem('expireDate', data.expireDate);
 
           // Eğer login sayfasındaysa anasayfaya yönlendir
