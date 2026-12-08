@@ -38,8 +38,11 @@ admin içerik yönetim paneli içerir.
 - **Stres testi ve raporlama** — soru/cevap akışı, geçmiş sonuçlar,
   günlük/haftalık/aylık trend grafiklerini gösteren `stress-report` sayfası
   ve `stress-prediction-card` bileşeni.
-- **AI chatbot widget'ı** — bulunduğu sayfaya göre bağlam gönderen bir sohbet
-  penceresi (`chat-widget`), backend üzerinden Gemini'ye bağlanır.
+- **AI asistan widget'ı** — sohbet penceresi (`chat-widget`), backend
+  üzerinden agent servisine (`relaxify-agent`) bağlanır. Agent kullanıcının
+  verisini (stres geçmişi, kullanım, hedefler, ML tahmini ve önerisi) araçlarla
+  kendisi çeker; widget sadece sayfa adını ve varsa bakılan içeriğin
+  bilgisini gönderir, cevabın altında hangi araçların kullanıldığını gösterir.
 - **Rozet/başarım sistemi** — `badge-detail-modal`,
   `notification-container` ile kazanılan başarımların bildirimi.
 - **Admin paneli** — nefes/meditasyon/müzik/oyun içeriklerini oluşturma,
@@ -60,7 +63,7 @@ src/app/
 │   ├── config/          # API_CONFIG — backend endpoint haritası (environment tabanlı)
 │   ├── guards/           # AuthGuard, GuestGuard
 │   ├── interceptors/     # AuthInterceptor (Bearer token enjeksiyonu)
-│   ├── services/         # Auth, Content, Stress, Recommendation, Gemini, Tts, ... servisleri
+│   ├── services/         # Auth, Content, Stress, Recommendation, AgentChat, Tts, ... servisleri
 │   └── utils/            # JwtHelper (token'dan claim okuma)
 ├── custom-components/  # Sayfalar arası paylaşılan UI bileşenleri (navbar, chat-widget, modal'lar...)
 ├── models/              # Backend DTO'larına karşılık gelen TypeScript arayüzleri
