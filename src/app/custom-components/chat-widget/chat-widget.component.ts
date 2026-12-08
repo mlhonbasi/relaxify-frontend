@@ -17,6 +17,7 @@ const TOOL_LABELS: Record<string, string> = {
   recommend_content: 'içerik önerisi (ML)',
   get_usage_summary: 'kullanım özeti',
   get_goal_progress: 'hedefler',
+  search_knowledge: 'bilgi tabanı',
 };
 
 const MAX_HISTORY = 10;
