@@ -1,11 +1,26 @@
-import {Component, Input, OnInit} from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { GeminiChatService } from '../../core/services/GeminiService';
-import { StressTestService } from '../../core/services/StressTestService';
-import { AchievementService } from '../../core/services/AchievementService';
-import {forkJoin, of} from 'rxjs';
-import {ContentService} from '../../core/services/ContentService';
+import { HttpErrorResponse } from '@angular/common/http';
+import { AgentChatService, AgentChatTurn } from '../../core/services/AgentChatService';
+
+interface ChatMessage {
+  text: string;
+  isUser: boolean;
+  tools?: string[];
+}
+
+// Agent'ın kullandığı araçların kullanıcıya gösterilen adları.
+const TOOL_LABELS: Record<string, string> = {
+  get_stress_history: 'stres geçmişi',
+  predict_next_stress: 'stres tahmini (ML)',
+  recommend_content: 'içerik önerisi (ML)',
+  get_usage_summary: 'kullanım özeti',
+  get_goal_progress: 'hedefler',
+};
+
+const MAX_HISTORY = 10;
+const MAX_PAGE_CONTEXT = 1500;
 
 @Component({
   selector: 'app-chat-widget',
@@ -14,17 +29,14 @@ import {ContentService} from '../../core/services/ContentService';
   templateUrl: './chat-widget.component.html',
   styleUrls: ['./chat-widget.component.scss']
 })
-export class ChatWidgetComponent implements OnInit {
+export class ChatWidgetComponent {
   isOpen = false;
-  messages: { text: string; isUser: boolean }[] = [];
+  isLoading = false;
+  messages: ChatMessage[] = [];
   newMessage = '';
 
-  constructor(
-    private geminiService: GeminiChatService,
-    private stressService: StressTestService,
-    private achievementService: AchievementService,
-    private contentService: ContentService,
-    ) {}
+  // Sayfa adı ve (varsa) kullanıcının baktığı içerik. Kullanıcının kendi verisini
+  // (stres, kullanım, hedefler) agent araçlarla kendisi çekiyor; burada gönderilmiyor.
   @Input() page: string = 'Home';
   @Input() meditationContext: any = null;
   @Input() meditationDetailContext: any = null;
@@ -32,94 +44,51 @@ export class ChatWidgetComponent implements OnInit {
   @Input() breathingDetailContext: any = null;
   @Input() gameContext?: any;
 
-
-  ngOnInit(): void {}
-  getPageContext() {
-    if (this.page === 'Home') {
-      return of({
-        info: 'User is on the home page. No content data is available.'
-      });
-    }
-    const filter = 'weekly'; // veya seçilen filtreye göre parametre alınabilir
-
-    if (this.page === 'StressReport') {
-      return forkJoin({
-        lastResult: this.stressService.getLastResult(),
-        summary: this.stressService.getSummary(filter),
-        progressStats: this.stressService.getProgressStats(),
-        userResults: this.stressService.getUserResults(filter),
-        usageStats: this.stressService.getUsageStats(filter),
-        categoryUsage: this.stressService.getCategoryUsage(filter),
-        badges: this.achievementService.getAchievements()
-      });
-    }
-    if (this.page === 'MusicList') {
-      return forkJoin({
-        musicSummary: this.contentService.getMusicSummary('week'),
-        feedbackDistribution: this.contentService.getMusicFeedbackDistribution()
-      });
-    }
-    if (this.page === 'MeditationList') {
-      return of(this.meditationContext ?? {
-        info: 'Meditasyon listesi bağlamı eksik.'
-      });
-    }
-    if (this.page === 'MeditationDetail') {
-      return of(this.meditationDetailContext ?? {
-        info: 'Meditasyon detay bağlamı eksik.'
-      });
-    }
-    if (this.page === 'BreathingList') {
-      return of(this.breathingContext ?? {
-        info: 'Nefes listesi bağlamı eksik.'
-      });
-    }
-    if (this.page === 'BreathingDetail') {
-      return of(this.breathingDetailContext ?? {
-        info: 'Nefes egzersizi detay verisi henüz yüklenmemiş.'
-      });
-    }
-    if (this.page === 'GameList') {
-      return of(this.gameContext ?? {
-        info: 'Oyun listesi bağlamı eksik.'
-      });
-    }
-
-    return of({});
-  }
+  constructor(private agentChatService: AgentChatService) {}
 
   toggleChat() {
     this.isOpen = !this.isOpen;
   }
 
   sendMessage() {
-    console.log("Aktif sayfa:", this.page);
+    const text = this.newMessage.trim();
+    if (!text || this.isLoading) return;
 
-    if (!this.newMessage.trim()) return;
+    const history: AgentChatTurn[] = this.messages
+      .slice(-MAX_HISTORY)
+      .map(m => ({ role: m.isUser ? 'user' : 'assistant', content: m.text }));
 
-    // Add user message
-    this.messages.push({ text: this.newMessage, isUser: true });
-    const userMessage = this.newMessage;
+    this.messages.push({ text, isUser: true });
     this.newMessage = '';
+    this.isLoading = true;
 
-    // Toplu sayfa verisini toplayıp Gemini'ye gönder
-    this.getPageContext().subscribe(context => {
-      const fullPrompt = {
-        page: this.page,
-        context: context,
-        userMessage: userMessage
-      };
-
-      this.geminiService.sendPrompt(fullPrompt).subscribe({
-        next: (response) => {
-          this.messages.push({ text: response.response, isUser: false });
-        },
-        error: (error) => {
-          console.error('Error sending message:', error);
-          this.messages.push({ text: 'Üzgünüm, bir hata oluştu.', isUser: false });
-        }
-      });
+    this.agentChatService.chat({
+      message: text,
+      history,
+      page: this.page,
+      pageContext: this.buildPageContext(),
+    }).subscribe({
+      next: response => {
+        const tools = [...new Set(response.toolCalls.map(c => TOOL_LABELS[c.name] ?? c.name))];
+        this.messages.push({ text: response.reply, isUser: false, tools });
+        this.isLoading = false;
+      },
+      error: (error: HttpErrorResponse) => {
+        const message = error.status === 503
+          ? 'Asistan şu an kullanılamıyor.'
+          : 'Üzgünüm, bir hata oluştu.';
+        this.messages.push({ text: message, isUser: false });
+        this.isLoading = false;
+      }
     });
   }
 
+  private buildPageContext(): string | undefined {
+    const context = this.meditationDetailContext ?? this.breathingDetailContext
+      ?? this.meditationContext ?? this.breathingContext ?? this.gameContext;
+    if (!context) return undefined;
+
+    const text = JSON.stringify(context);
+    return text.length > MAX_PAGE_CONTEXT ? text.slice(0, MAX_PAGE_CONTEXT - 1) + '…' : text;
+  }
 }

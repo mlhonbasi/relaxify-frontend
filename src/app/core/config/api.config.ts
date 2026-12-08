@@ -45,8 +45,8 @@ export const API_CONFIG = {
       MUSIC_DISTRIBUTION: '/feedback/music-distribution',
       MUSIC_DETAILS: '/feedback/music-feedback-details'
     },
-    GEMINI: {
-      ASK: '/gemini/ask'
+    AGENT: {
+      CHAT: '/agent/chat'
     },
     TTS: {
       SPEECH: '/tts/speech'

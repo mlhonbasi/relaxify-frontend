@@ -15,7 +15,11 @@
       <div *ngFor="let message of messages"
            [ngClass]="{'message': true, 'user-message': message.isUser, 'bot-message': !message.isUser}">
         {{ message.text }}
+        <div class="message-tools" *ngIf="message.tools?.length">
+          <i class="fas fa-wrench"></i> {{ message.tools!.join(', ') }}
+        </div>
       </div>
+      <div class="message bot-message typing" *ngIf="isLoading">Düşünüyor…</div>
     </div>
 
     <div class="chat-input">
@@ -23,7 +27,7 @@
              [(ngModel)]="newMessage"
              (keyup.enter)="sendMessage()"
              placeholder="Mesajınızı yazın...">
-      <button (click)="sendMessage()">Gönder</button>
+      <button (click)="sendMessage()" [disabled]="isLoading">Gönder</button>
     </div>
   </div>
 </div>
