@@ -126,9 +126,16 @@ Production build almak için:
 ng build --configuration production
 ```
 
-Bu durumda `src/environments/environment.prod.ts` devreye girer —
-deploy etmeden önce oradaki `YOUR_PRODUCTION_API_URL` değerini gerçek
-backend adresiyle değiştirmen gerekir.
+Bu durumda `src/environments/environment.prod.ts` devreye girer: API
+adresleri göreli (`/api`) olur ve frontend ile backend'in aynı origin'den
+sunulduğu varsayılır. Repodaki `Dockerfile` uygulamayı nginx ile sunar;
+`nginx.conf` `/api`, `/uploads` ve `/audio` isteklerini backend'e yönlendirir.
+Tüm sistemi birlikte çalıştırmak için `relaxify-backend` reposundaki
+`docker-compose.yml`'a bakın.
+
+> `.npmrc` içindeki `legacy-peer-deps=true`, `ng2-charts@4`'ün eski Angular
+> sürümlerini peer dependency olarak istemesinden kaynaklanan kurulum
+> çakışmasını aşmak için gerekli.
 
 ## Notlar
 
