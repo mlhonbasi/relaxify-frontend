@@ -3,6 +3,7 @@ import { IntroComponent} from './pages/intro/intro.component';
 import {EmptyComponent} from './pages/empty/empty.component';
 import {AuthGuard} from './core/guards/auth.guard';
 import {GuestGuard} from './core/guards/guest.guard';
+import {AdminGuard} from './core/guards/admin.guard';
 
 export const routes: Routes = [
   { path: '', component: IntroComponent , canActivate: [GuestGuard] },
@@ -21,14 +22,14 @@ export const routes: Routes = [
   { path: 'games/:id', loadComponent: () => import('./pages/contents/game-content/game-play-wrapper.component').then(m => m.GamePlayWrapperComponent), canActivate: [AuthGuard] },
   { path: 'stress-test', loadComponent: () => import('./pages/stress-test/stress-test.component').then(m => m.StressTestComponent), canActivate: [AuthGuard] },
   { path: 'stress-report', loadComponent: () => import('./pages/stress-report/stress-report.component').then(m => m.StressReportComponent), canActivate: [AuthGuard] },
-  { path: 'admin/contents', loadComponent: () => import('./pages/admin/content-list/content-list.component').then(m => m.ContentListComponent), canActivate: [AuthGuard] },
-  { path: 'admin/contents/breathing/create', loadComponent: () => import('./pages/admin/breathing-create/breathing-create.component').then(m => m.BreathingCreateComponent), canActivate: [AuthGuard] },
-  { path: 'admin/contents/breathing/:id', loadComponent: () => import('./pages/admin/breathing-edit/breathing-edit.component').then(m => m.BreathingEditComponent), canActivate: [AuthGuard] },
-  { path: 'admin/contents/meditation/create', loadComponent: () => import('./pages/admin/meditation-create/meditation-create.component').then(m => m.MeditationCreateComponent), canActivate: [AuthGuard] },
-  { path: 'admin/contents/meditation/:id', loadComponent: () => import('./pages/admin/meditation-edit/meditation-edit.component').then(m => m.MeditationEditComponent), canActivate: [AuthGuard] },
-  { path: 'admin/contents/music/create', loadComponent: () => import('./pages/admin/music-create/music-create.component').then(m => m.MusicCreateComponent), canActivate: [AuthGuard] },
-  { path: 'admin/contents/music/:id', loadComponent: () => import('./pages/admin/music-edit/music-edit.component').then(m => m.MusicEditComponent), canActivate: [AuthGuard] },
-  { path: 'admin/contents/game/create', loadComponent: () => import('./pages/admin/game-create/game-create.component').then(m => m.GameCreateComponent), canActivate: [AuthGuard] },
-  { path: 'admin/contents/game/:id', loadComponent: () => import('./pages/admin/game-edit/game-edit.component').then(m => m.GameEditComponent), canActivate: [AuthGuard] },
+  { path: 'admin/contents', loadComponent: () => import('./pages/admin/content-list/content-list.component').then(m => m.ContentListComponent), canActivate: [AdminGuard] },
+  { path: 'admin/contents/breathing/create', loadComponent: () => import('./pages/admin/breathing-create/breathing-create.component').then(m => m.BreathingCreateComponent), canActivate: [AdminGuard] },
+  { path: 'admin/contents/breathing/:id', loadComponent: () => import('./pages/admin/breathing-edit/breathing-edit.component').then(m => m.BreathingEditComponent), canActivate: [AdminGuard] },
+  { path: 'admin/contents/meditation/create', loadComponent: () => import('./pages/admin/meditation-create/meditation-create.component').then(m => m.MeditationCreateComponent), canActivate: [AdminGuard] },
+  { path: 'admin/contents/meditation/:id', loadComponent: () => import('./pages/admin/meditation-edit/meditation-edit.component').then(m => m.MeditationEditComponent), canActivate: [AdminGuard] },
+  { path: 'admin/contents/music/create', loadComponent: () => import('./pages/admin/music-create/music-create.component').then(m => m.MusicCreateComponent), canActivate: [AdminGuard] },
+  { path: 'admin/contents/music/:id', loadComponent: () => import('./pages/admin/music-edit/music-edit.component').then(m => m.MusicEditComponent), canActivate: [AdminGuard] },
+  { path: 'admin/contents/game/create', loadComponent: () => import('./pages/admin/game-create/game-create.component').then(m => m.GameCreateComponent), canActivate: [AdminGuard] },
+  { path: 'admin/contents/game/:id', loadComponent: () => import('./pages/admin/game-edit/game-edit.component').then(m => m.GameEditComponent), canActivate: [AdminGuard] },
 
 ];

@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { RouterModule, Router } from '@angular/router';
 import { AuthService } from '../../core/services/AuthService';
 import { Subscription } from 'rxjs';
+import { isAdminFromToken } from '../../core/utils/JwtHelper';
 
 @Component({
   selector: 'app-navbar',
@@ -35,6 +36,7 @@ export class NavbarComponent implements OnInit, OnDestroy {
     this.loginSubscription = this.authService.isLoggedIn$.subscribe(
       isLoggedIn => {
         this.isLoggedIn = isLoggedIn;
+        this.isAdmin = isLoggedIn && isAdminFromToken();
       }
     );
     // Tema durumu yükle
@@ -66,11 +68,13 @@ export class NavbarComponent implements OnInit, OnDestroy {
 
   checkAuthStatus(): void {
     this.isLoggedIn = this.authService.isLoggedIn();
+    this.isAdmin = this.isLoggedIn && isAdminFromToken();
   }
 
   logout(): void {
     this.authService.logout();
     this.isLoggedIn = false;
+    this.isAdmin = false;
     this.router.navigate(['/login']);
   }
 
