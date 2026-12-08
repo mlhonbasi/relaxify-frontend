@@ -21,14 +21,6 @@ export class RegisterComponent {
   onSubmit() {
     this.authService.register(this.email, this.name, this.surname, this.password, this.rePassword).subscribe({
       next: () => {
-        console.log('✅ Kayıt başarılı:',);
-        console.log({
-          email: this.email,
-          name: this.name,
-          surname: this.surname,
-          password: this.password,
-          confirmPassword: this.rePassword
-        });
         this.router.navigate(['/login']);
       },
       error: (err) => {
