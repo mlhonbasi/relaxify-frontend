@@ -13,7 +13,7 @@ export class ProfileService {
    */
   changeFullName(name: string, surname: string): Observable<any> {
     const body = { name, surname };
-    return this.http.put(`${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.PROFILE}/ChangeName`, body);
+    return this.http.put(`${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.PROFILE.PROFILE}/ChangeName`, body);
   }
 
   /**
@@ -21,6 +21,6 @@ export class ProfileService {
    */
   changePassword(password: string): Observable<any> {
     const body = { password };
-    return this.http.put(`${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.PROFILE}/ChangePassword`, body);
+    return this.http.put(`${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.PROFILE.PROFILE}/ChangePassword`, body);
   }
 }
