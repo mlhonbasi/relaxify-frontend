@@ -1,0 +1,15 @@
+# --- Build ---
+FROM node:20-alpine AS build
+WORKDIR /app
+
+COPY package.json package-lock.json .npmrc ./
+RUN npm ci
+
+COPY . .
+RUN npx ng build --configuration production
+
+# --- Serve ---
+FROM nginx:1.27-alpine
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=build /app/dist/relaxify-frontend/browser /usr/share/nginx/html
+EXPOSE 80
