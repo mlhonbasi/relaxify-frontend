@@ -75,9 +75,12 @@ export class ChatWidgetComponent {
         this.isLoading = false;
       },
       error: (error: HttpErrorResponse) => {
-        const message = error.status === 503
-          ? 'Asistan şu an kullanılamıyor.'
-          : 'Üzgünüm, bir hata oluştu.';
+        // 429: dakikalık veya günlük mesaj sınırı; backend'in mesajı kullanıcıya gösterilir.
+        const message = error.status === 429 && error.error?.message
+          ? error.error.message
+          : error.status === 503
+            ? 'Asistan şu an kullanılamıyor.'
+            : 'Üzgünüm, bir hata oluştu.';
         this.messages.push({ text: message, isUser: false });
         this.isLoading = false;
       }
